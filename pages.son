@@ -1,0 +1,52 @@
+{
+  "pages": [
+    {
+      "title": "LXPHERE Home",
+      "description": "Official LXPHERE Technology homepage.",
+      "url": "index.html",
+      "keywords": "home technology company"
+    },
+    {
+      "title": "LinkSphere",
+      "description": "Connect people and communities.",
+      "url": "https://linkspherechat.lovable.app/",
+      "keywords": "social chat messaging community"
+    },
+    {
+      "title": "LXCT Game",
+      "description": "Explore LXPHERE gaming.",
+      "url": "lxct-game.html",
+      "keywords": "game gaming entertainment"
+    },
+    {
+      "title": "LXPHERE AI",
+      "description": "Explore our artificial intelligence project.",
+      "url": "lxphere-ai.html",
+      "keywords": "AI artificial intelligence"
+    },
+    {
+      "title": "About LXPHERE",
+      "description": "Learn about our company.",
+      "url": "index.html#about",
+      "keywords": "about company"
+    },
+    {
+      "title": "Innovation",
+      "description": "Discover our innovation vision.",
+      "url": "index.html#innovation",
+      "keywords": "innovation future"
+    },
+    {
+      "title": "Newsroom",
+      "description": "LXPHERE company announcements.",
+      "url": "index.html#news",
+      "keywords": "news announcements updates"
+    },
+    {
+      "title": "Contact",
+      "description": "Contact LXPHERE Technology.",
+      "url": "index.html#contact",
+      "keywords": "contact email support"
+    }
+  ]
+}
