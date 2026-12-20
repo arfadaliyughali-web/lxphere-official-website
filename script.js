@@ -1,12 +1,13 @@
 // ==========================================
-// LXPHERE TECHNOLOGY — JAVASCRIPT V3.0
+// LXPHERE TECHNOLOGY — JAVASCRIPT V4.0
 // Navigation + Global Website Search
+// Powered by pages.json
 // ==========================================
 
 document.addEventListener("DOMContentLoaded", function () {
 
     // ======================================
-    // NAVIGATION
+    // 1. NAVIGATION ELEMENTS
     // ======================================
 
     const menuBtn = document.getElementById("menuBtn");
@@ -15,13 +16,19 @@ document.addEventListener("DOMContentLoaded", function () {
     const homeSection = document.getElementById("home");
     const productsSection = document.getElementById("products");
 
-    const pages = [
+    const pageIds = [
         "home",
         "about",
+        "products",
         "innovation",
         "news",
         "contact"
     ];
+
+
+    // ======================================
+    // 2. CLOSE NAVIGATION MENU
+    // ======================================
 
     function closeMenu() {
 
@@ -35,9 +42,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
-    function showPage(pageId) {
 
-        pages.forEach(function (id) {
+    // ======================================
+    // 3. SHOW WEBSITE PAGE
+    // ======================================
+
+    function showPage(pageId, shouldScroll = true) {
+
+        if (!pageIds.includes(pageId)) {
+            return;
+        }
+
+        pageIds.forEach(function (id) {
 
             const section = document.getElementById(id);
 
@@ -47,15 +63,22 @@ document.addEventListener("DOMContentLoaded", function () {
 
         });
 
+
         if (pageId === "home") {
 
-            if (homeSection) homeSection.style.display = "";
+            if (homeSection) {
+                homeSection.style.display = "";
+            }
 
-            if (productsSection) productsSection.style.display = "";
+            if (productsSection) {
+                productsSection.style.display = "";
+            }
 
         } else {
 
-            if (productsSection) productsSection.style.display = "none";
+            if (productsSection) {
+                productsSection.style.display = "none";
+            }
 
             const selectedPage = document.getElementById(pageId);
 
@@ -65,14 +88,24 @@ document.addEventListener("DOMContentLoaded", function () {
 
         }
 
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
+
+        if (shouldScroll) {
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
 
         closeMenu();
 
     }
+
+
+    // ======================================
+    // 4. MENU BUTTON
+    // ======================================
 
     if (menuBtn && navLinks) {
 
@@ -89,15 +122,24 @@ document.addEventListener("DOMContentLoaded", function () {
 
         });
 
+
         navLinks.querySelectorAll("a").forEach(function (link) {
 
             link.addEventListener("click", function (event) {
 
+                const href = link.getAttribute("href");
+
+                if (!href || !href.startsWith("#")) {
+                    return;
+                }
+
                 event.preventDefault();
 
-                const pageId = link.getAttribute("href").replace("#", "");
+                const pageId = href.substring(1);
 
                 showPage(pageId);
+
+                history.replaceState(null, "", href);
 
             });
 
@@ -105,7 +147,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
-    // Logo navigation
+
+    // ======================================
+    // 5. LOGO NAVIGATION
+    // ======================================
 
     document.querySelectorAll(".logo").forEach(function (logo) {
 
@@ -119,19 +164,43 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 showPage("home");
 
+                history.replaceState(null, "", "index.html");
+
             }
 
         });
 
     });
 
-    // Initial homepage
 
-    showPage("home");
+    // ======================================
+    // 6. INITIAL PAGE
+    // ======================================
+
+    const initialHash = window.location.hash.substring(1);
+
+    if (pageIds.includes(initialHash)) {
+
+        showPage(
+            initialHash === "products" ? "home" : initialHash,
+            false
+        );
+
+        if (initialHash === "products" && productsSection) {
+
+            productsSection.scrollIntoView();
+
+        }
+
+    } else {
+
+        showPage("home", false);
+
+    }
 
 
     // ======================================
-    // LXPHERE GLOBAL SEARCH
+    // 7. SEARCH ELEMENTS
     // ======================================
 
     const searchForm = document.getElementById("siteSearchForm");
@@ -141,72 +210,117 @@ document.addEventListener("DOMContentLoaded", function () {
     const searchResults = document.getElementById("searchResults");
 
 
-    // REGISTER WEBSITE PAGES HERE
-    // Add new HTML pages to this list.
+    // ======================================
+    // 8. GLOBAL SEARCH DATABASE
+    // ======================================
 
-    const websitePages = [
+    let websitePages = [];
 
-        {
-            title: "LXPHERE Home",
-            description: "Official homepage of LXPHERE Technology.",
-            url: "index.html",
-            keywords: "home company technology"
-        },
-
-        {
-            title: "About LXPHERE",
-            description: "Learn about our technology company.",
-            url: "index.html#about",
-            keywords: "about who we are company"
-        },
-
-        {
-            title: "LinkSphere",
-            description: "A digital social platform connecting people and communities.",
-            url: "https://linkspherechat.lovable.app/",
-            keywords: "linksphere social chat community messaging"
-        },
-
-        {
-            title: "LXCT Game",
-            description: "Explore the LXPHERE gaming project.",
-            url: "lxct-game.html",
-            keywords: "lxct game gaming entertainment"
-        },
-
-        {
-            title: "LXPHERE AI",
-            description: "Explore artificial intelligence projects.",
-            url: "lxphere-ai.html",
-            keywords: "ai artificial intelligence"
-        },
-
-        {
-            title: "Innovation",
-            description: "Discover our technology vision and innovation.",
-            url: "index.html#innovation",
-            keywords: "innovation future ideas"
-        },
-
-        {
-            title: "Newsroom",
-            description: "Latest company news and announcements.",
-            url: "index.html#news",
-            keywords: "news updates announcements"
-        },
-
-        {
-            title: "Contact LXPHERE",
-            description: "Get in touch with LXPHERE Technology.",
-            url: "index.html#contact",
-            keywords: "contact email support"
-        }
-
-    ];
+    let searchReady = false;
 
 
     // ======================================
-    // SEARCH ENGINE
+    // 9. LOAD pages.json
+    // ======================================
+
+    async function loadWebsitePages() {
+
+        if (!searchForm || !searchInput || !searchResults) {
+            return;
+        }
+
+        searchResults.innerHTML = `
+            <div class="no-results">
+                Loading LXPHERE search...
+            </div>
+        `;
+
+
+        try {
+
+            const response = await fetch(
+                new URL("pages.json", document.baseURI).href,
+                {
+                    cache: "no-cache"
+                }
+            );
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "Unable to load pages.json: " + response.status
+                );
+
+            }
+
+
+            const data = await response.json();
+
+
+            if (!data || !Array.isArray(data.pages)) {
+
+                throw new Error("Invalid pages.json structure.");
+
+            }
+
+
+            websitePages = data.pages.filter(function (page) {
+
+                return (
+                    page &&
+                    typeof page.title === "string" &&
+                    typeof page.description === "string" &&
+                    typeof page.url === "string"
+                );
+
+            });
+
+
+            searchReady = true;
+
+            console.log(
+                "LXPHERE GLOBAL SEARCH V4.0 READY:",
+                websitePages.length,
+                "pages loaded."
+            );
+
+
+            if (searchInput.value.trim()) {
+
+                searchWebsite(searchInput.value);
+
+            } else {
+
+                searchResults.innerHTML = "";
+
+                searchResults.style.display = "none";
+
+            }
+
+
+        } catch (error) {
+
+            console.error(
+                "LXPHERE SEARCH ERROR:",
+                error
+            );
+
+            searchReady = false;
+
+            searchResults.innerHTML = `
+                <div class="no-results">
+                    <p>Search is temporarily unavailable.</p>
+                    <small>Please try again later.</small>
+                </div>
+            `;
+
+        }
+
+    }
+
+
+    // ======================================
+    // 10. SEARCH MATCHING SYSTEM
     // ======================================
 
     function searchWebsite(query) {
@@ -217,9 +331,31 @@ document.addEventListener("DOMContentLoaded", function () {
 
             searchResults.innerHTML = "";
 
+            searchResults.style.display = "none";
+
             return;
 
         }
+
+
+        searchResults.style.display = "block";
+
+
+        if (!searchReady) {
+
+            searchResults.innerHTML = `
+                <div class="no-results">
+                    <p>Loading search results...</p>
+                </div>
+            `;
+
+            return;
+
+        }
+
+
+        const searchWords = searchTerm.split(/\s+/);
+
 
         const results = websitePages.filter(function (page) {
 
@@ -227,13 +363,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 page.title + " " +
                 page.description + " " +
-                page.keywords
+                (page.keywords || "")
 
             ).toLowerCase();
 
-            return searchableText.includes(searchTerm);
+
+            return searchWords.every(function (word) {
+
+                return searchableText.includes(word);
+
+            });
 
         });
+
 
         displayResults(results);
 
@@ -241,7 +383,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // ======================================
-    // DISPLAY SEARCH RESULTS
+    // 11. DISPLAY SEARCH RESULTS
     // ======================================
 
     function displayResults(results) {
@@ -250,18 +392,25 @@ document.addEventListener("DOMContentLoaded", function () {
 
         searchResults.style.display = "block";
 
+
         if (results.length === 0) {
 
             searchResults.innerHTML = `
                 <div class="no-results">
+
                     <p>No results found.</p>
-                    <small>Try another search.</small>
+
+                    <small>
+                        Try searching for another LXPHERE product.
+                    </small>
+
                 </div>
             `;
 
             return;
 
         }
+
 
         results.forEach(function (page) {
 
@@ -271,35 +420,89 @@ document.addEventListener("DOMContentLoaded", function () {
 
             result.href = page.url;
 
+
             const title = document.createElement("strong");
 
             title.textContent = page.title;
+
 
             const description = document.createElement("small");
 
             description.textContent = page.description;
 
+
             result.appendChild(title);
 
             result.appendChild(description);
 
+
+            // ==================================
+            // HANDLE INTERNAL SECTION RESULTS
+            // ==================================
+
             result.addEventListener("click", function (event) {
 
-                if (page.url.startsWith("index.html#")) {
+                const destination = new URL(
+                    page.url,
+                    window.location.href
+                );
 
-                    event.preventDefault();
 
-                    const sectionId = page.url.split("#")[1];
+                const currentPage = window.location.pathname;
 
-                    showPage(sectionId);
+                const destinationPage = destination.pathname;
 
-                    searchResults.style.display = "none";
 
-                    searchInput.value = "";
+                const isHomepageSection =
+                    destination.origin === window.location.origin &&
+                    destinationPage === currentPage &&
+                    destination.hash &&
+                    destination.pathname.endsWith("/index.html") ||
+                    (
+                        destination.origin === window.location.origin &&
+                        destinationPage === currentPage &&
+                        destination.hash &&
+                        destinationPage === window.location.pathname &&
+                        destinationPage.endsWith("/")
+                    );
+
+
+                if (isHomepageSection) {
+
+                    const sectionId = destination.hash.substring(1);
+
+                    if (pageIds.includes(sectionId)) {
+
+                        event.preventDefault();
+
+                        showPage(
+                            sectionId === "products" ? "home" : sectionId
+                        );
+
+                        if (sectionId === "products" && productsSection) {
+
+                            productsSection.scrollIntoView({
+                                behavior: "smooth"
+                            });
+
+                        }
+
+                        history.replaceState(
+                            null,
+                            "",
+                            destination.hash
+                        );
+
+                        searchResults.style.display = "none";
+
+                        searchInput.value = "";
+
+                    }
 
                 }
 
             });
+
 
             searchResults.appendChild(result);
 
@@ -309,16 +512,22 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // ======================================
-    // SEARCH EVENTS
+    // 12. SEARCH INPUT EVENTS
     // ======================================
 
     if (searchForm && searchInput && searchResults) {
+
+
+        // Live search
 
         searchInput.addEventListener("input", function () {
 
             searchWebsite(searchInput.value);
 
         });
+
+
+        // Search button
 
         searchForm.addEventListener("submit", function (event) {
 
@@ -327,6 +536,9 @@ document.addEventListener("DOMContentLoaded", function () {
             searchWebsite(searchInput.value);
 
         });
+
+
+        // Close search when clicking outside
 
         document.addEventListener("click", function (event) {
 
@@ -338,6 +550,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
         });
 
+
+        // Reopen results when input receives focus
+
         searchInput.addEventListener("focus", function () {
 
             if (searchInput.value.trim()) {
@@ -347,6 +562,9 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
         });
+
+
+        // Escape key
 
         searchInput.addEventListener("keydown", function (event) {
 
@@ -364,20 +582,32 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // ======================================
-    // FOOTER YEAR
+    // 13. FOOTER COPYRIGHT YEAR
     // ======================================
 
-    const footerText = document.querySelector("footer p:last-child");
+    const footerText = document.querySelector(
+        "footer p:last-child"
+    );
 
     if (footerText) {
 
         footerText.textContent =
-            "© " + new Date().getFullYear() +
+            "© " +
+            new Date().getFullYear() +
             " LXPHERE Technology. All rights reserved.";
 
     }
 
 
-    console.log("LXPHERE Technology V3.0 loaded successfully!");
+    // ======================================
+    // 14. START GLOBAL SEARCH
+    // ======================================
+
+    loadWebsitePages();
+
+
+    console.log(
+        "LXPHERE TECHNOLOGY JAVASCRIPT V4.0 LOADED!"
+    );
 
 });
