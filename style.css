@@ -47,6 +47,7 @@ header {
 }
 
 .navbar {
+    position: relative;
     min-height: 80px;
     padding: 0 8%;
     display: flex;
@@ -69,31 +70,67 @@ header {
     color: var(--primary);
 }
 
+/* NAVIGATION: hidden until the visitor taps the menu button */
+
 .nav-links {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 8%;
+    width: min(320px, calc(100vw - 32px));
+    padding: 22px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 18px 45px rgba(16, 24, 39, .13);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+}
+
+.nav-links.active {
     display: flex;
-    align-items: center;
-    gap: 30px;
+    animation: menuEnter .2s ease;
 }
 
 .nav-links a {
+    display: block;
+    padding: 12px 14px;
     color: var(--text);
     text-decoration: none;
     font-size: 14px;
     font-weight: 700;
-    transition: .3s;
+    border-radius: 8px;
+    transition: background .2s ease, color .2s ease;
 }
 
 .nav-links a:hover {
     color: var(--primary);
+    background: var(--light);
 }
 
 .menu-btn {
-    display: none;
-    background: transparent;
-    border: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
     color: var(--dark);
-    font-size: 28px;
+    font-size: 24px;
     cursor: pointer;
+}
+
+.menu-btn:hover {
+    color: var(--primary);
+    border-color: #b9d1ff;
+}
+
+@keyframes menuEnter {
+    from { opacity: 0; transform: translateY(-7px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 /* HERO */
@@ -365,28 +402,9 @@ footer p {
         font-size: 25px;
     }
 
-    .menu-btn {
-        display: block;
-    }
-
     .nav-links {
-        display: none;
-        position: absolute;
         top: 70px;
-        left: 0;
-        width: 100%;
-        padding: 25px 7%;
-        background: var(--white);
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 20px;
-        border-bottom: 1px solid var(--border);
-        box-shadow: 0 15px 25px rgba(0,0,0,.05);
-    }
-
-    .nav-links.active {
-        display: flex;
-        animation: heroEnter .3s ease;
+        right: 6%;
     }
 
     .hero {
