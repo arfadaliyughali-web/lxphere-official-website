@@ -1,1 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>Leadership | LXPHERE Technology</title>
+
+    <meta name="description" content="Meet Aliyu Ghali, Founder and Chief Executive Officer of LXPHERE Technology.">
+
+    <style>
+        /* =====================================
+           LXPHERE LEADERSHIP PAGE
+        ===================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1769ff;
+            --dark: #14213d;
+            --text: #344054;
+            --muted: #667085;
+            --light: #f5f9ff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--dark);
+            background: #ffffff;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* =====================================
+           BACKGROUND
+        ===================================== */
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: -200px;
+            right: -150px;
+            width: 550px;
+            height: 550px;
+            background: rgba(23, 105, 255, 0.07);
+            filter: blur(100px);
+            border-radius: 50%;
+            z-index: -1;
+            animation: float 9s ease-in-out infinite alternate;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            bottom: -200px;
+            left: -150px;
+            width: 500px;
+            height: 500px;
+            background: rgba(0, 184, 230, 0.07);
+            filter: blur(100px);
+            border-radius: 50%;
+            z-index: -1;
+            animation: float 11s ease-in-out infinite alternate-reverse;
+        }
+
+        @keyframes float {
+            from {
+                transform: translateY(0) translateX(0);
+            }
+
+            to {
+                transform: translateY(45px) translateX(35px);
+            }
+        }
+
+        /* =====================================
+           HEADER
+        ===================================== */
+
+        header {
+            width: 100%;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid #edf1f7;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo img {
+            width: 38px;
+            height: 38px;
+            object-fit: contain;
+        }
+
+        .brand-name {
+            font-size: 21px;
+            font-weight: 800;
+            color: var(--dark);
+            letter-spacing: -0.7px;
+        }
+
+        .brand-name span {
+            color: var(--primary);
+        }
+
+        .header-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .header-link:hover {
+            color: #0647c5;
+        }
+
+        /* =====================================
+           LEADERSHIP PROFILE
+        ===================================== */
+
+        .leadership-container {
+            max-width: 1150px;
+            margin: auto;
+            padding: 90px 30px 110px;
+        }
+
+        .profile {
+            display: grid;
+            grid-template-columns: 420px 1fr;
+            gap: 75px;
+            align-items: center;
+        }
+
+        .profile-image {
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+            border-radius: 5px;
+            background: linear-gradient(
+                145deg,
+                #e8f1ff,
+                #d9eaff
+            );
+            animation: appear 1s ease forwards;
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+        }
+
+        .profile-content {
+            animation: slideUp 1s ease forwards;
+        }
+
+        .profile-label {
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .profile-content h1 {
+            font-size: clamp(40px, 5vw, 65px);
+            line-height: 1.08;
+            letter-spacing: -2.5px;
+            color: var(--dark);
+            margin-bottom: 18px;
+        }
+
+        .position {
+            font-size: 18px;
+            color: #475467;
+            font-weight: 500;
+            margin-bottom: 28px;
+        }
+
+        .profile-description {
+            max-width: 550px;
+            font-size: 16px;
+            color: var(--text);
+            line-height: 1.9;
+        }
+
+        /* =====================================
+           SOCIAL MEDIA ICONS
+        ===================================== */
+
+        .social-links {
+            display: flex;
+            align-items: center;
+            gap: 17px;
+            margin-top: 35px;
+        }
+
+        .social-links a {
+            width: 43px;
+            height: 43px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #e5eaf2;
+            border-radius: 50%;
+            background: #ffffff;
+            color: #344054;
+            transition: 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+            transform: translateY(-5px);
+        }
+
+        .social-links svg {
+            width: 19px;
+            height: 19px;
+            fill: currentColor;
+        }
+
+        /* =====================================
+           BIOGRAPHY
+        ===================================== */
+
+        .biography {
+            max-width: 850px;
+            margin: 100px auto 0;
+            padding-top: 45px;
+            border-top: 1px solid #e8edf5;
+            animation: slideUp 1.2s ease forwards;
+        }
+
+        .biography h2 {
+            font-size: 30px;
+            color: var(--dark);
+            letter-spacing: -0.8px;
+            margin-bottom: 22px;
+        }
+
+        .biography p {
+            font-size: 16px;
+            line-height: 2;
+            color: var(--text);
+            margin-bottom: 18px;
+        }
+
+        /* =====================================
+           FOOTER
+        ===================================== */
+
+        footer {
+            background: #ffffff;
+            border-top: 1px solid #e8edf5;
+            padding: 40px 8%;
+            text-align: center;
+        }
+
+        footer .logo {
+            justify-content: center;
+            margin-bottom: 12px;
+        }
+
+        footer p {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        /* =====================================
+           ANIMATIONS
+        ===================================== */
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: scale(0.97);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* =====================================
+           MOBILE RESPONSIVE
+        ===================================== */
+
+        @media (max-width: 800px) {
+
+            header {
+                padding: 17px 6%;
+            }
+
+            .leadership-container {
+                padding: 55px 22px 75px;
+            }
+
+            .profile {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .profile-image {
+                height: 420px;
+                max-width: 450px;
+                margin: auto;
+            }
+
+            .profile-content {
+                text-align: center;
+            }
+
+            .profile-content h1 {
+                font-size: 45px;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+
+            .biography {
+                margin-top: 70px;
+            }
+
+            .biography h2 {
+                font-size: 26px;
+            }
+        }
+
+        @media (max-width: 450px) {
+
+            .profile-image {
+                height: 360px;
+            }
+
+            .profile-content h1 {
+                font-size: 38px;
+            }
+
+            .position {
+                font-size: 16px;
+            }
+
+            .profile-description,
+            .biography p {
+                font-size: 15px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+
+        <a href="index.html" class="logo">
+
+            <img src="lxphere-logo.png" alt="LXPHERE Logo">
+
+            <span class="brand-name">
+                LXPHERE<span>.</span>
+            </span>
+
+        </a>
+
+        <a href="index.html#about" class="header-link">
+            About LXPHERE
+        </a>
+
+    </header>
+
+
+    <!-- LEADERSHIP PROFILE -->
+    <main class="leadership-container">
+
+        <section class="profile">
+
+            <!-- PROFILE PHOTO -->
+            <div class="profile-image">
+
+                <img
+                    src="aliyu-ghali.jpg"
+                    alt="Aliyu Ghali, Founder and CEO of LXPHERE Technology"
+                >
+
+            </div>
+
+
+            <!-- PROFILE INFORMATION -->
+            <div class="profile-content">
+
+                <div class="profile-label">
+                    Leadership
+                </div>
+
+                <h1>Aliyu Ghali</h1>
+
+                <div class="position">
+                    Founder & Chief Executive Officer
+                </div>
+
+                <p class="profile-description">
+                    Aliyu Ghali is the Founder and Chief Executive Officer
+                    of LXPHERE Technology. He leads the company's vision,
+                    strategic direction and commitment to building
+                    meaningful technology solutions.
+                </p>
+
+
+                <!-- SOCIAL MEDIA ICONS -->
+                <div class="social-links">
+
+                    <!-- FACEBOOK -->
+                    <a
+                        href="https://www.facebook.com/profile.php?id=61586646180272"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Facebook"
+                    >
+
+                        <svg viewBox="0 0 24 24">
+                            <path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8h3.4z"/>
+                        </svg>
+
+                    </a>
+
+
+                    <!-- INSTAGRAM -->
+                    <a
+                        href="https://www.instagram.com/aliyughali01/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Instagram"
+                    >
+
+                        <svg viewBox="0 0 24 24">
+                            <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.5-3.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/>
+                        </svg>
+
+                    </a>
+
+
+                    <!-- X -->
+                    <a
+                        href="https://x.com/ImamAliyughali"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="X"
+                    >
+
+                        <svg viewBox="0 0 24 24">
+                            <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3l7.3-8.4L1.8 2h6.5l4.5 6.8L18.9 2zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20z"/>
+                        </svg>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- BIOGRAPHY -->
+        <section class="biography">
+
+            <h2>Biography</h2>
+
+            <p>
+                Aliyu Ghali is a technology entrepreneur and the Founder
+                and Chief Executive Officer of LXPHERE Technology.
+                His work focuses on technology, innovation and the
+                development of digital solutions.
+            </p>
+
+            <p>
+                He is currently studying Information Technology at the
+                Federal University of Lafia, Faculty of Computing.
+                He completed his secondary education at Ta’alim College
+                of Arabic and Islamic Studies, Lafia.
+            </p>
+
+            <p>
+                Through LXPHERE Technology, he aims to contribute to
+                the future of technology by encouraging creativity,
+                innovation and practical digital development.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <a href="index.html#home" class="logo">
+
+            <img src="lxphere-logo.png" alt="LXPHERE Logo">
+
+            <span class="brand-name">
+                LXPHERE<span>.</span>
+            </span>
+
+        </a>
+
+        <p>Building technology for tomorrow.</p>
+
+        <p>
+            © 2026 LXPHERE Technology. All rights reserved.
+        </p>
+
+    </footer>
+
+</body>
+</html>
