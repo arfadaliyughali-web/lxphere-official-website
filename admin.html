@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LXPHERE | Owner Admin</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3f7ff;color:#263449}
+    header{background:#101827;color:#fff;padding:18px 6%;display:flex;justify-content:space-between;align-items:center}
+    header strong{font-size:22px;letter-spacing:1px}header span{color:#79aaff}
+    main{max-width:850px;margin:35px auto;padding:0 16px}.card{background:#fff;border:1px solid #e5ebf5;border-radius:14px;padding:24px;margin-bottom:20px;box-shadow:0 8px 25px rgba(16,40,90,.05)}
+    h1{margin:0 0 8px;color:#101827}p{color:#64748b;line-height:1.5}
+    label{display:block;font-weight:bold;margin:15px 0 6px}input,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
+    textarea{min-height:130px;resize:vertical}button{border:0;border-radius:8px;background:#1769ff;color:#fff;padding:12px 18px;font-weight:bold;margin:12px 8px 0 0;cursor:pointer}
+    button.secondary{background:#475569}button.danger{background:#b42318}.hidden{display:none!important}
+    #status{padding:12px;border-radius:8px;background:#eef4ff;color:#174ea6;margin-top:12px;white-space:pre-wrap}
+    .item{border-top:1px solid #e5ebf5;padding:14px 0}.item strong{display:block}.muted{font-size:13px;color:#64748b}
+    @media(max-width:600px){.card{padding:18px}header{padding:16px 5%}}
+  </style>
+</head>
+<body>
+<header><strong>LXPHERE<span>.</span></strong><span>OWNER ADMIN</span></header>
+<main>
+  <section class="card" id="loginCard">
+    <h1>Owner sign in</h1>
+    <p>Sign in using the owner account you created in Supabase Authentication.</p>
+    <label for="email">Email</label><input id="email" type="email" autocomplete="username" value="aliyumuhammadghali0@gmail.com">
+    <label for="password">Password</label><input id="password" type="password" autocomplete="current-password">
+    <button id="loginBtn">Sign in</button>
+    <div id="loginStatus" role="status"></div>
+  </section>
+
+  <section class="card hidden" id="adminCard">
+    <h1>Website content</h1>
+    <p>Only your authorized owner account can save changes. Each section name must be unique.</p>
+    <label for="section">Section name (example: newsroom)</label><input id="section" placeholder="newsroom">
+    <label for="title">Title</label><input id="title" placeholder="Latest update">
+    <label for="content">Content</label><textarea id="content" placeholder="Write the website content here"></textarea>
+    <label for="imageUrl">Image URL (optional)</label><input id="imageUrl" type="url" placeholder="https://...">
+    <button id="saveBtn">Save / update content</button>
+    <button class="secondary" id="clearBtn">Clear form</button>
+    <button class="secondary" id="refreshBtn">Refresh saved content</button>
+    <button class="danger" id="logoutBtn">Sign out</button>
+    <div id="status" role="status">Signed in. Load saved content to begin.</div>
+    <h2>Saved sections</h2><div id="items"></div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+  // These are the public project URL and publishable key. Never put a secret/service-role key in this file.
+  const SUPABASE_URL = "https://yqvldfjrdcrlihzstjer.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_0WOmwjQ0y5HuqniaWHsHow_QebN0f3P";
+  const OWNER_EMAIL = "aliyumuhammadghali0@gmail.com";
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+  const $ = id => document.getElementById(id);
+  const loginCard = $("loginCard"), adminCard = $("adminCard");
+  const setLoginStatus = message => $("loginStatus").textContent = message;
+  const setStatus = message => $("status").textContent = message;
+
+  async function showSession() {
+    const { data: { session } } = await db.auth.getSession();
+    if (session && session.user.email === OWNER_EMAIL) {
+      loginCard.classList.add("hidden"); adminCard.classList.remove("hidden"); loadItems();
+    } else {
+      if (session) await db.auth.signOut();
+      adminCard.classList.add("hidden"); loginCard.classList.remove("hidden");
+    }
+  }
+
+  $("loginBtn").addEventListener("click", async () => {
+    const email = $("email").value.trim().toLowerCase();
+    const password = $("password").value;
+    if (email !== OWNER_EMAIL) return setLoginStatus("This page is for the authorized owner account only.");
+    setLoginStatus("Signing in...");
+    const { error } = await db.auth.signInWithPassword({ email, password });
+    if (error) return setLoginStatus(error.message);
+    setLoginStatus(""); await showSession();
+  });
+
+  $("saveBtn").addEventListener("click", async () => {
+    const section = $("section").value.trim();
+    if (!section) return setStatus("Please enter a section name.");
+    setStatus("Saving...");
+    const row = {
+      section,
+      title: $("title").value.trim() || null,
+      content: $("content").value.trim() || null,
+      image_url: $("imageUrl").value.trim() || null,
+      updated_at: new Date().toISOString()
+    };
+    const { error } = await db.from("lxphere_content").upsert(row, { onConflict: "section" });
+    if (error) return setStatus("Could not save: " + error.message);
+    setStatus("Saved successfully."); loadItems();
+  });
+
+  $("clearBtn").addEventListener("click", () => {
+    ["section","title","content","imageUrl"].forEach(id => $(id).value = "");
+  });
+  $("refreshBtn").addEventListener("click", loadItems);
+  $("logoutBtn").addEventListener("click", async () => { await db.auth.signOut(); await showSession(); });
+
+  async function loadItems() {
+    const { data, error } = await db.from("lxphere_content")
+      .select("id,section,title,content,image_url,updated_at").order("section");
+    if (error) { setStatus("Could not load content: " + error.message); return; }
+    $("items").innerHTML = "";
+    if (!data.length) { $("items").textContent = "No content saved yet."; return; }
+    data.forEach(row => {
+      const box = document.createElement("div"); box.className = "item";
+      const name = document.createElement("strong"); name.textContent = row.section;
+      const title = document.createElement("div"); title.textContent = row.title || "(No title)";
+      const body = document.createElement("p"); body.textContent = row.content || "";
+      const edit = document.createElement("button"); edit.textContent = "Edit";
+      edit.addEventListener("click", () => {
+        $("section").value = row.section; $("title").value = row.title || "";
+        $("content").value = row.content || ""; $("imageUrl").value = row.image_url || "";
+        window.scrollTo({top:0,behavior:"smooth"});
+      });
+      const del = document.createElement("button"); del.textContent = "Delete"; del.className = "danger";
+      del.addEventListener("click", async () => {
+        if (!confirm("Delete the section '" + row.section + "'?")) return;
+        const { error: deleteError } = await db.from("lxphere_content").delete().eq("id", row.id);
+        if (deleteError) setStatus("Delete failed: " + deleteError.message);
+        else { setStatus("Section deleted."); loadItems(); }
+      });
+      box.append(name,title,body,edit,del); $("items").appendChild(box);
+    });
+  }
+
+  db.auth.onAuthStateChange(() => { setTimeout(showSession, 0); });
+  showSession();
+})();
+</script>
+</body>
+</html>
