@@ -572,3 +572,40 @@ html body footer a {
 html body footer .brand-name span {
     color: #1769ff !important;
 }
+/* LXPHERE PAGE NAVIGATION */
+
+/* Hidden pages */
+#about,
+#innovation,
+#news,
+#contact {
+    display: none;
+}
+
+/* Homepage */
+#home,
+#products {
+    display: block;
+}
+
+/* Smooth page appearance */
+#home,
+#about,
+#products,
+#innovation,
+#news,
+#contact {
+    animation: lxpherePageIn 0.35s ease;
+}
+
+@keyframes lxpherePageIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
