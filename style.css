@@ -847,3 +847,77 @@ input:focus-visible {
 /* =====================================================
    END OF LXPHERE TECHNOLOGY CSS
 ===================================================== */
+/* LXPHERE SEARCH ENGINE */
+
+.search-container {
+    position: relative;
+    width: 230px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    background: #f5f8ff;
+    border: 1px solid #e5eaf2;
+    border-radius: 30px;
+    padding: 5px 12px;
+}
+
+.search-box input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 8px;
+    color: #14213d;
+}
+
+.search-results {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    width: 280px;
+    max-height: 350px;
+    overflow-y: auto;
+    background: white;
+    border: 1px solid #e5eaf2;
+    border-radius: 12px;
+    box-shadow: 0 12px 35px rgba(20,33,61,.12);
+    z-index: 2000;
+}
+
+.search-results.active {
+    display: block;
+}
+
+.search-results a {
+    display: block;
+    padding: 13px 15px;
+    border-bottom: 1px solid #f0f2f7;
+    color: #14213d;
+}
+
+.search-results a:hover {
+    background: #f5f8ff;
+    color: #1769ff;
+}
+
+.search-results small {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+}
+
+@media (max-width: 650px) {
+    .search-container {
+        width: 145px;
+    }
+
+    .search-results {
+        width: 260px;
+        right: 0;
+        left: auto;
+    }
+}
