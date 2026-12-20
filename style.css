@@ -921,3 +921,56 @@ input:focus-visible {
         left: auto;
     }
 }
+/* LXPHERE SEARCH RESULTS */
+
+.search-container {
+    position: relative;
+}
+
+.search-results {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    width: 300px;
+    max-width: 85vw;
+    background: #ffffff;
+    border: 1px solid #e5eaf2;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+    z-index: 9999;
+    overflow: hidden;
+}
+
+.search-result-item {
+    display: block;
+    padding: 14px;
+    text-decoration: none;
+    color: #263449;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.search-result-item:hover {
+    background: #f3f7ff;
+}
+
+.search-result-item strong,
+.search-result-item small {
+    display: block;
+}
+
+.search-result-item strong {
+    color: #1769ff;
+    margin-bottom: 5px;
+}
+
+.search-result-item small {
+    color: #64748b;
+    line-height: 1.5;
+}
+
+.no-results {
+    padding: 18px;
+    text-align: center;
+    color: #64748b;
+}
