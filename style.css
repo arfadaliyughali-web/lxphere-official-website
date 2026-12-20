@@ -549,3 +549,26 @@ footer .logo .brand-name {
 footer .logo .brand-name span {
     color: #1769ff !important;
 }
+/* FORCE ENTIRE LXPHERE FOOTER TO WHITE */
+
+html body footer,
+html body footer * {
+    background-color: #ffffff !important;
+}
+
+html body footer {
+    color: #263449 !important;
+    width: 100%;
+}
+
+html body footer p {
+    color: #64748b !important;
+}
+
+html body footer a {
+    color: #101827 !important;
+}
+
+html body footer .brand-name span {
+    color: #1769ff !important;
+}
