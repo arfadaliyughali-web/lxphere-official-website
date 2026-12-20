@@ -1,28 +1,27 @@
-// LXPHERE WEBSITE JAVASCRIPT
+// LXPHERE TECHNOLOGY — JAVASCRIPT V2.0
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // Mobile Navigation
-    const menuBtn = document.getElementById("menuBtn");
-    const navLinks = document.getElementById("navLinks");
+// MOBILE NAVIGATION
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
 
-    // Open and close menu
+if (menuBtn && navLinks) {
+
+    menuBtn.setAttribute("aria-expanded", "false");
+
     menuBtn.addEventListener("click", function () {
 
-        navLinks.classList.toggle("active");
-
-        const isOpen = navLinks.classList.contains("active");
-
-        menuBtn.setAttribute("aria-expanded", isOpen);
+        const isOpen = navLinks.classList.toggle("active");
 
         menuBtn.innerHTML = isOpen ? "✕" : "☰";
 
+        menuBtn.setAttribute("aria-expanded", isOpen);
+
     });
 
-    // Close menu after clicking a navigation link
-    const links = navLinks.querySelectorAll("a");
-
-    links.forEach(function (link) {
+    // Close menu after selecting a section
+    navLinks.querySelectorAll("a").forEach(function (link) {
 
         link.addEventListener("click", function () {
 
@@ -36,7 +35,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-    // Close menu when pressing Escape
+    // Close menu with Escape
     document.addEventListener("keydown", function (event) {
 
         if (event.key === "Escape") {
@@ -51,6 +50,54 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-    console.log("LXPHERE website successfully loaded!");
+}
+
+// SCROLL REVEAL ANIMATIONS
+const animatedElements = document.querySelectorAll(
+    ".section, .product-card"
+);
+
+if ("IntersectionObserver" in window) {
+
+    const observer = new IntersectionObserver(function (entries) {
+
+        entries.forEach(function (entry) {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("visible");
+
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    }, {
+        threshold: 0.12
+    });
+
+    animatedElements.forEach(function (element) {
+
+        element.classList.add("reveal");
+
+        observer.observe(element);
+
+    });
+
+}
+
+// FOOTER YEAR
+const footerText = document.querySelector("footer p:last-child");
+
+if (footerText) {
+
+    footerText.textContent =
+        "© " + new Date().getFullYear() +
+        " LXPHERE Technology. All rights reserved.";
+
+}
+
+console.log("LXPHERE Technology website loaded successfully!");
 
 });
