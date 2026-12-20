@@ -1,7 +1,7 @@
 /* =========================================
    LXPHERE TECHNOLOGY
    PREMIUM CORPORATE WEBSITE
-   VERSION 3.0
+   VERSION 4.0
 ========================================= */
 
 :root {
@@ -38,7 +38,9 @@ a {
     -webkit-tap-highlight-color: transparent;
 }
 
-/* HEADER */
+/* =========================================
+   HEADER AND NAVIGATION
+========================================= */
 
 header {
     position: sticky;
@@ -47,12 +49,12 @@ header {
 }
 
 .navbar {
-    position: relative;
     min-height: 80px;
     padding: 0 8%;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    position: relative;
     background: rgba(255,255,255,.96);
     backdrop-filter: blur(15px);
     border-bottom: 1px solid var(--border);
@@ -70,7 +72,7 @@ header {
     color: var(--primary);
 }
 
-/* NAVIGATION: hidden until the visitor taps the menu button */
+/* MENU HIDDEN BY DEFAULT */
 
 .nav-links {
     display: none;
@@ -78,15 +80,17 @@ header {
     top: calc(100% + 10px);
     right: 8%;
     width: min(320px, calc(100vw - 32px));
-    padding: 22px;
+    padding: 25px;
     background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    box-shadow: 0 18px 45px rgba(16, 24, 39, .13);
     flex-direction: column;
-    align-items: stretch;
-    gap: 4px;
+    align-items: flex-start;
+    gap: 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(0,0,0,.10);
 }
+
+/* MENU VISIBLE WHEN ACTIVATED */
 
 .nav-links.active {
     display: flex;
@@ -94,46 +98,32 @@ header {
 }
 
 .nav-links a {
-    display: block;
-    padding: 12px 14px;
     color: var(--text);
     text-decoration: none;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 700;
-    border-radius: 8px;
-    transition: background .2s ease, color .2s ease;
+    transition: .3s;
 }
 
 .nav-links a:hover {
     color: var(--primary);
-    background: var(--light);
 }
+
+/* HAMBURGER BUTTON */
 
 .menu-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 46px;
-    height: 46px;
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 10px;
+    display: block;
+    background: transparent;
+    border: 0;
     color: var(--dark);
-    font-size: 24px;
+    font-size: 30px;
     cursor: pointer;
+    padding: 5px 10px;
 }
 
-.menu-btn:hover {
-    color: var(--primary);
-    border-color: #b9d1ff;
-}
-
-@keyframes menuEnter {
-    from { opacity: 0; transform: translateY(-7px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-/* HERO */
+/* =========================================
+   HERO SECTION
+========================================= */
 
 .hero {
     min-height: 680px;
@@ -143,8 +133,11 @@ header {
     position: relative;
     overflow: hidden;
     background:
-        radial-gradient(circle at 85% 25%,
-        rgba(23,105,255,.15), transparent 30%),
+        radial-gradient(
+            circle at 85% 25%,
+            rgba(23,105,255,.15),
+            transparent 30%
+        ),
         linear-gradient(125deg,#eef4ff,#ffffff 65%);
 }
 
@@ -192,7 +185,9 @@ header {
     margin-bottom: 38px;
 }
 
-/* BUTTONS */
+/* =========================================
+   BUTTONS
+========================================= */
 
 .button {
     display: inline-block;
@@ -212,7 +207,9 @@ header {
     box-shadow: 0 14px 28px rgba(23,105,255,.3);
 }
 
-/* GENERAL SECTIONS */
+/* =========================================
+   GENERAL SECTIONS
+========================================= */
 
 .section {
     padding: 110px 8%;
@@ -232,13 +229,17 @@ header {
     font-size: 16px;
 }
 
-/* ABOUT */
+/* =========================================
+   ABOUT
+========================================= */
 
 .about {
     background: var(--white);
 }
 
-/* PRODUCTS */
+/* =========================================
+   PRODUCTS
+========================================= */
 
 .products {
     background: var(--light);
@@ -295,12 +296,17 @@ header {
     font-size: 15px;
 }
 
-/* INNOVATION */
+/* =========================================
+   INNOVATION
+========================================= */
 
 .innovation {
     background:
-        radial-gradient(circle at 90% 20%,
-        rgba(23,105,255,.2),transparent 30%),
+        radial-gradient(
+            circle at 90% 20%,
+            rgba(23,105,255,.2),
+            transparent 30%
+        ),
         var(--dark);
 }
 
@@ -312,7 +318,9 @@ header {
     color: #c6cedb;
 }
 
-/* NEWSROOM */
+/* =========================================
+   NEWSROOM
+========================================= */
 
 .news {
     background: var(--light);
@@ -326,7 +334,9 @@ header {
     border-radius: 7px;
 }
 
-/* CONTACT */
+/* =========================================
+   CONTACT
+========================================= */
 
 .contact {
     text-align: center;
@@ -337,7 +347,9 @@ header {
     margin: 0 auto 28px;
 }
 
-/* FOOTER */
+/* =========================================
+   FOOTER
+========================================= */
 
 footer {
     background: var(--dark);
@@ -356,12 +368,26 @@ footer p {
     margin-top: 14px;
 }
 
-/* ANIMATIONS */
+/* =========================================
+   ANIMATIONS
+========================================= */
 
 @keyframes heroEnter {
     from {
         opacity: 0;
         transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes menuEnter {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
     }
 
     to {
@@ -381,7 +407,9 @@ footer p {
     transform: translateY(0);
 }
 
-/* TABLETS */
+/* =========================================
+   TABLETS
+========================================= */
 
 @media (max-width: 950px) {
     .product-grid {
@@ -389,7 +417,9 @@ footer p {
     }
 }
 
-/* MOBILE */
+/* =========================================
+   MOBILE
+========================================= */
 
 @media (max-width: 768px) {
 
@@ -403,8 +433,8 @@ footer p {
     }
 
     .nav-links {
-        top: 70px;
         right: 6%;
+        width: min(320px, calc(100vw - 32px));
     }
 
     .hero {
@@ -438,7 +468,9 @@ footer p {
     }
 }
 
-/* ACCESSIBILITY */
+/* =========================================
+   ACCESSIBILITY
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
     *,
