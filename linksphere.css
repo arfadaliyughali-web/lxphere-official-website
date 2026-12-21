@@ -575,3 +575,26 @@ body {
     }
 
 }
+.ls-story,
+.ls-introduction,
+.ls-other-card {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity .7s ease, transform .7s ease;
+}
+
+.ls-story.ls-visible,
+.ls-introduction.ls-visible,
+.ls-other-card.ls-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .ls-story,
+    .ls-introduction,
+    .ls-other-card {
+        opacity: 1;
+        transform: none;
+    }
+}
