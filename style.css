@@ -1058,3 +1058,135 @@ outline-offset: 3px;
 /* =====================================================
 END LXPHERE TECHNOLOGY CSS V4.1
 ===================================================== */
+/* ANIMATED HERO */
+
+.hero-video-section {
+min-height: 85vh;
+position: relative;
+display: flex;
+align-items: center;
+overflow: hidden;
+background: #071426;
+color: white;
+}
+
+.hero-video {
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+object-fit: cover;
+}
+
+.hero-overlay {
+position: absolute;
+inset: 0;
+background: linear-gradient(
+90deg,
+rgba(5,15,35,.92),
+rgba(5,15,35,.48)
+);
+}
+
+.hero-video-section .hero-content {
+position: relative;
+z-index: 2;
+max-width: 750px;
+padding: 80px 8%;
+}
+
+.hero-video-section h1 {
+font-size: clamp(38px, 6vw, 75px);
+line-height: 1.1;
+margin: 20px 0;
+animation: revealText 1s ease;
+}
+
+.hero-video-section p {
+color: #e0eaff;
+line-height: 1.8;
+}
+
+/* PRODUCT VIDEO CARDS */
+
+.video-card {
+position: relative;
+min-height: 430px;
+overflow: hidden;
+border-radius: 18px;
+background: #071426;
+color: white;
+isolation: isolate;
+}
+
+.video-card video {
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+object-fit: cover;
+z-index: -2;
+transition: transform .7s ease;
+}
+
+.video-card:hover video {
+transform: scale(1.07);
+}
+
+.product-overlay {
+position: absolute;
+inset: 0;
+padding: 30px;
+display: flex;
+flex-direction: column;
+justify-content: flex-end;
+background: linear-gradient(
+transparent,
+rgba(0,0,0,.88)
+);
+}
+
+.product-overlay h3 {
+font-size: 30px;
+margin: 12px 0;
+color: white;
+}
+
+.product-overlay p {
+color: #e5e7eb;
+line-height: 1.7;
+margin-bottom: 20px;
+}
+
+.product-overlay .button {
+width: fit-content;
+}
+
+@keyframes revealText {
+from {
+opacity: 0;
+transform: translateY(25px);
+}
+
+to {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+}
+
+@media(max-width:768px) {
+
+.hero-video-section {
+    min-height: 75vh;
+}
+
+.video-card {
+    min-height: 380px;
+}
+
+.hero-video-section .hero-content {
+    padding: 60px 25px;
+}
+
+}
