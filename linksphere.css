@@ -1,1 +1,577 @@
+/* =====================================
+   LINKSPHERE — PRODUCT WEBSITE V1.0
+   LXPHERE TECHNOLOGY
+===================================== */
 
+:root {
+    --ls-green: #16a66a;
+    --ls-dark: #087a4c;
+    --ls-light: #eafff3;
+    --ls-text: #172b23;
+    --ls-muted: #687c72;
+    --ls-white: #ffffff;
+}
+
+/* GLOBAL */
+
+body {
+    overflow-x: hidden;
+}
+
+.ls-hero,
+.ls-introduction,
+.ls-story,
+.ls-other-products,
+.ls-cta {
+    box-sizing: border-box;
+}
+
+.ls-hero *,
+.ls-introduction *,
+.ls-story *,
+.ls-other-products *,
+.ls-cta * {
+    box-sizing: border-box;
+}
+
+/* =====================================
+   HERO
+===================================== */
+
+.ls-hero {
+    min-height: 650px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: #073e2c;
+
+    background-image:
+    linear-gradient(
+        90deg,
+        rgba(3,35,25,.95),
+        rgba(3,45,30,.72),
+        rgba(3,35,25,.12)
+    ),
+    url("https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=2000");
+
+    background-position: center;
+    background-size: cover;
+}
+
+.ls-hero-content {
+    max-width: 900px;
+    padding: 90px 8%;
+    position: relative;
+    z-index: 2;
+    animation: lsReveal 1s ease;
+}
+
+.ls-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 40px;
+    color: white;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.ls-brand img {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+}
+
+.ls-eyebrow {
+    color: var(--ls-green);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.ls-hero .ls-eyebrow {
+    color: #8df0bb;
+}
+
+.ls-hero h1 {
+    color: white;
+    font-size: clamp(42px, 6vw, 76px);
+    line-height: 1.12;
+    letter-spacing: -2px;
+    max-width: 850px;
+    margin-bottom: 25px;
+}
+
+.ls-hero h1 span {
+    color: #70e8a8;
+}
+
+.ls-hero-description {
+    color: #e0f4e9;
+    max-width: 620px;
+    font-size: 17px;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+.ls-hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.ls-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    padding: 15px 25px;
+    border-radius: 9px;
+    font-weight: 800;
+    font-size: 14px;
+    transition: .3s ease;
+}
+
+.ls-primary {
+    background: var(--ls-green);
+    color: white;
+}
+
+.ls-primary:hover {
+    background: #0c8552;
+    transform: translateY(-3px);
+}
+
+.ls-outline {
+    color: white;
+    border: 1px solid rgba(255,255,255,.6);
+    background: rgba(255,255,255,.08);
+}
+
+.ls-outline:hover {
+    background: white;
+    color: var(--ls-dark);
+}
+
+.ls-hero-note {
+    color: #d8f7e5;
+    margin-top: 35px;
+    font-size: 13px;
+}
+
+/* =====================================
+   INTRODUCTION
+===================================== */
+
+.ls-introduction {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: center;
+    padding: 110px 8%;
+    background: white;
+}
+
+.ls-intro-text h2,
+.ls-story-content h2 {
+    color: var(--ls-text);
+    font-size: clamp(30px, 4vw, 46px);
+    line-height: 1.2;
+    margin-bottom: 22px;
+}
+
+.ls-intro-text h2 span {
+    color: var(--ls-green);
+}
+
+.ls-intro-text > p:last-child {
+    color: var(--ls-muted);
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+.ls-intro-image {
+    position: relative;
+    height: 390px;
+}
+
+.ls-intro-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 18px;
+}
+
+.ls-image-caption {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background: white;
+    padding: 14px 20px;
+    border-radius: 9px;
+    font-weight: 800;
+    color: var(--ls-dark);
+    box-shadow: 0 5px 25px rgba(0,0,0,.12);
+}
+
+/* =====================================
+   STORY SECTIONS
+===================================== */
+
+.ls-story {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 75px;
+    align-items: center;
+    padding: 100px 8%;
+    background: #f7fbf8;
+}
+
+.ls-story:nth-of-type(even) {
+    background: white;
+}
+
+.ls-reverse .ls-story-image {
+    order: 2;
+}
+
+.ls-reverse .ls-story-content {
+    order: 1;
+}
+
+.ls-story-image {
+    height: 390px;
+    overflow: hidden;
+    border-radius: 18px;
+}
+
+.ls-story-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .7s ease;
+}
+
+.ls-story-image:hover img {
+    transform: scale(1.06);
+}
+
+.ls-story-content > p:not(.ls-eyebrow) {
+    color: var(--ls-muted);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* =====================================
+   EXPANDABLE DETAILS
+===================================== */
+
+.ls-details {
+    margin-top: 25px;
+    border-top: 1px solid #dce9e1;
+    padding-top: 18px;
+}
+
+.ls-details summary {
+    cursor: pointer;
+    list-style: none;
+    color: var(--ls-green);
+    font-weight: 800;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 180px;
+}
+
+.ls-details summary::-webkit-details-marker {
+    display: none;
+}
+
+.ls-details summary span {
+    transition: transform .3s ease;
+}
+
+.ls-details[open] summary span {
+    transform: rotate(180deg);
+}
+
+.ls-details p {
+    color: var(--ls-muted);
+    line-height: 1.9;
+    font-size: 14px;
+    margin-top: 18px;
+    animation: lsReveal .4s ease;
+}
+
+/* =====================================
+   CALL TO ACTION
+===================================== */
+
+.ls-cta {
+    padding: 110px 8%;
+    text-align: center;
+    background:
+    linear-gradient(
+        120deg,
+        #087a4c,
+        #16a66a,
+        #064f37
+    );
+}
+
+.ls-cta-content {
+    max-width: 750px;
+    margin: auto;
+}
+
+.ls-cta .ls-eyebrow {
+    color: #baffd6;
+}
+
+.ls-cta h2 {
+    color: white;
+    font-size: clamp(35px,5vw,55px);
+    line-height: 1.2;
+    margin-bottom: 22px;
+}
+
+.ls-cta h2 span {
+    color: #a5f5c5;
+}
+
+.ls-cta p:not(.ls-eyebrow) {
+    color: #e2f9eb;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.ls-white {
+    background: white;
+    color: var(--ls-dark);
+}
+
+.ls-white:hover {
+    background: #eafff3;
+    transform: translateY(-3px);
+}
+
+/* =====================================
+   OTHER LXPHERE PRODUCTS
+===================================== */
+
+.ls-other-products {
+    padding: 100px 8%;
+    background: white;
+}
+
+.ls-other-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 55px;
+}
+
+.ls-other-heading h2 {
+    color: var(--ls-text);
+    font-size: clamp(32px,4vw,45px);
+    margin-bottom: 15px;
+}
+
+.ls-other-heading > p:last-child {
+    color: var(--ls-muted);
+    line-height: 1.8;
+}
+
+.ls-other-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 30px;
+    max-width: 1050px;
+    margin: auto;
+}
+
+.ls-other-card {
+    border: 1px solid #e6eee9;
+    border-radius: 16px;
+    overflow: hidden;
+    background: white;
+    transition: .35s ease;
+}
+
+.ls-other-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 40px rgba(0,0,0,.08);
+}
+
+.ls-other-image {
+    height: 240px;
+    overflow: hidden;
+}
+
+.ls-other-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .6s ease;
+}
+
+.ls-other-card:hover img {
+    transform: scale(1.06);
+}
+
+.ls-other-content {
+    padding: 30px;
+}
+
+.ls-other-content > span {
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: var(--ls-green);
+}
+
+.ls-other-content h3 {
+    font-size: 26px;
+    color: var(--ls-text);
+    margin: 13px 0;
+}
+
+.ls-other-content p {
+    font-size: 14px;
+    color: var(--ls-muted);
+    line-height: 1.8;
+    margin-bottom: 22px;
+}
+
+.ls-other-content a {
+    color: var(--ls-green);
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.ls-other-content a:hover {
+    color: var(--ls-dark);
+}
+
+/* =====================================
+   ANIMATIONS
+===================================== */
+
+@keyframes lsReveal {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media(max-width:850px) {
+
+    .ls-introduction,
+    .ls-story {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .ls-reverse .ls-story-image,
+    .ls-reverse .ls-story-content {
+        order: initial;
+    }
+
+    .ls-intro-image,
+    .ls-story-image {
+        height: 340px;
+    }
+
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media(max-width:600px) {
+
+    .ls-hero {
+        min-height: 590px;
+        background-position: 60% center;
+    }
+
+    .ls-hero-content {
+        padding: 75px 7%;
+    }
+
+    .ls-hero h1 {
+        font-size: 43px;
+        letter-spacing: -1.5px;
+    }
+
+    .ls-hero-description {
+        font-size: 15px;
+    }
+
+    .ls-hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .ls-button {
+        width: 100%;
+    }
+
+    .ls-introduction,
+    .ls-story,
+    .ls-other-products {
+        padding: 75px 7%;
+    }
+
+    .ls-intro-image,
+    .ls-story-image {
+        height: 250px;
+    }
+
+    .ls-intro-text h2,
+    .ls-story-content h2 {
+        font-size: 32px;
+    }
+
+    .ls-other-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ls-other-image {
+        height: 210px;
+    }
+
+    .ls-cta {
+        padding: 80px 7%;
+    }
+
+}
+
+/* =====================================
+   ACCESSIBILITY
+===================================== */
+
+@media(prefers-reduced-motion:reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+}
