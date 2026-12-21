@@ -2,20 +2,587 @@
 <html lang="en">
 
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="description" content="Discover LinkSphere, a social platform designed to bring people closer, build communities and share meaningful moments.">
+<meta name="description" content="Discover LinkSphere, a social connection and communication platform by LXPHERE Technology. Connect with people, communities and ideas.">
 
 <meta name="theme-color" content="#ffffff">
 
 <title>LinkSphere | Connect Beyond Boundaries</title>
 
-<!-- LXPHERE MAIN STYLES -->
 <link rel="stylesheet" href="style.css?v=44">
 
-<!-- LINKSPHERE STYLES -->
-<link rel="stylesheet" href="linksphere.css?v=1">
+<style>
+
+/* =====================================
+   LINKSPHERE PRODUCT PAGE
+===================================== */
+
+:root {
+    --ls-blue: #1769ff;
+    --ls-dark: #101827;
+    --ls-muted: #64748b;
+    --ls-light: #f4f8ff;
+}
+
+/* GENERAL */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+/* =====================================
+   ANIMATED HERO BACKGROUND
+===================================== */
+
+.ls-hero {
+    min-height: 650px;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(
+        125deg,
+        #061b43,
+        #0754bc,
+        #1769ff,
+        #071a3d
+    );
+    background-size: 300% 300%;
+    animation: gradientMove 16s ease infinite;
+    color: white;
+}
+
+.ls-hero::before,
+.ls-hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.ls-hero::before {
+    width: 450px;
+    height: 450px;
+    top: -150px;
+    right: -100px;
+    background: rgba(255,255,255,.10);
+    filter: blur(5px);
+    animation: floatOne 10s ease-in-out infinite alternate;
+}
+
+.ls-hero::after {
+    width: 350px;
+    height: 350px;
+    bottom: -170px;
+    left: 10%;
+    background: rgba(89,173,255,.20);
+    filter: blur(8px);
+    animation: floatTwo 12s ease-in-out infinite alternate;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes floatOne {
+    from { transform: translate(0,0); }
+    to { transform: translate(-70px,60px); }
+}
+
+@keyframes floatTwo {
+    from { transform: translate(0,0); }
+    to { transform: translate(70px,-50px); }
+}
+
+/* HERO CONTENT */
+
+.ls-hero-inner {
+    width: 100%;
+    max-width: 1250px;
+    margin: auto;
+    padding: 90px 7%;
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 55px;
+    align-items: center;
+}
+
+.ls-hero-text {
+    animation: revealUp 1s ease both;
+}
+
+.ls-label {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #a9d0ff;
+    margin-bottom: 23px;
+}
+
+.ls-hero h1 {
+    color: white;
+    font-size: clamp(43px, 6vw, 76px);
+    line-height: 1.06;
+    letter-spacing: -2.5px;
+    margin: 0 0 25px;
+}
+
+.ls-hero-text > p:not(.ls-label) {
+    color: #e2edff;
+    max-width: 480px;
+    font-size: 17px;
+    line-height: 1.85;
+    margin-bottom: 32px;
+}
+
+.ls-primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 27px;
+    background: white;
+    color: #1256ce;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 750;
+    font-size: 14px;
+    transition: .3s ease;
+}
+
+.ls-primary-btn:hover {
+    background: #eaf2ff;
+    transform: translateY(-4px);
+}
+
+/* HERO IMAGE */
+
+.ls-hero-image {
+    height: 410px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    animation: revealImage 1.2s ease both;
+    box-shadow: 0 25px 70px rgba(0,0,0,.25);
+}
+
+.ls-hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1s ease;
+}
+
+.ls-hero-image:hover img {
+    transform: scale(1.06);
+}
+
+.ls-hero-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        0deg,
+        rgba(4,20,48,.25),
+        transparent 55%
+    );
+}
+
+@keyframes revealUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes revealImage {
+    from {
+        opacity: 0;
+        transform: translateX(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* =====================================
+   INTRODUCTION
+===================================== */
+
+.ls-intro {
+    padding: 105px 7%;
+    text-align: center;
+    background: white;
+}
+
+.ls-intro-inner {
+    max-width: 790px;
+    margin: auto;
+}
+
+.ls-small-label {
+    color: var(--ls-blue);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.ls-intro h2 {
+    color: var(--ls-dark);
+    font-size: clamp(32px, 4vw, 49px);
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.ls-intro p {
+    color: var(--ls-muted);
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+/* =====================================
+   FEATURES
+===================================== */
+
+.ls-features {
+    padding: 95px 7%;
+    background: #f5f8fd;
+}
+
+.ls-features-inner {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.ls-section-heading {
+    max-width: 650px;
+    margin-bottom: 45px;
+}
+
+.ls-section-heading h2 {
+    font-size: clamp(30px, 4vw, 43px);
+    color: var(--ls-dark);
+    letter-spacing: -1.3px;
+    margin-bottom: 14px;
+}
+
+.ls-section-heading p {
+    color: var(--ls-muted);
+    line-height: 1.8;
+}
+
+.ls-feature-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.ls-feature {
+    background: white;
+    padding: 32px;
+    border: 1px solid #e5ebf4;
+    border-radius: 12px;
+    transition: .35s ease;
+    text-decoration: none;
+    display: block;
+}
+
+.ls-feature:hover {
+    transform: translateY(-6px);
+    border-color: #a8c9ff;
+    box-shadow: 0 15px 35px rgba(20,70,140,.08);
+}
+
+.ls-feature-number {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ls-blue);
+    letter-spacing: 1px;
+    margin-bottom: 22px;
+}
+
+.ls-feature h3 {
+    color: var(--ls-dark);
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.ls-feature p {
+    color: var(--ls-muted);
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* =====================================
+   COMMUNITY IMAGE SECTION
+===================================== */
+
+.ls-community {
+    padding: 95px 7%;
+    background: white;
+}
+
+.ls-community-inner {
+    max-width: 1150px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.ls-community-image {
+    height: 370px;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.ls-community-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .8s ease;
+}
+
+.ls-community-image:hover img {
+    transform: scale(1.05);
+}
+
+.ls-community-text h2 {
+    font-size: clamp(31px, 4vw, 45px);
+    line-height: 1.2;
+    color: var(--ls-dark);
+    letter-spacing: -1px;
+    margin-bottom: 20px;
+}
+
+.ls-community-text p {
+    color: var(--ls-muted);
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+/* =====================================
+   ENTER LINKSPHERE
+===================================== */
+
+.ls-enter {
+    padding: 85px 7%;
+    text-align: center;
+    color: white;
+    background: linear-gradient(120deg, #0754bc, #1769ff, #07377d);
+    background-size: 200% 200%;
+    animation: gradientMove 12s ease infinite;
+}
+
+.ls-enter-inner {
+    max-width: 720px;
+    margin: auto;
+}
+
+.ls-enter h2 {
+    color: white;
+    font-size: clamp(32px, 4vw, 47px);
+    margin-bottom: 17px;
+}
+
+.ls-enter p {
+    color: #e2edff;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.ls-enter .ls-primary-btn {
+    color: #1256ce;
+}
+
+/* =====================================
+   DISCOVER OTHER LXPHERE PRODUCTS
+===================================== */
+
+.ls-other-products {
+    padding: 43px 7%;
+    background: #f5f8fd;
+}
+
+.ls-other-inner {
+    max-width: 1050px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.ls-other-heading h3 {
+    font-size: 17px;
+    color: var(--ls-dark);
+    margin: 0 0 5px;
+}
+
+.ls-other-heading p {
+    font-size: 12px;
+    color: var(--ls-muted);
+    margin: 0;
+}
+
+.ls-other-links {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.ls-other-links a {
+    text-decoration: none;
+    color: #1769ff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 11px 16px;
+    background: white;
+    border: 1px solid #e1e9f5;
+    border-radius: 6px;
+    transition: .3s ease;
+}
+
+.ls-other-links a:hover {
+    background: #1769ff;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* =====================================
+   ANIMATED SCROLL REVEAL
+===================================== */
+
+.ls-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.ls-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =====================================
+   MOBILE RESPONSIVENESS
+===================================== */
+
+@media(max-width:800px) {
+
+    .ls-hero-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 75px 7%;
+    }
+
+    .ls-hero {
+        min-height: auto;
+    }
+
+    .ls-hero h1 {
+        font-size: 48px;
+    }
+
+    .ls-hero-image {
+        height: 320px;
+    }
+
+    .ls-community-inner {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .ls-community-image {
+        height: 300px;
+    }
+
+}
+
+@media(max-width:550px) {
+
+    .ls-hero h1 {
+        font-size: 42px;
+        letter-spacing: -1.5px;
+    }
+
+    .ls-hero-text > p:not(.ls-label) {
+        font-size: 15px;
+    }
+
+    .ls-hero-image {
+        height: 250px;
+    }
+
+    .ls-intro,
+    .ls-features,
+    .ls-community {
+        padding: 70px 6%;
+    }
+
+    .ls-feature-list {
+        grid-template-columns: 1fr;
+    }
+
+    .ls-feature {
+        padding: 26px;
+    }
+
+    .ls-other-inner {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .ls-other-links {
+        width: 100%;
+    }
+
+    .ls-community-image {
+        height: 240px;
+    }
+
+}
+
+/* REDUCED MOTION */
+
+@media(prefers-reduced-motion:reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+
+</style>
 
 </head>
 
@@ -117,456 +684,225 @@ stroke-linejoin="round">
 
 </header>
 
-
 <main>
 
 <!-- =====================================
-     LINKSPHERE HERO
+     HERO
 ===================================== -->
 
 <section class="ls-hero">
 
-<div class="ls-hero-overlay"></div>
+<div class="ls-hero-inner">
 
-<div class="ls-hero-content">
+<div class="ls-hero-text">
 
-<div class="ls-brand">
-
-<img src="linksphere-logo.png" alt="LinkSphere Logo">
-
-<span>LINKSPHERE</span>
-
-</div>
-
-<p class="ls-eyebrow">
-A NEW WAY TO CONNECT
+<p class="ls-label">
+A SOCIAL TECHNOLOGY BY LXPHERE
 </p>
 
 <h1>
-Bringing People Closer,
-<span>One Connection at a Time.</span>
+Connection begins with LinkSphere.
 </h1>
 
-<p class="ls-hero-description">
-
-Discover a world where friendships grow,
-moments are shared and communities come
-together. Connect with the people and
-experiences that matter.
-
+<p>
+A place to connect with friends, discover communities
+and share experiences that bring people closer.
 </p>
-
-<div class="ls-hero-buttons">
-
-<a href="#discover" class="ls-button ls-primary">
-Discover LinkSphere →
-</a>
 
 <a
 href="https://linkspherechat.lovable.app/"
 target="_blank"
 rel="noopener noreferrer"
-class="ls-button ls-outline">
+class="ls-primary-btn">
 
-Visit LinkSphere ↗
+Enter LinkSphere →
 
 </a>
 
 </div>
 
-<div class="ls-hero-note">
+<div class="ls-hero-image">
 
-<span>🌍</span>
-Connection without boundaries.
+<img
+src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1200"
+alt="Friends spending time together and sharing a moment">
 
 </div>
 
 </div>
 
 </section>
-
 
 <!-- =====================================
      INTRODUCTION
 ===================================== -->
 
-<section class="ls-introduction section" id="discover">
+<section class="ls-intro ls-reveal">
 
-<div class="ls-intro-text">
+<div class="ls-intro-inner">
 
-<p class="ls-eyebrow">WELCOME TO LINKSPHERE</p>
+<p class="ls-small-label">
+WELCOME TO LINKSPHERE
+</p>
 
 <h2>
-More Than Connections.
-<span>A World of Possibilities.</span>
+More than a platform. A space to connect.
 </h2>
 
 <p>
-
-LinkSphere is a social networking and
-communication platform designed to bring
-people together through meaningful digital
-experiences.
-
-From connecting with friends to discovering
-communities and sharing life's moments,
-LinkSphere makes staying connected more
-meaningful.
-
+LinkSphere brings communication, communities and
+shared experiences into one digital environment.
+Discover a new way to stay connected with the people
+and ideas that matter.
 </p>
 
 </div>
 
-<div class="ls-intro-image">
-
-<img
-src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1200"
-alt="Friends enjoying meaningful moments together"
-loading="lazy">
-
-<div class="ls-image-caption">
-❤️ Together is better.
-</div>
-
-</div>
-
 </section>
-
 
 <!-- =====================================
-     CONNECTION
+     FEATURES
 ===================================== -->
 
-<section class="ls-story section">
+<section class="ls-features">
 
-<div class="ls-story-image">
+<div class="ls-features-inner">
 
-<img
-src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1100"
-alt="People building connections"
-loading="lazy">
+<div class="ls-section-heading ls-reveal">
 
-</div>
-
-<div class="ls-story-content">
-
-<p class="ls-eyebrow">01 / CONNECTION</p>
+<p class="ls-small-label">
+EXPLORE LINKSPHERE
+</p>
 
 <h2>
-🌍 Bringing People Closer.
+Designed around connection.
 </h2>
 
 <p>
-
-Distance shouldn't stop meaningful
-relationships. LinkSphere creates
-opportunities for people to stay connected,
-communicate and strengthen their relationships.
-
+Discover the experiences that make LinkSphere
+a place to connect and communicate.
 </p>
 
-<details class="ls-details">
+</div>
 
-<summary>Discover more <span>↓</span></summary>
+<div class="ls-feature-list">
+
+<a href="https://linkspherechat.lovable.app/" class="ls-feature ls-reveal">
+
+<span class="ls-feature-number">01</span>
+
+<h3>Connect</h3>
 
 <p>
-
-Whether you're connecting with old friends,
-meeting new people or staying close to family,
-LinkSphere brings your digital connections
-closer together.
-
+Build connections and discover people who share
+your interests.
 </p>
 
-</details>
+</a>
+
+<a href="https://linkspherechat.lovable.app/" class="ls-feature ls-reveal">
+
+<span class="ls-feature-number">02</span>
+
+<h3>Communicate</h3>
+
+<p>
+Stay in touch and make conversations more meaningful.
+</p>
+
+</a>
+
+<a href="https://linkspherechat.lovable.app/" class="ls-feature ls-reveal">
+
+<span class="ls-feature-number">03</span>
+
+<h3>Communities</h3>
+
+<p>
+Find spaces where people come together around
+shared interests.
+</p>
+
+</a>
+
+<a href="https://linkspherechat.lovable.app/" class="ls-feature ls-reveal">
+
+<span class="ls-feature-number">04</span>
+
+<h3>Your Space</h3>
+
+<p>
+Create your presence and shape your digital experience.
+</p>
+
+</a>
+
+</div>
 
 </div>
 
 </section>
-
-
-<!-- =====================================
-     SHARING MOMENTS
-===================================== -->
-
-<section class="ls-story ls-reverse section">
-
-<div class="ls-story-image">
-
-<img
-src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?w=1100"
-alt="Friends celebrating and sharing happiness"
-loading="lazy">
-
-</div>
-
-<div class="ls-story-content">
-
-<p class="ls-eyebrow">02 / SHARING MOMENTS</p>
-
-<h2>
-❤️ Every Moment Has a Story.
-</h2>
-
-<p>
-
-Life is full of moments worth remembering.
-Celebrate experiences, share memories
-and let the people around you be part
-of your journey.
-
-</p>
-
-<details class="ls-details">
-
-<summary>Discover more <span>↓</span></summary>
-
-<p>
-
-From everyday experiences to special
-celebrations, LinkSphere encourages people
-to share the moments that make life meaningful.
-
-</p>
-
-</details>
-
-</div>
-
-</section>
-
 
 <!-- =====================================
      COMMUNITY
 ===================================== -->
 
-<section class="ls-story section">
+<section class="ls-community">
 
-<div class="ls-story-image">
+<div class="ls-community-inner">
+
+<div class="ls-community-image ls-reveal">
 
 <img
-src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=1100"
-alt="Friends gathering together"
-loading="lazy">
+src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1100"
+alt="A diverse group of people working and sharing ideas together">
 
 </div>
 
-<div class="ls-story-content">
+<div class="ls-community-text ls-reveal">
 
-<p class="ls-eyebrow">03 / COMMUNITY</p>
+<p class="ls-small-label">
+BUILT FOR PEOPLE
+</p>
 
 <h2>
-🤝 Together, We Belong.
+Every connection has a story.
 </h2>
 
 <p>
-
-Great things happen when people come
-together. Discover communities, exchange
-ideas and build relationships with people
-who share your interests.
-
+From everyday conversations to shared interests,
+LinkSphere creates opportunities for people to
+connect, communicate and discover together.
 </p>
 
-<details class="ls-details">
-
-<summary>Discover more <span>↓</span></summary>
-
-<p>
-
-LinkSphere creates opportunities for
-people to discover communities, participate
-in conversations and build meaningful
-connections around shared interests.
-
-</p>
-
-</details>
+</div>
 
 </div>
 
 </section>
 
-
 <!-- =====================================
-     EXPRESSION
+     ENTER LINKSPHERE
 ===================================== -->
 
-<section class="ls-story ls-reverse section">
+<section class="ls-enter">
 
-<div class="ls-story-image">
-
-<img
-src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=1100"
-alt="A person expressing their personality"
-loading="lazy">
-
-</div>
-
-<div class="ls-story-content">
-
-<p class="ls-eyebrow">04 / EXPRESSION</p>
+<div class="ls-enter-inner ls-reveal">
 
 <h2>
-✨ Your Identity. Your Voice.
+Your connections start here.
 </h2>
 
 <p>
-
-Everyone has a story worth sharing.
-Express your personality, share your
-perspective and let your individuality
-shine.
-
-</p>
-
-<details class="ls-details">
-
-<summary>Discover more <span>↓</span></summary>
-
-<p>
-
-Build your personal identity, customize
-your profile and express yourself in a
-space where your voice matters.
-
-</p>
-
-</details>
-
-</div>
-
-</section>
-
-
-<!-- =====================================
-     PRIVACY AND TRUST
-===================================== -->
-
-<section class="ls-story section">
-
-<div class="ls-story-image">
-
-<img
-src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1100"
-alt="Digital security and technology"
-loading="lazy">
-
-</div>
-
-<div class="ls-story-content">
-
-<p class="ls-eyebrow">05 / PRIVACY & TRUST</p>
-
-<h2>
-🔐 Your Digital Space Matters.
-</h2>
-
-<p>
-
-A meaningful digital experience should
-also respect personal privacy. LinkSphere
-aims to provide an environment where users
-can manage their digital identities and
-interactions.
-
-</p>
-
-<details class="ls-details">
-
-<summary>Discover more <span>↓</span></summary>
-
-<p>
-
-We believe privacy, responsible technology
-and user trust should remain important
-parts of the LinkSphere experience.
-
-</p>
-
-</details>
-
-</div>
-
-</section>
-
-
-<!-- =====================================
-     INNOVATION
-===================================== -->
-
-<section class="ls-story ls-reverse section">
-
-<div class="ls-story-image">
-
-<img
-src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1100"
-alt="Global digital connectivity"
-loading="lazy">
-
-</div>
-
-<div class="ls-story-content">
-
-<p class="ls-eyebrow">06 / INNOVATION</p>
-
-<h2>
-🚀 Connecting Through Innovation.
-</h2>
-
-<p>
-
-Technology continues to change how
-people interact. LinkSphere explores
-new possibilities for digital connection,
-communication and community experiences.
-
-</p>
-
-<details class="ls-details">
-
-<summary>Discover more <span>↓</span></summary>
-
-<p>
-
-Our goal is to keep exploring better
-ways to connect people and create
-meaningful digital experiences.
-
-</p>
-
-</details>
-
-</div>
-
-</section>
-
-
-<!-- =====================================
-     CALL TO ACTION
-===================================== -->
-
-<section class="ls-cta">
-
-<div class="ls-cta-content">
-
-<p class="ls-eyebrow">YOUR CONNECTION STARTS HERE</p>
-
-<h2>
-The World Is Better
-<span>When We're Connected.</span>
-</h2>
-
-<p>
-Discover LinkSphere and become part
-of a growing world of connections.
+Discover LinkSphere and experience a new way
+to connect with people and communities.
 </p>
 
 <a
 href="https://linkspherechat.lovable.app/"
 target="_blank"
 rel="noopener noreferrer"
-class="ls-button ls-white">
+class="ls-primary-btn">
 
 Go to LinkSphere →
 
@@ -576,103 +912,39 @@ Go to LinkSphere →
 
 </section>
 
-
 <!-- =====================================
-     OTHER LXPHERE TECHNOLOGIES
+     OTHER LXPHERE PRODUCTS
 ===================================== -->
 
-<section class="ls-other-products section">
+<section class="ls-other-products">
+
+<div class="ls-other-inner">
 
 <div class="ls-other-heading">
 
-<p class="ls-eyebrow">THE LXPHERE ECOSYSTEM</p>
+<h3>More from LXPHERE</h3>
 
-<h2>
-Explore More From LXPHERE.
-</h2>
-
-<p>
-Discover more technologies and innovations
-being developed under LXPHERE Technology.
-</p>
+<p>Explore our other technologies.</p>
 
 </div>
 
-<div class="ls-other-grid">
-
-
-<!-- LXPHERE AI -->
-
-<article class="ls-other-card">
-
-<div class="ls-other-image">
-
-<img
-src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=900"
-alt="Artificial intelligence technology"
-loading="lazy">
-
-</div>
-
-<div class="ls-other-content">
-
-<span>ARTIFICIAL INTELLIGENCE</span>
-
-<h3>LXPHERE AI</h3>
-
-<p>
-Discover intelligent technology and
-explore new possibilities with artificial
-intelligence.
-</p>
+<div class="ls-other-links">
 
 <a href="lxphere-ai.html">
-Explore LXPHERE AI →
+LXPHERE AI →
 </a>
-
-</div>
-
-</article>
-
-
-<!-- LXCT GAME -->
-
-<article class="ls-other-card">
-
-<div class="ls-other-image">
-
-<img
-src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=900"
-alt="Gaming and digital entertainment"
-loading="lazy">
-
-</div>
-
-<div class="ls-other-content">
-
-<span>GAMING & ENTERTAINMENT</span>
-
-<h3>LXCT Game</h3>
-
-<p>
-Explore our gaming project and discover
-the world of LX CITY.
-</p>
 
 <a href="lxct-game.html">
-Explore LXCT Game →
+LXCT Game →
 </a>
 
 </div>
-
-</article>
 
 </div>
 
 </section>
 
 </main>
-
 
 <!-- =====================================
      LXPHERE FOOTER
@@ -700,16 +972,53 @@ Building Technology. Connecting Possibilities.
 
 </footer>
 
-
 <!-- =====================================
-     LXPHERE MAIN JAVASCRIPT
+     JAVASCRIPT
 ===================================== -->
 
 <script src="script.js"></script>
 
-<!-- LINKSPHERE JAVASCRIPT -->
+<script>
 
-<script src="linksphere.js"></script>
+/* =====================================
+   SCROLL REVEAL ANIMATION
+===================================== */
+
+const revealElements = document.querySelectorAll(".ls-reveal");
+
+if ("IntersectionObserver" in window) {
+
+    const observer = new IntersectionObserver((entries) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("visible");
+
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    }, {
+        threshold: 0.12
+    });
+
+    revealElements.forEach(element => {
+        observer.observe(element);
+    });
+
+} else {
+
+    revealElements.forEach(element => {
+        element.classList.add("visible");
+    });
+
+}
+
+</script>
 
 </body>
 </html>
