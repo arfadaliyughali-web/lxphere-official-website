@@ -229,5 +229,45 @@ document.addEventListener("DOMContentLoaded", () => {
     if (input && input.value.trim()) runSearch();
   };
 
+
+  // Cinematic homepage carousel: pause while the visitor is away or prefers reduced motion.
+  const heroSlides = [...document.querySelectorAll(".lx-hero-slide")];
+  const heroDots = [...document.querySelectorAll(".lx-slide-dots [data-slide]")];
+  const heroCaption = document.getElementById("lxHeroCaption");
+  if (heroSlides.length) {
+    const captions = [
+      "Ideas that move the world forward.",
+      "Connecting people, systems and possibilities.",
+      "Engineering a more capable digital future."
+    ];
+    let activeSlide = 0;
+    let carouselTimer = null;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const showSlide = (next) => {
+      activeSlide = (next + heroSlides.length) % heroSlides.length;
+      heroSlides.forEach((slide, i) => slide.classList.toggle("is-active", i === activeSlide));
+      heroDots.forEach((dot, i) => {
+        const active = i === activeSlide;
+        dot.classList.toggle("is-active", active);
+        dot.setAttribute("aria-pressed", String(active));
+      });
+      if (heroCaption) heroCaption.textContent = captions[activeSlide] || captions[0];
+    };
+    const stopCarousel = () => { if (carouselTimer) window.clearInterval(carouselTimer); carouselTimer = null; };
+    const startCarousel = () => {
+      stopCarousel();
+      if (!reducedMotion && !document.hidden) carouselTimer = window.setInterval(() => showSlide(activeSlide + 1), 6500);
+    };
+    document.getElementById("lxHeroPrev")?.addEventListener("click", () => { showSlide(activeSlide - 1); startCarousel(); });
+    document.getElementById("lxHeroNext")?.addEventListener("click", () => { showSlide(activeSlide + 1); startCarousel(); });
+    heroDots.forEach(dot => dot.addEventListener("click", () => { showSlide(Number(dot.dataset.slide)); startCarousel(); }));
+    document.addEventListener("visibilitychange", () => document.hidden ? stopCarousel() : startCarousel());
+    const hero = document.querySelector(".lx-cinematic-hero");
+    hero?.addEventListener("mouseenter", stopCarousel);
+    hero?.addEventListener("mouseleave", startCarousel);
+    showSlide(0);
+    startCarousel();
+  }
+
   loadIndex();
 });
