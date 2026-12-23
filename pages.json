@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "scope": "LXPHERE official website pages",
   "pages": [
     {
@@ -114,6 +114,20 @@
       "description": "LXPHERE's approach to people-first design, privacy, security, responsible technology and continuous improvement.",
       "url": "index.html#commitments",
       "keywords": "responsibility privacy security trust product development values people-first",
+      "type": "COMPANY"
+    },
+    {
+      "title": "FairCloud — cloud infrastructure",
+      "description": "FairCloud is a cloud infrastructure project in development by LXPHERE Technology, with a planned foundation for compute, storage, networking, security and product operations.",
+      "url": "faircloud.html",
+      "keywords": "FairCloud cloud server compute virtual machine storage database network security backup hosting infrastructure infrastructure-as-a-service",
+      "type": "PRODUCT"
+    },
+    {
+      "title": "LXPHERE company commitments",
+      "description": "How LXPHERE approaches people-first design, privacy, security, trust and responsible product development.",
+      "url": "index.html#commitments",
+      "keywords": "responsible technology privacy security trust accessibility people first design",
       "type": "COMPANY"
     }
   ]
