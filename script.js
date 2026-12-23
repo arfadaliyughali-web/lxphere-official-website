@@ -361,3 +361,11 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountLXTranslator);else mountLXTranslator();
 })();
+
+/* Whole-page translation bridge for all visible and dynamically added content. */
+(()=>{const LANGS=["en","fr","ar","ha","ig","yo"];let ready=false,loading=false;
+window.googleTranslateElementInit=function(){if(!window.google||!google.translate||!google.translate.TranslateElement)return;new google.translate.TranslateElement({pageLanguage:"en",includedLanguages:LANGS.join(","),autoDisplay:false,multilanguagePage:true},"lx-google-translate");ready=true;const v=localStorage.getItem("lxphere-language")||"en";if(v!=="en")setTimeout(()=>choose(v),900)};
+function choose(lang){if(!LANGS.includes(lang))return;localStorage.setItem("lxphere-language",lang);document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";const c=document.querySelector(".goog-te-combo");if(c){c.value=lang;c.dispatchEvent(new Event("change",{bubbles:true}))}else if(!ready&&!loading)load()}
+function load(){loading=true;if(!document.getElementById("lx-google-translate")){const h=document.createElement("div");h.id="lx-google-translate";h.setAttribute("aria-hidden","true");h.style.cssText="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);";document.body.appendChild(h)}if(!document.getElementById("lx-google-translate-script")){const s=document.createElement("script");s.id="lx-google-translate-script";s.src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";s.async=true;s.onerror=()=>{loading=false;console.warn("LXPHERE translation service unavailable")};document.head.appendChild(s)}}
+function init(){const sel=document.getElementById("lx-language-select");if(sel&&!sel.dataset.lxWholePage){sel.dataset.lxWholePage="1";sel.addEventListener("change",()=>choose(sel.value))}document.addEventListener("lxphere:languagechange",()=>choose(localStorage.getItem("lxphere-language")||"en"));const v=localStorage.getItem("lxphere-language")||"en";if(v!=="en"){load();setTimeout(()=>choose(v),1200)}}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init()})();
