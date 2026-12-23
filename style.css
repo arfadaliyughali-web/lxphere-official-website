@@ -310,3 +310,11 @@ body{overflow-x:hidden}
 .lx-cinematic-hero .lx-hero-inner.lx-copy-enter{animation:lxCopyEnter .85s cubic-bezier(.2,.75,.25,1) both}
 @keyframes lxCopyEnter{from{opacity:0;transform:translate3d(64px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
 @media(prefers-reduced-motion:reduce){.lx-cinematic-hero .lx-hero-inner.lx-copy-enter{animation:none}}
+
+/* LXPHERE V7 — animate hero copy once; keep it still while background slides */
+.lx-cinematic-hero .lx-hero-inner{opacity:1;transform:none}
+.lx-cinematic-hero .lx-hero-inner.lx-copy-enter{animation:lxHeroCopyOnce .9s cubic-bezier(.2,.75,.25,1) both}
+@keyframes lxHeroCopyOnce{from{opacity:0;transform:translate3d(56px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+.lx-cinematic-hero .lx-hero-copy{max-width:520px;font-size:clamp(14px,1.15vw,16px);line-height:1.65}
+.lx-cinematic-hero h1{max-width:740px;font-size:clamp(42px,5.6vw,76px)}
+@media(prefers-reduced-motion:reduce){.lx-cinematic-hero .lx-hero-inner.lx-copy-enter{animation:none}}
