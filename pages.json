@@ -1,5 +1,5 @@
 {
-  "version": 7,
+  "version": 8,
   "scope": "LXPHERE official website pages",
   "pages": [
     {
@@ -31,12 +31,12 @@
       "type": "PRODUCTS"
     },
     {
-      "title": "LinkSphere",
-      "description": "A social networking and communication platform being developed to help people connect, communicate and build communities.",
+      "title": "Open LinkSphere app",
+      "description": "Open the LinkSphere social networking application.",
       "url": "https://linkspherechat.lovable.app/",
       "external": true,
-      "keywords": "social networking chat messaging channels community connect",
-      "type": "PRODUCT"
+      "keywords": "open launch login LinkSphere app application",
+      "type": "APP"
     },
     {
       "title": "LXCT Game",
@@ -159,18 +159,18 @@
       "type": "COMPANY"
     },
     {
-      "title": "LXPHERE Vision & Mission",
-      "description": "The official vision, mission and guiding principles of LXPHERE Technology.",
-      "url": "vision-mission.html",
-      "keywords": "vision mission purpose principles human connection innovation responsible technology",
-      "type": "COMPANY"
+      "title": "Aliyu Ghali — Founder and CEO",
+      "description": "Official profile of Aliyu Ghali, Founder and CEO of LXPHERE Technology and Chairman of the Board, LXPHERE Technology.",
+      "url": "leadership.html?person=aliyu",
+      "keywords": "Aliyu Ghali CEO founder chairman board LXPHERE Technology biography leadership",
+      "type": "LEADERSHIP"
     },
     {
-      "title": "Aliyu Ghali — Founder and CEO",
-      "description": "Official profile of Aliyu Ghali, Founder and CEO of LXPHERE Technology and Chairman of the Board of BlinkLX Fair Technology.",
-      "url": "leadership.html?person=aliyu",
-      "keywords": "Aliyu Ghali CEO founder chairman BlinkLX Fair Technology biography leadership",
-      "type": "LEADERSHIP"
+      "title": "Our Approach",
+      "description": "How LXPHERE approaches thoughtful design, useful technology, people-first experiences and responsible development.",
+      "url": "our-approach.html",
+      "keywords": "approach people first design responsible technology practical innovation principles",
+      "type": "COMPANY"
     }
   ]
 }
