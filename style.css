@@ -420,3 +420,6 @@ body{overflow-x:hidden}
 @media(prefers-reduced-motion:reduce){.lx-hero-slide img{transform:none!important;transition:none!important}}
 .nav-links.active{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:700px){.nav-links.active{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Blend the white logo canvas into the clean header so the mark has no visible box. */
+.logo img,.footer-brand .logo img{background:transparent;mix-blend-mode:multiply;object-fit:contain}
