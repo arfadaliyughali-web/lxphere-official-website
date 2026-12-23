@@ -234,11 +234,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const heroSlides = [...document.querySelectorAll(".lx-hero-slide")];
   const heroDots = [...document.querySelectorAll(".lx-slide-dots [data-slide]")];
   const heroCaption = document.getElementById("lxHeroCaption");
+  const heroCount = document.getElementById("lxHeroCount");
+  const heroProgress = document.getElementById("lxHeroProgressBar");
   if (heroSlides.length) {
     const captions = [
-      "Ideas that move the world forward.",
-      "Connecting people, systems and possibilities.",
-      "Engineering a more capable digital future."
+      "Travel. Connect. Discover.",
+      "Making everyday moments matter.",
+      "Bringing people closer together.",
+      "Play, explore and enjoy the experience.",
+      "Building a more connected digital future."
     ];
     let activeSlide = 0;
     let carouselTimer = null;
@@ -252,11 +256,13 @@ document.addEventListener("DOMContentLoaded", () => {
         dot.setAttribute("aria-pressed", String(active));
       });
       if (heroCaption) heroCaption.textContent = captions[activeSlide] || captions[0];
+      if (heroCount) heroCount.textContent = String(activeSlide + 1).padStart(2,"0")+" / "+String(heroSlides.length).padStart(2,"0");
+      if (heroProgress) { heroProgress.style.transition="none"; heroProgress.style.width="0%"; requestAnimationFrame(()=>{heroProgress.style.transition="width 5.2s linear";heroProgress.style.width="100%";}); }
     };
     const stopCarousel = () => { if (carouselTimer) window.clearInterval(carouselTimer); carouselTimer = null; };
     const startCarousel = () => {
       stopCarousel();
-      if (!reducedMotion && !document.hidden) carouselTimer = window.setInterval(() => showSlide(activeSlide + 1), 5200);
+      if (!reducedMotion && !document.hidden) { carouselTimer = window.setInterval(() => showSlide(activeSlide + 1), 5200); }
     };
     document.getElementById("lxHeroPrev")?.addEventListener("click", () => { showSlide(activeSlide - 1); startCarousel(); });
     document.getElementById("lxHeroNext")?.addEventListener("click", () => { showSlide(activeSlide + 1); startCarousel(); });
