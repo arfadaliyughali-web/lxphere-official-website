@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <title>LXPHERE Technology | Building Technology. Connecting Possibilities.</title>
   <link rel="icon" href="lxphere-logo.png" type="image/png">
-  <link rel="stylesheet" href="style.css?v=67">
+  <link rel="stylesheet" href="style.css?v=68">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Organization","name":"LXPHERE Technology","url":"https://arfadaliyughali-web.github.io/lxphere-official-website/","logo":"https://arfadaliyughali-web.github.io/lxphere-official-website/lxphere-logo.png","description":"LXPHERE Technology builds digital products and platforms for a more connected, capable and creative world, spanning social connectivity, interactive entertainment, artificial intelligence and cloud infrastructure."}
   </script>
@@ -45,18 +45,35 @@
 </header>
 
 <main>
-  <section class="lx-hero" id="home">
+  <section class="lx-hero lx-cinematic-hero" id="home" aria-label="LXPHERE introduction">
+    <div class="lx-hero-slides" aria-hidden="true">
+      <div class="lx-hero-slide is-active">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=2200&q=85" alt="" fetchpriority="high">
+      </div>
+      <div class="lx-hero-slide">
+        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=2200&q=85" alt="" loading="lazy">
+      </div>
+      <div class="lx-hero-slide">
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=2200&q=85" alt="" loading="lazy">
+      </div>
+    </div>
+    <div class="lx-hero-overlay"></div>
     <div class="lx-hero-inner">
       <p class="eyebrow">INDEPENDENT TECHNOLOGY COMPANY</p>
       <h1>Building technology<br><span>for what comes next.</span></h1>
-      <p class="lx-hero-copy">LXPHERE Technology builds digital products and platforms for a more connected, capable and creative world. Across social connectivity, interactive entertainment, artificial intelligence and cloud infrastructure, we turn ambitious ideas into useful technology—built with purpose, designed around people and improved through responsible innovation.</p>
+      <p class="lx-hero-copy">We create digital products and platforms that connect people, unlock ideas and make new possibilities real. Explore a growing ecosystem shaped by thoughtful design, practical engineering and responsible innovation.</p>
       <div class="lx-hero-actions"><a class="lx-button" href="#products">Explore our products <span aria-hidden="true">→</span></a><a class="lx-text-link" href="#about">Discover LXPHERE</a></div>
       <div class="lx-hero-foot"><span>INNOVATION</span><i></i><span>CONNECTION</span><i></i><span>TECHNOLOGY</span></div>
     </div>
-    <div class="lx-hero-image" aria-label="People connecting through technology">
-      <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1900&q=90" alt="A diverse team collaborating and building ideas together">
-      <div class="lx-hero-image-shade"></div>
-      <div class="lx-hero-image-caption"><span>PEOPLE. IDEAS. WHAT COMES NEXT.</span><b>LXPHERE / 01</b></div>
+    <div class="lx-hero-caption"><span id="lxHeroCaption">Ideas that move the world forward.</span><span> LXPHERE / TECHNOLOGY </span></div>
+    <div class="lx-hero-controls" aria-label="Hero slides">
+      <button type="button" class="lx-slide-arrow" id="lxHeroPrev" aria-label="Previous slide">←</button>
+      <div class="lx-slide-dots">
+        <button type="button" class="is-active" data-slide="0" aria-label="Show slide 1" aria-pressed="true"></button>
+        <button type="button" data-slide="1" aria-label="Show slide 2" aria-pressed="false"></button>
+        <button type="button" data-slide="2" aria-label="Show slide 3" aria-pressed="false"></button>
+      </div>
+      <button type="button" class="lx-slide-arrow" id="lxHeroNext" aria-label="Next slide">→</button>
     </div>
   </section>
 
@@ -157,6 +174,6 @@
     <a href="index.html#home">Back to top ↑</a>
   </div>
 </footer>
-<script src="script.js?v=67" defer></script>
+<script src="script.js?v=68" defer></script>
 </body>
 </html>
