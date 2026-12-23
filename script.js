@@ -252,11 +252,17 @@ document.addEventListener("DOMContentLoaded", () => {
         dot.setAttribute("aria-pressed", String(active));
       });
       if (heroCaption) heroCaption.textContent = captions[activeSlide] || captions[0];
+      const copy = document.querySelector(".lx-cinematic-hero .lx-hero-inner");
+      if (copy && !reducedMotion) {
+        copy.classList.remove("lx-copy-enter");
+        void copy.offsetWidth;
+        copy.classList.add("lx-copy-enter");
+      }
     };
     const stopCarousel = () => { if (carouselTimer) window.clearInterval(carouselTimer); carouselTimer = null; };
     const startCarousel = () => {
       stopCarousel();
-      if (!reducedMotion && !document.hidden) carouselTimer = window.setInterval(() => showSlide(activeSlide + 1), 6500);
+      if (!reducedMotion && !document.hidden) carouselTimer = window.setInterval(() => showSlide(activeSlide + 1), 5200);
     };
     document.getElementById("lxHeroPrev")?.addEventListener("click", () => { showSlide(activeSlide - 1); startCarousel(); });
     document.getElementById("lxHeroNext")?.addEventListener("click", () => { showSlide(activeSlide + 1); startCarousel(); });
