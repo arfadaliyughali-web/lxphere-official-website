@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "scope": "LXPHERE official website pages",
   "pages": [
     {
@@ -11,7 +11,7 @@
     },
     {
       "title": "About LXPHERE",
-      "description": "Company purpose, principles and approach to technology.",
+      "description": "An independent technology company developing digital products and platforms across social connectivity, gaming, artificial intelligence and cloud infrastructure.",
       "url": "index.html#about",
       "keywords": "about company purpose principles innovation connection",
       "type": "COMPANY"
@@ -32,7 +32,7 @@
     },
     {
       "title": "LinkSphere",
-      "description": "Social networking and communication platform for people and communities.",
+      "description": "A social networking and communication platform being developed to help people connect, communicate and build communities.",
       "url": "https://linkspherechat.lovable.app/",
       "external": true,
       "keywords": "social networking chat messaging channels community connect",
@@ -40,7 +40,7 @@
     },
     {
       "title": "LXCT Game",
-      "description": "LXPHERE gaming project exploring open-world action and adventure.",
+      "description": "An original open-world gaming project in development, exploring a fictional city, characters, missions and interactive experiences.",
       "url": "lxct-game.html",
       "keywords": "game gaming open world action adventure LX CITY",
       "type": "PRODUCT"
@@ -75,9 +75,16 @@
     },
     {
       "title": "LXPHERE AI",
-      "description": "LXPHERE's artificial intelligence initiative and development vision.",
+      "description": "LXPHERE's artificial intelligence initiative, exploring practical intelligent tools and responsible AI-powered digital experiences.",
       "url": "lxphere-ai.html",
       "keywords": "AI artificial intelligence machine learning intelligent tools research",
+      "type": "PRODUCT"
+    },
+    {
+      "title": "FairCloud",
+      "description": "A cloud infrastructure platform in development, envisioned to provide a dependable foundation for applications, data and digital services across the LXPHERE ecosystem.",
+      "url": "faircloud.html",
+      "keywords": "FairCloud cloud infrastructure compute storage networking hosting data platform development LXPHERE Cloud",
       "type": "PRODUCT"
     },
     {
@@ -101,6 +108,13 @@
       "external": true,
       "keywords": "contact email support partnerships",
       "type": "CONTACT"
+    },
+    {
+      "title": "How LXPHERE builds",
+      "description": "LXPHERE's approach to people-first design, privacy, security, responsible technology and continuous improvement.",
+      "url": "index.html#commitments",
+      "keywords": "responsibility privacy security trust product development values people-first",
+      "type": "COMPANY"
     }
   ]
 }
