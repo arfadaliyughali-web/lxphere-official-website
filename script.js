@@ -280,6 +280,18 @@ document.addEventListener("DOMContentLoaded", () => {
     startCarousel();
   }
 
+  // Expand LinkSphere feature descriptions when a visitor taps a card.
+  document.querySelectorAll(".lx-connect-card").forEach(card => {
+    card.addEventListener("click", () => {
+      const expanded = card.getAttribute("aria-expanded") === "true";
+      card.setAttribute("aria-expanded", String(!expanded));
+      const detail = card.querySelector(".lx-connect-detail");
+      if (detail) detail.hidden = expanded;
+      const hint = card.querySelector(".lx-connect-hint");
+      if (hint) hint.firstChild.textContent = expanded ? "Tap to explore " : "Show less ";
+    });
+  });
+
   // Swipeable editorial galleries: touch swipe works naturally; arrows help desktop visitors.
   document.querySelectorAll("[data-scroll]").forEach(button => {
     button.addEventListener("click", () => {
