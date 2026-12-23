@@ -27,7 +27,7 @@ label{display:block;font-weight:750;font-size:12px;margin:13px 0 6px}input,selec
 <section class="login-wrap" id="loginView"><div class="panel"><div class="eyebrow">PRIVATE OWNER ACCESS</div><h1>Sign in to your newsroom</h1><p class="muted">Manage announcements, stories and updates across the LXPHERE brand family.</p><label for="email">Owner email</label><input id="email" type="email" autocomplete="username" value="aliyumuhammadghali0@gmail.com"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password"><button class="btn" id="loginBtn" style="width:100%;margin-top:16px">Sign in securely</button><div class="status hidden" id="loginStatus"></div><p class="notice">Access is restricted to the authorized LXPHERE owner account.</p></div></section>
 
 <div class="shell hidden" id="appView">
-<aside class="side"><small>WORKSPACE</small><button class="active" data-view="overview">▦ &nbsp; Overview</button><button data-view="editor">＋ &nbsp; Create a story</button><button data-view="library">▤ &nbsp; All stories</button><div class="side-bottom"><button id="logoutBtn">↪ &nbsp; Sign out</button></div></aside>
+<aside class="side"><small>WORKSPACE</small><button class="active" data-view="overview">▦ &nbsp; Overview</button><button data-view="editor">＋ &nbsp; Create a story</button><button data-view="library">▤ &nbsp; All stories</button><button data-view="messages">✉ &nbsp; Contact inbox <span id="unreadBadge" class="badge" style="margin-left:auto">0</span></button><div class="side-bottom"><button id="logoutBtn">↪ &nbsp; Sign out</button></div></aside>
 <main>
 <section id="overviewView">
 <div class="page-head"><div><div class="eyebrow">LXPHERE TECHNOLOGY / PUBLISHING</div><h1>Newsroom overview</h1><p>Your central publishing desk for every connected brand.</p></div><button class="btn" id="newStoryBtn">＋ Create story</button></div>
@@ -55,6 +55,11 @@ label{display:block;font-weight:750;font-size:12px;margin:13px 0 6px}input,selec
 <div class="page-head"><div><div class="eyebrow">CONTENT LIBRARY</div><h1>All stories</h1><p>Search, filter, edit or remove your newsroom content.</p></div><button class="btn" id="libraryNewBtn">＋ Create story</button></div>
 <div class="panel"><div class="filters"><input id="searchPosts" type="search" placeholder="Search headlines…"><select id="filterBrand"><option value="">All brands</option><option>LXPHERE Technology</option><option>LinkSphere</option><option>LXCT Game</option><option>FairCloud</option><option>LXPHERE AI</option></select><select id="filterStatus"><option value="">All statuses</option><option value="published">Published</option><option value="draft">Drafts</option></select></div><div id="allPosts" class="muted">Loading stories…</div></div>
 </section>
+<section id="messagesView" class="hidden">
+<div class="page-head"><div><div class="eyebrow">COMPANY COMMUNICATIONS</div><h1>Contact inbox</h1><p>Messages submitted through the public LXPHERE contact page. Replies go to the sender’s email.</p></div><button class="btn secondary" id="refreshMessagesBtn">↻ Refresh inbox</button></div>
+<div class="stats"><div class="stat"><span>Total enquiries</span><strong id="messageTotal">0</strong></div><div class="stat"><span>New</span><strong id="messageNew">0</strong></div><div class="stat"><span>Read</span><strong id="messageRead">0</strong></div><div class="stat"><span>Replied</span><strong id="messageReplied">0</strong></div></div>
+<div class="panel"><div class="filters"><input id="messageSearch" type="search" placeholder="Search names, email or message…"><select id="messageStatus"><option value="">All messages</option><option value="new">New</option><option value="read">Read</option><option value="replied">Replied</option><option value="archived">Archived</option></select></div><div id="messageList" class="muted">Loading contact messages…</div></div>
+</section>
 </main></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -71,8 +76,8 @@ const clean=s=>window.DOMPurify.sanitize(s||"",{ALLOWED_TAGS:["p","br","h2","h3"
 function message(id,text,type=""){const el=$(id);el.textContent=text;el.className="status "+type;}
 function slugify(s){return (s||"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,90)||"lxphere-news";}
 function dateText(v){return v?new Date(v).toLocaleString():"Not scheduled";}
-function showView(name){["overview","editor","library"].forEach(v=>$(v+"View").classList.toggle("hidden",v!==name));document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===name));window.scrollTo({top:0,behavior:"smooth"});}
-async function sessionCheck(){const {data:{session}}=await db.auth.getSession();if(session?.user?.email?.toLowerCase()===OWNER){$("loginView").classList.add("hidden");$("appView").classList.remove("hidden");$("signedInAs").textContent=session.user.email;await loadPosts();}else{if(session)await db.auth.signOut();$("appView").classList.add("hidden");$("loginView").classList.remove("hidden");}}
+function showView(name){["overview","editor","library","messages"].forEach(v=>$(v+"View").classList.toggle("hidden",v!==name));document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===name));window.scrollTo({top:0,behavior:"smooth"});}
+async function sessionCheck(){const {data:{session}}=await db.auth.getSession();if(session?.user?.email?.toLowerCase()===OWNER){$("loginView").classList.add("hidden");$("appView").classList.remove("hidden");$("signedInAs").textContent=session.user.email;await loadPosts();await loadMessages();}else{if(session)await db.auth.signOut();$("appView").classList.add("hidden");$("loginView").classList.remove("hidden");}}
 $("loginBtn").onclick=async()=>{const email=$("email").value.trim().toLowerCase();if(email!==OWNER)return message("loginStatus","This account is not authorized for the owner workspace.","error");message("loginStatus","Signing in…");const {error}=await db.auth.signInWithPassword({email,password:$("password").value});if(error)return message("loginStatus",error.message,"error");$("loginStatus").classList.add("hidden");await sessionCheck();};
 $("logoutBtn").onclick=async()=>{await db.auth.signOut();await sessionCheck();};
 document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>showView(b.dataset.view));
@@ -92,6 +97,40 @@ function editPost(p){resetForm();editingId=p.id;$("editorHeading").textContent="
 async function uploadCover(){const f=$("coverFile").files[0];if(!f)return $("coverUrl").value.trim()||null;const ext=(f.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");const path="owner/"+Date.now()+"-"+Math.random().toString(36).slice(2,8)+"."+ext;const {error}=await db.storage.from("newsroom-media").upload(path,f,{cacheControl:"3600",upsert:false,contentType:f.type});if(error)throw error;return db.storage.from("newsroom-media").getPublicUrl(path).data.publicUrl;}
 async function save(status){const title=$("title").value.trim();if(!title)return message("editorStatus","Please add a headline.","error");const body=clean($("bodyEditor").innerHTML);if(!body.replace(/<[^>]*>/g,"").trim())return message("editorStatus","Please write the story content.","error");message("editorStatus","Saving your story…");try{const image=await uploadCover();let publishedAt=$("publishDate").value?new Date($("publishDate").value).toISOString():null;if(status==="published"&&!publishedAt)publishedAt=new Date().toISOString();const row={brand:$("brand").value,category:$("category").value,title,excerpt:$("excerpt").value.trim(),body,author_name:$("author").value.trim()||"LXPHERE Newsroom",slug:slugify($("slug").value||title),cover_image_url:image,status,featured:$("featured").checked,published_at:status==="published"?publishedAt:null,updated_at:new Date().toISOString()};let q;if(editingId)q=await db.from("lxphere_newsroom").update(row).eq("id",editingId);else q=await db.from("lxphere_newsroom").insert(row);if(q.error)throw q.error;message("editorStatus",status==="published"?"Story published. It will appear in the public newsroom at its publish time.":"Draft saved successfully.","success");await loadPosts();setTimeout(()=>showView("overview"),800);}catch(e){message("editorStatus","Could not save: "+(e.message||String(e)),"error");}}
 $("saveDraftBtn").onclick=()=>save("draft");$("publishBtn").onclick=()=>save("published");
+
+let contactMessages=[];
+async function loadMessages(){
+ const {data,error}=await db.from("lxphere_contact_messages").select("*").order("created_at",{ascending:false});
+ if(error){$("messageList").textContent="Could not load messages: "+error.message;return;}
+ contactMessages=data||[];$("messageTotal").textContent=contactMessages.length;$("messageNew").textContent=contactMessages.filter(m=>m.status==="new").length;$("messageRead").textContent=contactMessages.filter(m=>m.status==="read").length;$("messageReplied").textContent=contactMessages.filter(m=>m.status==="replied").length;$("unreadBadge").textContent=contactMessages.filter(m=>m.status==="new").length;renderMessages();
+}
+function renderMessages(){
+ const q=$("messageSearch").value.trim().toLowerCase(),status=$("messageStatus").value;
+ const list=contactMessages.filter(m=>(!status||m.status===status)&&(!q||[m.name,m.email,m.topic,m.message].join(" ").toLowerCase().includes(q)));
+ const root=$("messageList");root.innerHTML="";
+ if(!list.length){root.textContent="No contact messages match this view.";return;}
+ list.forEach(m=>{
+  const box=document.createElement("article");box.className="panel";box.style.marginBottom="12px";
+  const top=document.createElement("div");top.className="row between";
+  const who=document.createElement("div");const name=document.createElement("h2");name.textContent=m.name;const email=document.createElement("p");email.className="sub";email.textContent=m.email+" · "+m.topic+" · "+new Date(m.created_at).toLocaleString();who.append(name,email);
+  const badge=document.createElement("span");badge.className="badge "+(m.status==="new"?"draft":m.status==="replied"?"published":"");badge.textContent=m.status.toUpperCase();top.append(who,badge);
+  const body=document.createElement("p");body.style.whiteSpace="pre-wrap";body.style.margin="15px 0";body.textContent=m.message;box.append(top,body);
+  if(m.admin_reply){const prior=document.createElement("div");prior.className="status success";prior.textContent="Previous reply: "+m.admin_reply;box.append(prior);}
+  const label=document.createElement("label");label.textContent="Reply to "+m.name;
+  const area=document.createElement("textarea");area.rows=4;area.placeholder="Write your reply…";area.value=m.status==="replied"?(m.admin_reply||""):"";
+  const actions=document.createElement("div");actions.className="row";actions.style.marginTop="10px";
+  const send=document.createElement("button");send.className="btn";send.textContent=m.status==="replied"?"Send another reply":"Send reply";send.onclick=async()=>{
+   const reply=area.value.trim();if(reply.length<2){alert("Please write your reply first.");return;}if(!confirm("Send this reply to "+m.email+"?"))return;
+   send.disabled=true;send.textContent="Sending…";
+   try{const {data,error}=await db.functions.invoke("lxphere-contact-reply",{body:{message_id:m.id,reply}});if(error)throw error;if(data?.error)throw new Error(data.error);alert(data?.message||"Reply sent.");await loadMessages();}
+   catch(e){alert(e.message||"Could not send reply.");send.disabled=false;send.textContent="Try again";}
+  };
+  const mark=document.createElement("button");mark.className="btn secondary";mark.textContent=m.status==="new"?"Mark as read":m.status==="archived"?"Restore":"Archive";
+  mark.onclick=async()=>{const next=m.status==="new"?"read":m.status==="archived"?"read":"archived";const {error}=await db.from("lxphere_contact_messages").update({status:next,updated_at:new Date().toISOString()}).eq("id",m.id);if(error){alert(error.message);return;}await loadMessages();};
+  actions.append(send,mark);box.append(label,area,actions);root.append(box);
+ });
+}
+$("refreshMessagesBtn").onclick=loadMessages;$("messageSearch").addEventListener("input",renderMessages);$("messageStatus").addEventListener("change",renderMessages);
 async function loadPosts(){const {data,error}=await db.from("lxphere_newsroom").select("*").order("updated_at",{ascending:false});if(error){console.error(error);return;}posts=data||[];$("totalCount").textContent=posts.length;$("publishedCount").textContent=posts.filter(p=>p.status==="published").length;$("draftCount").textContent=posts.filter(p=>p.status==="draft").length;renderRecent();renderLibrary();}
 function card(p){const div=document.createElement("div");div.className="post";const img=document.createElement("img");img.className="thumb";img.src=p.cover_image_url||"lxphere-logo.png";img.alt="";const info=document.createElement("div");const h=document.createElement("h3");h.textContent=p.title;const meta=document.createElement("p");meta.textContent=p.brand+" · "+p.category+" · "+dateText(p.updated_at);const badge=document.createElement("span");badge.className="badge "+p.status;badge.textContent=p.status==="published"?(p.published_at&&new Date(p.published_at)>new Date()?"Scheduled":"Published"):"Draft";info.append(h,meta,badge);const actions=document.createElement("div");actions.className="post-actions";const edit=document.createElement("button");edit.className="btn secondary";edit.textContent="Edit";edit.onclick=()=>editPost(p);const del=document.createElement("button");del.className="btn danger";del.textContent="Delete";del.onclick=()=>deletePost(p);actions.append(edit,del);div.append(img,info,actions);return div;}
 function renderRecent(){const el=$("recentList");el.innerHTML="";if(!posts.length){el.textContent="No stories yet. Create your first newsroom story.";return;}posts.slice(0,5).forEach(p=>el.append(card(p)));}
