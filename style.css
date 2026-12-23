@@ -452,3 +452,12 @@ body{font-family:Inter,"Segoe UI",Arial,sans-serif;letter-spacing:-.008em}
 .site-footer{border-top:1px solid #e8edf3}
 @media(max-width:700px){.navbar{min-height:72px;padding:10px 4%}.search-container{width:min(240px,48vw)}.search-results{right:-48px;width:min(440px,calc(100vw - 20px))}.search-result-item{grid-template-columns:minmax(0,1fr) auto 14px;gap:7px}.search-result-type{font-size:8px}.logo{font-size:20px}.logo img{width:34px;height:34px}}
 @media(prefers-reduced-motion:reduce){.search-result-item,.lxp-card{transition:none}}
+
+/* Six-language footer selector */
+.lx-language-switcher{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:22px 16px 10px;margin:22px auto 0;border-top:1px solid rgba(125,145,170,.22);font-size:13px}
+.lx-language-label{font-weight:700}
+.lx-language-switcher select{min-width:155px;padding:11px 36px 11px 13px;border:1px solid #d6deea;border-radius:9px;background:#fff;color:#172438;font:inherit;font-weight:600}
+.lx-language-switcher select:focus-visible{outline:3px solid #8ab4ff;outline-offset:2px}
+html[dir=rtl] .lx-language-switcher{direction:rtl}
+html[dir=rtl] #navLinks{direction:rtl}
+@media(max-width:600px){.lx-language-switcher{padding-top:16px}.lx-language-switcher select{min-width:135px}}
