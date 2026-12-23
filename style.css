@@ -122,3 +122,19 @@ body{overflow-x:hidden}
 @media(max-width:900px){.lx-hero{min-height:630px}.lx-product{grid-template-columns:42px 1fr 170px;gap:16px}.lx-product-art{height:125px}.lx-impact-strip{padding-left:5%;padding-right:5%}}
 @media(max-width:680px){.lx-hero{display:flex;flex-direction:column;min-height:0}.lx-hero-inner{padding:78px 7% 55px}.lx-hero-image{min-height:320px;height:320px;width:100%}.lx-impact-strip{grid-template-columns:1fr;padding:14px 7%}.lx-impact-strip>div{border-right:0;border-bottom:1px solid #dfe7f2;padding:13px 4px}.lx-impact-strip>div:last-child{border-bottom:0}.lx-about-visual{grid-template-rows:115px 115px;gap:9px;margin-top:48px}.lx-product{grid-template-columns:30px 1fr;gap:12px;padding:25px 4px}.lx-product:hover{padding-left:4px;padding-right:4px;transform:none}.lx-product-art{grid-column:2;height:155px;margin-top:9px}.lx-product h3{font-size:25px}.lx-news{padding-left:7%;padding-right:7%}.lx-contact h2{letter-spacing:-2.5px}}
 @media(prefers-reduced-motion:reduce){.reveal-ready .reveal{opacity:1;transform:none;transition:none}.lx-hero-image img{animation:none}}
+
+
+/* LXPHERE shared footer — one consistent component across every public page */
+.site-footer{padding:54px 7% 22px!important;background:#fff!important;color:var(--lx-ink)!important}
+.footer-main{max-width:1260px;margin:0 auto 38px;display:grid;grid-template-columns:1.45fr 1fr 1fr 1fr;gap:34px}
+.footer-brand .logo{margin-bottom:18px}
+.footer-brand>p{margin:0;color:var(--lx-ink)!important;font-size:15px!important;font-weight:650;line-height:1.65}
+.footer-note{display:block;margin-top:13px;color:var(--lx-muted);font-size:11px}
+.footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.footer-column h2{margin:3px 0 7px;color:var(--lx-ink);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.footer-column a{color:var(--lx-muted);font-size:12px;transition:color .2s,transform .2s}
+.footer-column a:hover{color:var(--lx-blue);transform:translateX(3px)}
+.site-footer .footer-bottom{max-width:1260px;margin:auto;padding-top:19px;border-top:1px solid var(--lx-line);display:flex;align-items:center;justify-content:space-between;gap:16px;color:#98a2b3;font-size:11px}
+.site-footer .footer-bottom a{color:var(--lx-blue);font-weight:700}
+@media(max-width:760px){.site-footer{padding:40px 6% 20px!important}.footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 22px}.footer-brand{grid-column:1/-1}.site-footer .footer-bottom{align-items:flex-start;flex-direction:column;gap:9px}}
+@media(max-width:420px){.footer-main{grid-template-columns:1fr 1fr;gap:25px 14px}.footer-brand{grid-column:1/-1}.footer-column h2{font-size:11px}.footer-column a{font-size:11px}}
