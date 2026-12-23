@@ -388,3 +388,9 @@ body{overflow-x:hidden}
 @media(max-width:760px){.navbar{min-height:70px;padding:10px 4%;gap:10px}.nav-links{left:3%;right:3%;padding:13px;grid-template-columns:repeat(2,minmax(0,1fr))!important;max-height:75vh;overflow:auto}.nav-links a{min-height:46px;padding:11px;font-size:12px}.menu-btn{width:42px;height:42px}.lx-connect-section{padding:65px 6%;grid-template-columns:1fr;gap:28px}.lx-connect-grid{gap:9px}.lx-connect-grid article{padding:15px;min-height:118px}.lx-cinematic-hero h1{font-size:clamp(40px,11vw,58px)!important}.lx-cinematic-hero .lx-hero-copy{max-width:320px}}
 @media(max-width:390px){.header-actions{gap:6px}.search-container{width:min(42vw,180px)}.logo{gap:6px;font-size:19px}.logo img{width:34px;height:34px}}
 @media(prefers-reduced-motion:reduce){.lx-hero-slide img,.nav-links a,.menu-btn span{transition:none}}
+
+/* LinkSphere feature showcase relocated from the LXPHERE corporate homepage */
+.ls-connect-on-product{max-width:1200px;padding:78px 7%;grid-template-columns:.8fr 1.2fr}
+.ls-connect-on-product .lx-connect-copy h2{font-size:clamp(32px,4vw,48px)}
+.ls-connect-on-product .lx-connect-grid article{min-height:125px}
+@media(max-width:760px){.ls-connect-on-product{padding:62px 6%;grid-template-columns:1fr}}
