@@ -1,770 +1,103 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<meta name="description" content="LXPHERE Technology builds innovative digital products, gaming experiences and artificial intelligence solutions designed to connect people and create possibilities.">
-
-<meta name="theme-color" content="#ffffff">
-
-<title>LXPHERE | Technology for Tomorrow</title>
-
-<link rel="stylesheet" href="style.css?v=44">
-
-<style>
-
-/* =====================================
-   LXPHERE 4.0 HOMEPAGE DESIGN
-===================================== */
-
-.hero-image-section {
-    min-height: 590px;
-    position: relative;
-    display: flex;
-    align-items: center;
-    overflow: hidden;
-    isolation: isolate;
-    background: #071426;
-    color: white;
-}
-
-.hero-image-section::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    background-image: url("https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=2000");
-    background-size: cover;
-    background-position: center;
-    animation: heroImageMotion 22s ease-in-out infinite alternate;
-}
-
-.hero-image-section::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(
-        90deg,
-        rgba(5,15,35,.93),
-        rgba(5,15,35,.65),
-        rgba(5,15,35,.12)
-    );
-}
-
-.hero-image-content {
-    max-width: 850px;
-    padding: 100px 8%;
-    position: relative;
-    z-index: 2;
-    animation: heroReveal 1.2s ease;
-}
-
-.hero-image-content .eyebrow {
-    color: #8db8ff;
-}
-
-.hero-image-content h1 {
-    color: white;
-    font-size: clamp(40px,6vw,76px);
-    line-height: 1.08;
-    letter-spacing: -2px;
-    margin-bottom: 25px;
-}
-
-.hero-image-content p:not(.eyebrow) {
-    color: #e3eaf5;
-    font-size: 17px;
-    line-height: 1.8;
-    max-width: 620px;
-    margin-bottom: 30px;
-}
-
-.hero-image-content .button {
-    background: #1769ff;
-}
-
-@keyframes heroImageMotion {
-    from { transform: scale(1); }
-    to { transform: scale(1.12); }
-}
-
-@keyframes heroReveal {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* PRODUCT IMAGE CARDS */
-
-.product-card {
-    padding: 0;
-    overflow: hidden;
-    border-radius: 16px;
-    background: white;
-}
-
-.product-image {
-    width: 100%;
-    height: 230px;
-    overflow: hidden;
-    background: #eaf0fa;
-}
-
-.product-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform .7s ease;
-}
-
-.product-card:hover .product-image img {
-    transform: scale(1.07);
-}
-
-.product-card-content {
-    padding: 28px;
-}
-
-.product-card-content > span {
-    display: block;
-    color: #1769ff;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    margin-bottom: 14px;
-}
-
-.product-card-content h3 {
-    color: #14213d;
-    font-size: 24px;
-    margin-bottom: 12px;
-}
-
-.product-card-content p {
-    color: #64748b;
-    font-size: 14px;
-    line-height: 1.8;
-    margin-bottom: 22px;
-}
-
-.product-card-content .button {
-    font-size: 13px;
-}
-
-/* INNOVATION IMAGE */
-
-.innovation {
-    position: relative;
-    overflow: hidden;
-}
-
-.innovation-content {
-    max-width: 800px;
-    position: relative;
-    z-index: 2;
-}
-
-.innovation-visual {
-    width: 100%;
-    max-width: 900px;
-    height: 300px;
-    margin-top: 40px;
-    overflow: hidden;
-    border-radius: 18px;
-}
-
-.innovation-visual img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-/* NEWS */
-
-.news-card {
-    background: white;
-    border: 1px solid #e5eaf2;
-    padding: 28px;
-    margin-top: 25px;
-    border-radius: 14px;
-}
-
-/* MOBILE */
-
-@media(max-width:650px) {
-
-    .hero-image-section {
-        min-height: 520px;
-    }
-
-    .hero-image-content {
-        padding: 75px 7%;
-    }
-
-    .hero-image-content h1 {
-        font-size: 42px;
-        letter-spacing: -1px;
-    }
-
-    .hero-image-content p:not(.eyebrow) {
-        font-size: 15px;
-    }
-
-    .product-image {
-        height: 210px;
-    }
-
-    .innovation-visual {
-        height: 210px;
-    }
-
-}
-
-/* ACCESSIBILITY */
-
-@media(prefers-reduced-motion:reduce) {
-
-    .hero-image-section::before {
-        animation: none;
-    }
-
-    .hero-image-content {
-        animation: none;
-    }
-
-}
-
-</style>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="LXPHERE Technology builds digital products, gaming experiences and intelligent technology. Building Technology. Connecting Possibilities.">
+  <meta property="og:title" content="LXPHERE Technology">
+  <meta property="og:description" content="Building Technology. Connecting Possibilities.">
+  <meta property="og:type" content="website">
+  <title>LXPHERE Technology | Building Technology. Connecting Possibilities.</title>
+  <link rel="icon" href="lxphere-logo.png" type="image/png">
+  <link rel="stylesheet" href="style.css?v=60">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Organization","name":"LXPHERE Technology","url":"https://arfadaliyughali-web.github.io/lxphere-official-website/","logo":"https://arfadaliyughali-web.github.io/lxphere-official-website/lxphere-logo.png","description":"A technology company developing digital products, gaming experiences and artificial intelligence solutions."}
+  </script>
 </head>
-
 <body>
-
-<!-- =====================================
-     HEADER
-===================================== -->
-
-<header>
-
-<nav class="navbar">
-
-<button
-class="menu-btn"
-id="menuBtn"
-aria-label="Open navigation menu"
-aria-expanded="false">
-
-☰
-
-</button>
-
-<a href="index.html" class="logo">
-
-<img src="lxphere-logo.png" alt="LXPHERE Logo">
-
-<span class="brand-name">
-LXPHERE<span>.</span>
-</span>
-
-</a>
-
-<div class="header-actions">
-
-<div class="search-container">
-
-<form id="siteSearchForm" class="search-box">
-
-<input
-type="search"
-id="siteSearch"
-placeholder="Search LXPHERE..."
-autocomplete="off"
-aria-label="Search LXPHERE">
-
-<button type="submit" aria-label="Search">
-🔍
-</button>
-
-</form>
-
-<div
-id="searchResults"
-class="search-results"
-role="listbox">
-</div>
-
-</div>
-
-<a
-href="admin.html"
-class="admin-icon"
-aria-label="Administrator login"
-title="Administrator">
-
-<svg
-width="21"
-height="21"
-viewBox="0 0 24 24"
-fill="none"
-stroke="currentColor"
-stroke-width="2"
-stroke-linecap="round"
-stroke-linejoin="round">
-
-<circle cx="12" cy="8" r="4"></circle>
-<path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path>
-
-</svg>
-
-</a>
-
-</div>
-
-<div class="nav-links" id="navLinks">
-
-<a href="#home">Home</a>
-<a href="#about">About</a>
-<a href="leadership.html">Leadership</a>
-<a href="#products">Products</a>
-<a href="#innovation">Innovation</a>
-<a href="#news">News</a>
-<a href="#contact">Contact</a>
-
-</div>
-
-</nav>
-
+<header class="site-header">
+  <nav class="navbar" aria-label="Main navigation">
+    <button class="menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    <a class="logo" href="index.html" aria-label="LXPHERE home">
+      <img src="lxphere-logo.png" alt="">
+      <span class="brand-name">LXPHERE<span>.</span></span>
+    </a>
+    <div class="header-actions">
+      <div class="search-container">
+        <form id="siteSearchForm" class="search-box" role="search">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+          <input id="siteSearch" type="search" placeholder="Search LXPHERE" autocomplete="off" aria-label="Search all LXPHERE website pages">
+          <button type="submit" aria-label="Submit search">↵</button>
+        </form>
+        <div id="searchResults" class="search-results" role="listbox" aria-label="Search results"></div>
+      </div>
+      <a href="admin.html" class="admin-icon" aria-label="Owner administration" title="Owner administration">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.5 20c.7-4 3.2-6 7.5-6s6.8 2 7.5 6"></path></svg>
+      </a>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="#home">Home</a><a href="#about">About</a><a href="leadership.html">Leadership</a>
+      <a href="#products">Products</a><a href="#innovation">Innovation</a><a href="#news">News</a><a href="#contact">Contact</a>
+    </div>
+  </nav>
 </header>
 
 <main>
-
-<!-- =====================================
-     HOME / HERO
-===================================== -->
-
-<section class="hero-image-section" id="home">
-
-<div class="hero-image-content">
-
-<p class="eyebrow">
-WELCOME TO LXPHERE TECHNOLOGY
-</p>
-
-<h1>
-Building Technology.
-Connecting Possibilities.
-</h1>
-
-<p>
-We build innovative digital products, interactive
-experiences and intelligent technologies that bring
-people together and create new possibilities.
-</p>
-
-<a href="#products" class="button">
-Explore Our Products →
-</a>
-
-</div>
-
-</section>
-
-<!-- =====================================
-     ABOUT LXPHERE
-===================================== -->
-
-<section class="about section" id="about">
-
-<div class="about-visual">
-
-<div class="about-glow"></div>
-
-<div class="about-photo photo-one">
-
-<img
-src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=900"
-alt="People connecting and sharing experiences">
-
-</div>
-
-<div class="about-photo photo-two">
-
-<img
-src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=900"
-alt="Technology team collaborating">
-
-</div>
-
-<div class="about-photo photo-three">
-
-<img
-src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=900"
-alt="People working together">
-
-</div>
-
-<div class="about-photo photo-four">
-
-<img
-src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=600"
-alt="Person portrait">
-
-</div>
-
-<div class="floating-label">
-
-<span class="live-dot"></span>
-Connecting Possibilities
-
-</div>
-
-</div>
-
-<div class="about-content">
-
-<p class="eyebrow">
-ABOUT LXPHERE
-</p>
-
-<h2>
-Technology That Brings
-<span>Possibilities to Life.</span>
-</h2>
-
-<p class="about-description">
-
-LXPHERE is a technology company focused on
-developing innovative digital products, gaming
-experiences and artificial intelligence solutions.
-
-We believe technology should connect people,
-inspire creativity and open doors to new possibilities.
-
-</p>
-
-<a href="#products" class="about-button">
-Discover Our Ecosystem →
-</a>
-
-<div class="about-leadership">
-
-<a href="leadership.html" class="about-button">
-Meet Our Leadership →
-</a>
-
-</div>
-
-</div>
-
-<div class="about-bottom">
-
-<div>
-
-<span>01</span>
-
-<h3>Innovation</h3>
-
-<p>
-Exploring ideas and developing solutions
-for tomorrow.
-</p>
-
-</div>
-
-<div>
-
-<span>02</span>
-
-<h3>Connection</h3>
-
-<p>
-Building digital experiences that bring
-people closer together.
-</p>
-
-</div>
-
-<div>
-
-<span>03</span>
-
-<h3>Technology</h3>
-
-<p>
-Creating meaningful products through
-technology and creativity.
-</p>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- =====================================
-     OUR PRODUCTS
-===================================== -->
-
-<section class="products section" id="products">
-
-<p class="eyebrow">
-OUR TECHNOLOGY ECOSYSTEM
-</p>
-
-<h2>
-Discover Our Products
-</h2>
-
-<p>
-Different innovations. One technology ecosystem.
-</p>
-
-<div class="product-grid">
-
-<!-- LINKSPHERE -->
-
-<article class="product-card">
-
-<div class="product-image">
-
-<img
-src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=900"
-alt="Friends communicating and connecting">
-
-</div>
-
-<div class="product-card-content">
-
-<span>01 / SOCIAL CONNECTIVITY</span>
-
-<h3>LinkSphere</h3>
-
-<p>
-A social networking and communication platform
-designed to connect people, communities and
-ideas through meaningful digital experiences.
-</p>
-
-<!-- CORRECTED LINK: PRODUCT PAGE -->
-
-<a href="linksphere.html" class="button">
-
-Explore LinkSphere →
-
-</a>
-
-</div>
-
-</article>
-
-<!-- LXCT GAME -->
-
-<article class="product-card">
-
-<div class="product-image">
-
-<img
-src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=900"
-alt="People enjoying video games">
-
-</div>
-
-<div class="product-card-content">
-
-<span>02 / GAMING</span>
-
-<h3>LXCT Game</h3>
-
-<p>
-An ambitious gaming project exploring
-open-world action and adventure experiences.
-Enter LX CITY and discover a new world.
-</p>
-
-<a href="lxct-game.html" class="button">
-Explore LXCT →
-</a>
-
-</div>
-
-</article>
-
-<!-- LXPHERE AI -->
-
-<article class="product-card">
-
-<div class="product-image">
-
-<img
-src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=900"
-alt="Artificial intelligence technology">
-
-</div>
-
-<div class="product-card-content">
-
-<span>03 / ARTIFICIAL INTELLIGENCE</span>
-
-<h3>LXPHERE AI</h3>
-
-<p>
-An intelligent technology system exploring
-artificial intelligence and new ways for
-people to interact with digital systems.
-</p>
-
-<a href="lxphere-ai.html" class="button">
-Explore LXPHERE AI →
-</a>
-
-</div>
-
-</article>
-
-</div>
-
-</section>
-
-<!-- =====================================
-     INNOVATION
-===================================== -->
-
-<section class="innovation section" id="innovation">
-
-<div class="innovation-content">
-
-<p class="eyebrow">
-OUR VISION FOR THE FUTURE
-</p>
-
-<h2>
-Creating What Comes Next.
-</h2>
-
-<p>
-We believe the future belongs to those who
-imagine, build and explore new possibilities.
-
-Through innovation, creativity and technology,
-LXPHERE continues to explore solutions that
-can make digital experiences more meaningful.
-</p>
-
-<div class="innovation-visual">
-
-<img
-src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1400"
-alt="Connected digital world and technology">
-
-</div>
-
-</div>
-
-</section>
-
-<!-- =====================================
-     NEWSROOM
-===================================== -->
-
-<section class="news section" id="news">
-
-<p class="eyebrow">
-LATEST UPDATES
-</p>
-
-<h2>
-LXPHERE Newsroom
-</h2>
-
-<p>
-Discover company announcements, product
-developments and updates from our ecosystem.
-</p>
-
-<div class="news-card">
-
-<h3>What's Coming Next?</h3>
-
-<p>
-New announcements, innovations and product
-updates from LXPHERE will be shared here.
-</p>
-
-</div>
-
-</section>
-
-<!-- =====================================
-     CONTACT
-===================================== -->
-
-<section class="contact section" id="contact">
-
-<p class="eyebrow">
-GET IN TOUCH
-</p>
-
-<h2>
-Let's Connect.
-</h2>
-
-<p>
-Have a question, partnership opportunity
-or idea to share with LXPHERE?
-We would love to hear from you.
-</p>
-
-<a
-href="mailto:contact@lxphere.com"
-class="button">
-
-Contact LXPHERE →
-
-</a>
-
-</section>
-
+  <section class="lx-hero" id="home">
+    <div class="lx-hero-inner">
+      <p class="eyebrow">LXPHERE TECHNOLOGY</p>
+      <h1>Building technology.<br><span>Connecting possibilities.</span></h1>
+      <p class="lx-hero-copy">We create digital products and technology experiences that help people connect, explore and move ideas forward.</p>
+      <div class="lx-hero-actions"><a class="lx-button" href="#products">Explore our products <span aria-hidden="true">→</span></a><a class="lx-text-link" href="#about">Discover LXPHERE</a></div>
+      <div class="lx-hero-foot"><span>INNOVATION</span><i></i><span>CONNECTION</span><i></i><span>TECHNOLOGY</span></div>
+    </div>
+    <div class="lx-hero-index" aria-hidden="true">01 <span>/ 04</span></div>
+  </section>
+
+  <section class="lx-section lx-about" id="about">
+    <div class="lx-section-kicker">01 — ABOUT US</div>
+    <div class="lx-about-grid">
+      <h2>Technology should make possibilities <span>real.</span></h2>
+      <div><p>LXPHERE is a technology company focused on developing digital products, gaming experiences and intelligent technology. We bring ideas into development through curiosity, creativity and practical engineering.</p><a class="lx-inline-link" href="leadership.html">Meet our leadership <span>→</span></a></div>
+    </div>
+    <div class="lx-principles">
+      <article><span>01</span><h3>Build with purpose</h3><p>We focus on useful ideas and experiences that solve real problems.</p></article>
+      <article><span>02</span><h3>Think beyond today</h3><p>We explore new possibilities and keep learning as technology evolves.</p></article>
+      <article><span>03</span><h3>Connect people</h3><p>We believe technology is strongest when it brings people and ideas together.</p></article>
+    </div>
+  </section>
+
+  <section class="lx-section lx-products" id="products">
+    <div class="lx-section-heading"><div><div class="lx-section-kicker">02 — OUR ECOSYSTEM</div><h2>Products with a purpose.</h2></div><p>Independent ideas, connected by one technology vision.</p></div>
+    <div class="lx-product-list">
+      <article class="lx-product">
+        <div class="lx-product-number">01</div><div class="lx-product-main"><p class="lx-product-type">SOCIAL CONNECTIVITY</p><h3>LinkSphere</h3><p>A social networking and communication platform designed to connect people, communities and ideas.</p><a href="https://linkspherechat.lovable.app/" target="_blank" rel="noopener">Explore LinkSphere <span>↗</span></a></div><div class="lx-product-mark" aria-hidden="true">LS</div>
+      </article>
+      <article class="lx-product">
+        <div class="lx-product-number">02</div><div class="lx-product-main"><p class="lx-product-type">GAMING</p><h3>LXCT Game</h3><p>An ambitious gaming project exploring open-world action, adventure and immersive digital experiences.</p><a href="lxct-game.html">Explore LXCT Game <span>→</span></a></div><div class="lx-product-mark" aria-hidden="true">LX</div>
+      </article>
+      <article class="lx-product">
+        <div class="lx-product-number">03</div><div class="lx-product-main"><p class="lx-product-type">ARTIFICIAL INTELLIGENCE</p><h3>LXPHERE AI</h3><p>Our AI initiative exploring intelligent tools and new ways for people to work with digital systems.</p><span class="lx-coming-soon">IN DEVELOPMENT</span></div><div class="lx-product-mark" aria-hidden="true">AI</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="lx-section lx-innovation" id="innovation">
+    <div class="lx-section-kicker">03 — INNOVATION</div><div class="lx-innovation-grid"><h2>Imagine it.<br><span>Build what’s next.</span></h2><div><p>Our work starts with questions, grows through experimentation and moves forward through thoughtful development. We are building an ecosystem designed to evolve.</p><a class="lx-inline-link" href="#products">Explore our work <span>→</span></a></div></div>
+  </section>
+
+  <section class="lx-section lx-news" id="news">
+    <div class="lx-section-kicker">04 — COMPANY UPDATES</div><div class="lx-news-row"><div><h2>The LXPHERE newsroom.</h2><p>Company announcements, product milestones and updates will appear here as they are published.</p></div><span class="lx-news-status">UPDATES COMING SOON</span></div>
+  </section>
+
+  <section class="lx-contact" id="contact"><div class="lx-contact-inner"><div class="lx-section-kicker">LET’S CONNECT</div><h2>Have an idea?<br><span>Let’s talk.</span></h2><p>For general enquiries, collaborations and partnership opportunities, reach out to LXPHERE Technology.</p><a class="lx-button lx-button-light" href="mailto:contact@lxphere.com">Contact LXPHERE <span>→</span></a></div></section>
 </main>
 
-<!-- =====================================
-     FOOTER
-===================================== -->
-
-<footer>
-
-<a href="#home" class="logo">
-
-<img src="lxphere-logo.png" alt="LXPHERE Logo">
-
-<span class="brand-name">
-LXPHERE<span>.</span>
-</span>
-
-</a>
-
-<p>
-Building Technology. Connecting Possibilities.
-</p>
-
-<p>
-© 2026 LXPHERE Technology. All rights reserved.
-</p>
-
+<footer class="site-footer">
+  <div class="footer-top"><a class="logo" href="index.html"><img src="lxphere-logo.png" alt=""><span class="brand-name">LXPHERE<span>.</span></span></a><p>Building Technology. Connecting Possibilities.</p></div>
+  <div class="footer-bottom"><span>© <span id="copyrightYear">2026</span> LXPHERE Technology. All rights reserved.</span><a href="#home">Back to top ↑</a></div>
 </footer>
-
-<!-- =====================================
-     JAVASCRIPT
-===================================== -->
-
-<script src="script.js"></script>
-
+<script src="script.js?v=60" defer></script>
 </body>
 </html>
