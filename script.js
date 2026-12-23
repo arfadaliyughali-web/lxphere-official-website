@@ -9,6 +9,20 @@ document.addEventListener("DOMContentLoaded", () => {
   const year=document.getElementById("copyrightYear");
   if(year) year.textContent=new Date().getFullYear();
 
+  // Subtle entrance reveals and sticky-header polish; respects reduced-motion settings.
+  const header=document.querySelector(".site-header");
+  const onScroll=()=>{if(header)header.classList.toggle("scrolled",window.scrollY>12);};
+  onScroll();window.addEventListener("scroll",onScroll,{passive:true});
+  if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window){
+    document.body.classList.add("reveal-ready");
+    const revealTargets=document.querySelectorAll("main section, .lx-principles article, .lx-product, .about-photo, .ai-card, .leader-card");
+    revealTargets.forEach((el,i)=>{el.classList.add("reveal");el.classList.add("reveal-delay-"+(i%4));});
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+      if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target);}
+    }),{threshold:.12,rootMargin:"0px 0px -35px 0px"});
+    revealTargets.forEach(el=>observer.observe(el));
+  }
+
   const closeMenu=()=>{if(!menuBtn||!navLinks)return;navLinks.classList.remove("active");menuBtn.setAttribute("aria-expanded","false");menuBtn.setAttribute("aria-label","Open navigation menu");};
   if(menuBtn&&navLinks){
     menuBtn.addEventListener("click",()=>{
