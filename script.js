@@ -1,104 +1,233 @@
-/* LXPHERE TECHNOLOGY — site navigation and cross-page search */
+/* LXPHERE TECHNOLOGY — accessible navigation and website-wide search */
 document.addEventListener("DOMContentLoaded", () => {
   "use strict";
-  const menuBtn=document.getElementById("menuBtn");
-  const navLinks=document.getElementById("navLinks");
-  const input=document.getElementById("siteSearch");
-  const form=document.getElementById("siteSearchForm");
-  const resultsBox=document.getElementById("searchResults");
-  const year=document.getElementById("copyrightYear");
-  if(year) year.textContent=new Date().getFullYear();
 
-  // Subtle entrance reveals and sticky-header polish; respects reduced-motion settings.
-  const header=document.querySelector(".site-header");
-  const onScroll=()=>{if(header)header.classList.toggle("scrolled",window.scrollY>12);};
-  onScroll();window.addEventListener("scroll",onScroll,{passive:true});
-  if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window){
+  const menuBtn = document.getElementById("menuBtn");
+  const navLinks = document.getElementById("navLinks");
+  const input = document.getElementById("siteSearch");
+  const form = document.getElementById("siteSearchForm");
+  const resultsBox = document.getElementById("searchResults");
+  const year = document.getElementById("copyrightYear");
+
+  if (year) year.textContent = new Date().getFullYear();
+
+  // Header state
+  const header = document.querySelector(".site-header");
+  const onScroll = () => {
+    if (header) header.classList.toggle("scrolled", window.scrollY > 12);
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  // Respect reduced-motion preferences and reveal content as it enters view.
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+      "IntersectionObserver" in window) {
     document.body.classList.add("reveal-ready");
-    const revealTargets=document.querySelectorAll("main section, .lx-principles article, .lx-product, .about-photo, .ai-card, .leader-card");
-    revealTargets.forEach((el,i)=>{el.classList.add("reveal");el.classList.add("reveal-delay-"+(i%4));});
-    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
-      if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target);}
-    }),{threshold:.12,rootMargin:"0px 0px -35px 0px"});
-    revealTargets.forEach(el=>observer.observe(el));
+    const targets = document.querySelectorAll(
+      "main section, .lx-principles article, .lx-product, .about-photo, .ai-card, .leader-card"
+    );
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+    targets.forEach((element, i) => {
+      element.classList.add("reveal", "reveal-delay-" + (i % 4));
+      observer.observe(element);
+    });
   }
 
-  const closeMenu=()=>{if(!menuBtn||!navLinks)return;navLinks.classList.remove("active");menuBtn.setAttribute("aria-expanded","false");menuBtn.setAttribute("aria-label","Open navigation menu");};
-  if(menuBtn&&navLinks){
-    menuBtn.addEventListener("click",()=>{
-      const open=navLinks.classList.toggle("active");
-      menuBtn.setAttribute("aria-expanded",String(open));
-      menuBtn.setAttribute("aria-label",open?"Close navigation menu":"Open navigation menu");
+  // Mobile navigation
+  const closeMenu = () => {
+    if (!menuBtn || !navLinks) return;
+    navLinks.classList.remove("active");
+    menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.setAttribute("aria-label", "Open navigation menu");
+  };
+  if (menuBtn && navLinks) {
+    menuBtn.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("active");
+      menuBtn.setAttribute("aria-expanded", String(open));
+      menuBtn.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
     });
-    navLinks.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeMenu));
-    document.addEventListener("click",e=>{if(!e.target.closest(".navbar"))closeMenu();});
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+    document.addEventListener("click", event => {
+      if (!event.target.closest(".navbar")) closeMenu();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeMenu();
+    });
   }
 
-  const closeSearch=()=>{if(resultsBox){resultsBox.classList.remove("active");resultsBox.innerHTML="";}};
-  let index=[];
-  const normalize=s=>(s||"").toString().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-  const add=(item)=>{
-    if(!item||!item.url||!item.title)return;
-    const url=new URL(item.url,document.baseURI);
-    if(url.origin!==location.origin && !item.external)return;
-    const key=url.href;
-    if(index.some(x=>new URL(x.url,document.baseURI).href===key))return;
-    index.push({title:item.title,description:item.description||"",url:item.url,keywords:item.keywords||"",type:item.type||"WEBSITE"});
-  };
-  const loadIndex=async()=>{
-    try{
-      const response=await fetch(new URL("pages.json",document.baseURI),{cache:"no-store"});
-      if(!response.ok)throw new Error("Search index unavailable");
-      const data=await response.json();
-      (data.pages||[]).forEach(add);
-      // Build a searchable text index from each listed same-origin HTML page.
-      const localPages=index.filter(p=>new URL(p.url,document.baseURI).origin===location.origin&&/\.html?(?:$|[?#])/i.test(p.url));
-      await Promise.all(localPages.map(async page=>{
-        try{
-          const url=new URL(page.url,document.baseURI);
-          const response=await fetch(url.href,{cache:"no-store"});
-          if(!response.ok)return;
-          const doc=new DOMParser().parseFromString(await response.text(),"text/html");
-          doc.querySelectorAll("script,style,noscript,header,footer,nav").forEach(el=>el.remove());
-          const bodyText=(doc.body?.innerText||doc.body?.textContent||"").replace(/\s+/g," ").trim().slice(0,12000);
-          page.keywords += " "+bodyText;
-          if(doc.title)page.description=(page.description+" "+doc.title).trim();
-        }catch(_){}
-      }));
-    }catch(error){console.warn("LXPHERE search index:",error);}
-  };
-  const showResults=matches=>{
-    if(!resultsBox)return;
-    resultsBox.innerHTML="";
-    if(!matches.length){const empty=document.createElement("div");empty.className="no-results";empty.textContent="No matching pages found. Try another search.";resultsBox.appendChild(empty);return;}
-    matches.slice(0,12).forEach(item=>{
-      const a=document.createElement("a");a.className="search-result-item";a.href=item.url; a.setAttribute("role","option");
-      const title=document.createElement("strong");title.textContent=item.title;
-      const desc=document.createElement("small");desc.textContent=item.description||"Explore this LXPHERE page.";
-      const type=document.createElement("span");type.className="search-result-type";type.textContent=item.type;
-      a.append(title,desc,type);resultsBox.appendChild(a);
+  // Search index: merge duplicate destinations and enrich local pages with their page text.
+  let index = [];
+  let indexReady = false;
+  let indexFailed = false;
+  const normalize = value => (value || "").toString().toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, " ").trim();
+
+  const add = item => {
+    if (!item || !item.url || !item.title) return;
+    let url;
+    try { url = new URL(item.url, document.baseURI); } catch (_) { return; }
+    if (url.origin !== location.origin && !item.external) return;
+    const destination = url.origin + url.pathname + url.search;
+    const existing = index.find(entry => entry.destination === destination);
+    if (existing) {
+      existing.keywords += " " + (item.keywords || "");
+      existing.description += " " + (item.description || "");
+      if (item.title.length > existing.title.length) existing.title = item.title;
+      return;
+    }
+    index.push({
+      title: item.title,
+      description: item.description || "",
+      url: item.url,
+      keywords: item.keywords || "",
+      type: item.type || "WEBSITE",
+      destination
     });
   };
-  const search=()=>{
-    if(!input||!resultsBox)return;
-    const q=normalize(input.value.trim());
-    if(!q){closeSearch();return;}
+
+  const closeSearch = () => {
+    if (!resultsBox) return;
+    resultsBox.classList.remove("active");
+    resultsBox.innerHTML = "";
+  };
+
+  const showMessage = message => {
+    if (!resultsBox) return;
+    resultsBox.innerHTML = "";
+    const item = document.createElement("div");
+    item.className = "no-results";
+    item.textContent = message;
+    resultsBox.appendChild(item);
     resultsBox.classList.add("active");
-    if(!index.length){resultsBox.innerHTML='<div class="no-results">Loading the LXPHERE search index…</div>';return;}
-    const words=q.split(/\s+/);
-    const matches=index.map(item=>{
-      const title=normalize(item.title),all=normalize(item.title+" "+item.description+" "+item.keywords);
-      const score=words.reduce((n,w)=>n+(title.includes(w)?5:all.includes(w)?1:0),0);
-      return {...item,score};
-    }).filter(x=>x.score===words.length*5 || x.score>=words.length).sort((a,b)=>b.score-a.score);
+  };
+
+  const showResults = matches => {
+    if (!resultsBox) return;
+    resultsBox.innerHTML = "";
+    if (!matches.length) {
+      showMessage("No matching pages found. Try a different keyword.");
+      return;
+    }
+    matches.slice(0, 10).forEach(item => {
+      const link = document.createElement("a");
+      link.className = "search-result-item";
+      link.href = item.url;
+      link.setAttribute("role", "option");
+      const title = document.createElement("strong");
+      title.textContent = item.title;
+      const description = document.createElement("small");
+      description.textContent = item.description.trim() || "Explore this LXPHERE page.";
+      const type = document.createElement("span");
+      type.className = "search-result-type";
+      type.textContent = item.type;
+      link.append(title, description, type);
+      resultsBox.appendChild(link);
+    });
+  };
+
+  const runSearch = () => {
+    if (!input || !resultsBox) return;
+    const query = normalize(input.value);
+    if (!query) { closeSearch(); return; }
+    if (!indexReady) {
+      showMessage(indexFailed ? "Search is temporarily unavailable. Please refresh and try again." : "Loading the LXPHERE search index…");
+      return;
+    }
+    const words = query.split(/\s+/).filter(Boolean);
+    const matches = index.map(item => {
+      const title = normalize(item.title);
+      const description = normalize(item.description);
+      const keywords = normalize(item.keywords);
+      const all = title + " " + description + " " + keywords;
+      let score = 0;
+      words.forEach(word => {
+        if (title.split(" ").includes(word)) score += 9;
+        else if (title.includes(word)) score += 6;
+        else if (description.includes(word)) score += 3;
+        else if (keywords.includes(word)) score += 1;
+      });
+      if (title.includes(query)) score += 12;
+      if (keywords.includes(query)) score += 4;
+      return { ...item, score, all };
+    }).filter(item => words.every(word => item.all.includes(word)) && item.score > 0)
+      .sort((a, b) => b.score - a.score || a.title.localeCompare(b.title));
     showResults(matches);
   };
-  if(input&&form&&resultsBox){
-    input.addEventListener("input",search);
-    input.addEventListener("focus",()=>{if(input.value.trim())search();});
-    form.addEventListener("submit",e=>{e.preventDefault();search();if(resultsBox.querySelector("a"))resultsBox.querySelector("a").focus();});
-    input.addEventListener("keydown",e=>{if(e.key==="Escape")closeSearch();});
-    document.addEventListener("click",e=>{if(!e.target.closest(".search-container"))closeSearch();});
+
+  if (input && form && resultsBox) {
+    input.addEventListener("input", runSearch);
+    input.addEventListener("focus", () => { if (input.value.trim()) runSearch(); });
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      runSearch();
+      const first = resultsBox.querySelector("a");
+      if (first) first.focus();
+    });
+    input.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeSearch();
+      if (event.key === "ArrowDown") {
+        const first = resultsBox.querySelector("a");
+        if (first) { event.preventDefault(); first.focus(); }
+      }
+    });
+    resultsBox.addEventListener("keydown", event => {
+      const links = [...resultsBox.querySelectorAll("a")];
+      const current = links.indexOf(document.activeElement);
+      if (event.key === "Escape") { closeSearch(); input.focus(); }
+      if (event.key === "ArrowDown" && current < links.length - 1) {
+        event.preventDefault(); links[current + 1].focus();
+      }
+      if (event.key === "ArrowUp") {
+        event.preventDefault();
+        if (current <= 0) input.focus();
+        else links[current - 1].focus();
+      }
+    });
+    document.addEventListener("click", event => {
+      if (!event.target.closest(".search-container")) closeSearch();
+    });
   }
-  loadIndex().then(()=>{if(input&&input.value.trim())search();});
+
+  const loadIndex = async () => {
+    try {
+      const response = await fetch(new URL("pages.json", document.baseURI), { cache: "no-store" });
+      if (!response.ok) throw new Error("Search index unavailable");
+      const data = await response.json();
+      (data.pages || []).forEach(add);
+
+      const localPages = index.filter(item =>
+        new URL(item.url, document.baseURI).origin === location.origin &&
+        /\.html?(?:$|[?#])/i.test(item.url)
+      );
+      await Promise.all(localPages.map(async page => {
+        try {
+          const response = await fetch(new URL(page.url, document.baseURI).href, { cache: "no-store" });
+          if (!response.ok) return;
+          const doc = new DOMParser().parseFromString(await response.text(), "text/html");
+          doc.querySelectorAll("script,style,noscript,header,footer,nav").forEach(node => node.remove());
+          const pageText = (doc.body?.innerText || doc.body?.textContent || "")
+            .replace(/\s+/g, " ").trim().slice(0, 16000);
+          page.keywords += " " + pageText;
+          if (doc.title) page.description += " " + doc.title;
+        } catch (_) {
+          // A page that cannot be fetched remains searchable by its index metadata.
+        }
+      }));
+      indexReady = true;
+    } catch (error) {
+      indexFailed = true;
+      console.warn("LXPHERE search index:", error);
+    }
+    if (input && input.value.trim()) runSearch();
+  };
+
+  loadIndex();
 });
