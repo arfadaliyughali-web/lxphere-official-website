@@ -12,7 +12,7 @@
     {
       "title": "About LXPHERE",
       "description": "An independent technology company developing digital products and platforms across social connectivity, gaming, artificial intelligence and cloud infrastructure.",
-      "url": "index.html#about",
+      "url": "about.html",
       "keywords": "about company purpose principles innovation connection",
       "type": "COMPANY"
     },
@@ -48,21 +48,21 @@
     {
       "title": "Innovation",
       "description": "LXPHERE's vision for technology, experimentation and future development.",
-      "url": "index.html#innovation",
+      "url": "innovation.html",
       "keywords": "innovation future research development technology",
       "type": "COMPANY"
     },
     {
       "title": "Newsroom",
       "description": "Company announcements, product milestones and updates.",
-      "url": "index.html#news",
+      "url": "news.html",
       "keywords": "news announcements newsroom updates",
       "type": "COMPANY"
     },
     {
       "title": "Contact LXPHERE",
       "description": "General enquiries, collaborations and partnership opportunities.",
-      "url": "index.html#contact",
+      "url": "contact.html",
       "keywords": "contact email partnership collaboration enquiry",
       "type": "CONTACT"
     },
