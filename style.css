@@ -304,3 +304,9 @@ body{overflow-x:hidden}
 .lx-editorial-band-photo{min-height:420px;overflow:hidden}.lx-editorial-band-photo img{width:100%;height:100%;object-fit:cover}
 @media(max-width:760px){.lx-editorial-heading{display:block}.lx-editorial-heading>p{margin-top:17px}.lx-editorial-section{padding:62px 6%}.lx-visual-card{flex-basis:84vw;height:360px}.lx-media-feature{padding:0 4% 12px}.lx-media-feature-image{min-height:560px}.lx-media-feature-copy{padding:58px 7%}.lx-story-card{flex-basis:82vw;height:430px}.lx-editorial-band{grid-template-columns:1fr}.lx-editorial-band-copy{padding:65px 7%}.lx-editorial-band-photo{min-height:300px;height:330px}.lx-media-label{right:18px;bottom:16px;font-size:8px}}
 @media(prefers-reduced-motion:reduce){.lx-swipe-track{scroll-behavior:auto}.lx-visual-card img,.lx-story-card>img{transition:none}}
+
+/* LXPHERE V6 — continuous hero motion and animated supporting copy */
+.lx-cinematic-hero .lx-hero-inner{will-change:transform,opacity}
+.lx-cinematic-hero .lx-hero-inner.lx-copy-enter{animation:lxCopyEnter .85s cubic-bezier(.2,.75,.25,1) both}
+@keyframes lxCopyEnter{from{opacity:0;transform:translate3d(64px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@media(prefers-reduced-motion:reduce){.lx-cinematic-hero .lx-hero-inner.lx-copy-enter{animation:none}}
