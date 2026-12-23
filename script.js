@@ -202,6 +202,10 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!response.ok) throw new Error("Search index unavailable");
       const data = await response.json();
       (data.pages || []).forEach(add);
+      // Make the curated index searchable immediately; enrich page text in the background.
+      indexReady = true;
+      indexFailed = false;
+      if (input && input.value.trim()) runSearch();
 
       const localPages = index.filter(item =>
         new URL(item.url, document.baseURI).origin === location.origin &&
@@ -221,7 +225,6 @@ document.addEventListener("DOMContentLoaded", () => {
           // A page that cannot be fetched remains searchable by its index metadata.
         }
       }));
-      indexReady = true;
     } catch (error) {
       indexFailed = true;
       console.warn("LXPHERE search index:", error);
