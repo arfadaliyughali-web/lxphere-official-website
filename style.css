@@ -138,3 +138,46 @@ body{overflow-x:hidden}
 .site-footer .footer-bottom a{color:var(--lx-blue);font-weight:700}
 @media(max-width:760px){.site-footer{padding:40px 6% 20px!important}.footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 22px}.footer-brand{grid-column:1/-1}.site-footer .footer-bottom{align-items:flex-start;flex-direction:column;gap:9px}}
 @media(max-width:420px){.footer-main{grid-template-columns:1fr 1fr;gap:25px 14px}.footer-brand{grid-column:1/-1}.footer-column h2{font-size:11px}.footer-column a{font-size:11px}}
+
+
+/* LXPHERE homepage refinement — confident editorial hierarchy and human-first imagery */
+.lx-hero{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);min-height:min(820px,calc(100vh - 78px))}
+.lx-hero-inner{padding-left:clamp(7%,9vw,13%);padding-right:clamp(5%,6vw,8%)}
+.lx-hero .eyebrow{display:flex;align-items:center;gap:12px;font-size:10px;letter-spacing:2.4px}
+.lx-hero .eyebrow:before{content:"";display:inline-block;width:30px;height:1px;background:#8db8ff}
+.lx-hero h1{font-size:clamp(48px,6.1vw,84px);line-height:1.02;letter-spacing:-4.5px}
+.lx-hero-copy{max-width:500px;font-size:clamp(15px,1.25vw,17px);line-height:1.85}
+.lx-hero-image{min-height:inherit}
+.lx-hero-image img{object-position:center center;filter:saturate(.82) contrast(1.04)}
+.lx-hero-image-shade{background:linear-gradient(90deg,#07172f70 0%,transparent 42%),linear-gradient(0deg,#07172f8c 0%,transparent 38%)}
+.lx-hero-image:after{inset:24px;border-color:#ffffff45}
+.lx-hero-image-caption{left:44px;right:44px;bottom:46px;font-size:9px;letter-spacing:1.7px}
+.lx-hero-foot{margin-top:clamp(48px,6vw,82px)}
+.lx-impact-strip{padding-top:25px;padding-bottom:25px;background:#f3f6fb}
+.lx-impact-strip>div{padding-left:clamp(8px,2vw,28px);padding-right:clamp(8px,2vw,28px)}
+.lx-about-grid{margin-top:35px}
+.lx-about-visual{margin-top:72px}
+.lx-products{background:linear-gradient(135deg,#f6f8fc 0%,#f9fbff 55%,#f1f6ff 100%)}
+.lx-product{background:rgba(255,255,255,.55);margin-bottom:10px;border:1px solid #e7edf5}
+.lx-product:hover{background:#fff;border-color:#d6e4fb;box-shadow:0 18px 50px #0b2b570c}
+.lx-product-art{border-radius:3px}
+.lx-news{background:linear-gradient(115deg,#07172f,#0b2850)}
+.lx-contact{background:linear-gradient(115deg,#f4f8ff,#eaf2ff)}
+.lx-button{border-radius:4px}
+.lx-button:focus-visible,.lx-inline-link:focus-visible{outline-offset:5px}
+@media(max-width:900px){
+ .lx-hero{min-height:620px}
+ .lx-hero-inner{padding-left:7%;padding-right:6%}
+ .lx-hero h1{letter-spacing:-3px}
+}
+@media(max-width:680px){
+ .lx-hero{display:flex;flex-direction:column}
+ .lx-hero-inner{padding:72px 7% 48px}
+ .lx-hero h1{font-size:clamp(43px,11vw,61px);letter-spacing:-2.8px}
+ .lx-hero-foot{margin-top:48px}
+ .lx-hero-image{height:340px;min-height:340px}
+ .lx-hero-image:after{inset:12px}
+ .lx-hero-image-caption{left:23px;right:23px;bottom:25px}
+ .lx-about-visual{margin-top:48px}
+ .lx-product{background:#fff}
+}
