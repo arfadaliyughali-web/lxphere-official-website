@@ -508,69 +508,31 @@ header{background:#fff!important}
      LXPHERE HEADER
 ================================== -->
 
-<header>
-<nav class="navbar">
-
-<button class="menu-btn" id="menuBtn"
-aria-label="Open navigation menu"
-aria-expanded="false">☰</button>
-
-<a href="index.html" class="logo">
-<img src="lxphere-logo.png" alt="LXPHERE Logo">
-<span class="brand-name">LXPHERE<span>.</span></span>
-</a>
-
-<div class="header-actions">
-
-<div class="search-container">
-<form id="siteSearchForm" class="search-box">
-<input type="search"
-id="siteSearch"
-placeholder="Search LXPHERE..."
-autocomplete="off"
-aria-label="Search LXPHERE">
-
-<button type="submit" aria-label="Search">🔍</button>
-</form>
-
-<div id="searchResults"
-class="search-results"
-role="listbox"></div>
-</div>
-
-<a href="admin.html"
-class="admin-icon"
-aria-label="Administrator login"
-title="Administrator">
-
-<svg xmlns="http://www.w3.org/2000/svg"
-width="22" height="22"
-viewBox="0 0 24 24"
-fill="none"
-stroke="currentColor"
-stroke-width="2"
-stroke-linecap="round"
-stroke-linejoin="round">
-
-<circle cx="12" cy="8" r="4"></circle>
-<path d="M5 21v-2a7 7 0 0 1 14 0v2"></path>
-
-</svg>
-</a>
-
-</div>
-
-<div class="nav-links" id="navLinks">
-<a href="index.html#home">Home</a>
-<a href="index.html#about">About</a>
-<a href="leadership.html">Leadership</a>
-<a href="index.html#products">Products</a>
-<a href="index.html#innovation">Innovation</a>
-<a href="index.html#news">News</a>
-<a href="index.html#contact">Contact</a>
-</div>
-
-</nav>
+<header class="site-header">
+  <nav class="navbar" aria-label="Main navigation">
+    <button class="menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    <a class="logo" href="index.html" aria-label="LXPHERE home">
+      <img src="lxphere-logo.png" alt="">
+      <span class="brand-name">LXPHERE<span>.</span></span>
+    </a>
+    <div class="header-actions">
+      <div class="search-container">
+        <form id="siteSearchForm" class="search-box" role="search">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+          <input id="siteSearch" type="search" placeholder="Search LXPHERE" autocomplete="off" aria-label="Search all LXPHERE website pages">
+          <button type="submit" aria-label="Submit search">↵</button>
+        </form>
+        <div id="searchResults" class="search-results" role="listbox" aria-label="Search results"></div>
+      </div>
+      <a href="admin.html" class="admin-icon" aria-label="Owner administration" title="Owner administration">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.5 20c.7-4 3.2-6 7.5-6s6.8 2 7.5 6"></path></svg>
+      </a>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html#home">Home</a><a href="index.html#about">About</a><a href="leadership.html">Leadership</a>
+      <a href="index.html#products">Products</a><a href="index.html#innovation">Innovation</a><a href="index.html#news">News</a><a href="index.html#contact">Contact</a>
+    </div>
+  </nav>
 </header>
 
 
@@ -838,12 +800,30 @@ part of the development vision as the project evolves.
 ================================== -->
 
 <footer class="site-footer">
-  <div class="footer-top">
-    <a class="logo" href="index.html" aria-label="LXPHERE home">
-      <img src="lxphere-logo.png" alt="">
-      <span class="brand-name">LXPHERE<span>.</span></span>
-    </a>
-    <p>Building Technology. Connecting Possibilities.</p>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a class="logo" href="index.html" aria-label="LXPHERE home"><img src="lxphere-logo.png" alt=""><span class="brand-name">LXPHERE<span>.</span></span></a>
+      <p>Building Technology.<br>Connecting Possibilities.</p>
+      <span class="footer-note">An independent technology ecosystem.</span>
+    </div>
+    <div class="footer-column">
+      <h2>Explore</h2>
+      <a href="index.html#about">About LXPHERE</a>
+      <a href="leadership.html">Leadership</a>
+      <a href="index.html#innovation">Innovation</a>
+      <a href="index.html#news">Newsroom</a>
+    </div>
+    <div class="footer-column">
+      <h2>Our products</h2>
+      <a href="linksphere.html">LinkSphere</a>
+      <a href="lxct-game.html">LXCT Game</a>
+      <a href="lxphere-ai.html">LXPHERE AI</a>
+    </div>
+    <div class="footer-column">
+      <h2>Get in touch</h2>
+      <a href="index.html#contact">Contact LXPHERE</a>
+      <a href="index.html#products">Explore our ecosystem</a>
+    </div>
   </div>
   <div class="footer-bottom">
     <span>© <span id="copyrightYear">2026</span> LXPHERE Technology. All rights reserved.</span>
