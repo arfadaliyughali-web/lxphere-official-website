@@ -1,5 +1,5 @@
 {
-  "version": 8,
+  "version": 9,
   "scope": "LXPHERE official website pages",
   "pages": [
     {
@@ -171,6 +171,76 @@
       "url": "our-approach.html",
       "keywords": "approach people first design responsible technology practical innovation principles",
       "type": "COMPANY"
+    },
+    {
+      "title": "LinkSphere — messaging and chats",
+      "description": "Explore private messages, one-to-one conversations and group chats in LinkSphere.",
+      "url": "linksphere.html#messaging",
+      "keywords": "messages messaging chat inbox direct message private group conversation DM",
+      "type": "LINKSPHERE"
+    },
+    {
+      "title": "LinkSphere — voice and video calls",
+      "description": "Learn about voice and video calling experiences planned for LinkSphere.",
+      "url": "linksphere.html#voice-video",
+      "keywords": "voice call video call face to face audio meeting",
+      "type": "LINKSPHERE"
+    },
+    {
+      "title": "LinkSphere — channels and communities",
+      "description": "Discover public and private channels and communities in LinkSphere.",
+      "url": "linksphere.html#communities",
+      "keywords": "channels community communities public private groups interests",
+      "type": "LINKSPHERE"
+    },
+    {
+      "title": "LinkSphere — stories and short videos",
+      "description": "Explore stories, short videos and visual sharing on LinkSphere.",
+      "url": "linksphere.html#stories",
+      "keywords": "stories reels short video clips media share photos",
+      "type": "LINKSPHERE"
+    },
+    {
+      "title": "LinkSphere — reactions and sharing",
+      "description": "Learn about reactions, sharing and conversations around posts.",
+      "url": "linksphere.html#sharing",
+      "keywords": "likes reactions comments share post social feed",
+      "type": "LINKSPHERE"
+    },
+    {
+      "title": "LinkSphere — profiles and notifications",
+      "description": "Explore LinkSphere profiles, notifications and account updates.",
+      "url": "linksphere.html#profiles",
+      "keywords": "profile notifications alerts account username updates",
+      "type": "LINKSPHERE"
+    },
+    {
+      "title": "LXPHERE company leadership",
+      "description": "Leadership and governance at LXPHERE Technology.",
+      "url": "leadership.html",
+      "keywords": "board chairman founder CEO executives management",
+      "type": "LEADERSHIP"
+    },
+    {
+      "title": "LXPHERE partnerships",
+      "description": "Explore partnership and collaboration opportunities with LXPHERE Technology.",
+      "url": "partnerships.html",
+      "keywords": "partner partnership collaborate business sponsor opportunity",
+      "type": "COMPANY"
+    },
+    {
+      "title": "LXPHERE newsroom",
+      "description": "Company news, announcements, milestones and product updates.",
+      "url": "news.html",
+      "keywords": "press release announcement media update news article newsroom",
+      "type": "NEWS"
+    },
+    {
+      "title": "LXPHERE contact and support",
+      "description": "Contact LXPHERE Technology for enquiries and support.",
+      "url": "contact.html",
+      "keywords": "help support contact message email enquiry",
+      "type": "CONTACT"
     }
   ]
 }
