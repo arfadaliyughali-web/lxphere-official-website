@@ -61,10 +61,10 @@ label{display:block;font-weight:750;font-size:12px;margin:13px 0 6px}input,selec
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script>
 (()=> {
-const URL="https://yqvldfjrdcrlihzstjer.supabase.co";
+const SUPABASE_URL="https://yqvldfjrdcrlihzstjer.supabase.co";
 const KEY="sb_publishable_0WOmwjQ0y5HuqniaWHsHow_QebN0f3P";
 const OWNER="aliyumuhammadghali0@gmail.com";
-const db=window.supabase.createClient(URL,KEY);
+const db=window.supabase.createClient(SUPABASE_URL,KEY);
 const $=id=>document.getElementById(id);
 let posts=[],editingId=null,coverPath=null;
 const clean=s=>window.DOMPurify.sanitize(s||"",{ALLOWED_TAGS:["p","br","h2","h3","strong","b","em","i","u","ul","ol","li","a","blockquote"],ALLOWED_ATTR:["href","target","rel"]});
