@@ -1,163 +1,105 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#ffffff"><meta name="description" content="Secure owner content management for LXPHERE Technology."><title>Owner Admin | LXPHERE Technology</title>
-  <style>
-    *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#fff;color:#263449}
-    header{background:#fff;color:#101827;border-bottom:1px solid #e7eaf0;padding:18px 6%;display:flex;justify-content:space-between;align-items:center}
-    header strong{font-size:22px;letter-spacing:1px}header span{color:#79aaff}
-    main{max-width:850px;margin:35px auto;padding:0 16px}.card{background:#fff;border:1px solid #e5ebf5;border-radius:14px;padding:24px;margin-bottom:20px;box-shadow:none}
-    h1{margin:0 0 8px;color:#101827}p{color:#64748b;line-height:1.5}
-    label{display:block;font-weight:bold;margin:15px 0 6px}input,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
-    textarea{min-height:130px;resize:vertical}button{border:0;border-radius:8px;background:#1769ff;color:#fff;padding:12px 18px;font-weight:bold;margin:12px 8px 0 0;cursor:pointer}
-    button.secondary{background:#475569}button.danger{background:#b42318}.hidden{display:none!important}
-    #status{padding:12px;border-radius:8px;background:#fff;color:#174ea6;border:1px solid #e7eaf0;margin-top:12px;white-space:pre-wrap}
-    .item{border-top:1px solid #e5ebf5;padding:14px 0}.item strong{display:block}.muted{font-size:13px;color:#64748b}
-    @media(max-width:600px){.card{padding:18px}header{padding:16px 5%}}
-  
-    .site-footer{margin-top:60px;padding:45px 7% 22px;background:#fff;border-top:1px solid #e7eaf0;color:#101827}
-    .footer-main{max-width:1260px;margin:0 auto 34px;display:grid;grid-template-columns:1.45fr 1fr 1fr 1fr;gap:30px}
-    .footer-brand .logo{display:inline-flex;align-items:center;gap:10px;margin-bottom:16px;color:#101827;text-decoration:none;font-size:22px;font-weight:800}
-    .footer-brand .logo img{width:38px;height:38px;object-fit:contain}.footer-brand .brand-name span{color:#1769ff}
-    .footer-brand p{margin:0;color:#101827;font-size:14px;font-weight:650;line-height:1.65}.footer-note{display:block;margin-top:12px;color:#667085;font-size:11px}
-    .footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:10px}.footer-column h2{margin:3px 0 7px;color:#101827;font-size:12px;letter-spacing:.08em;text-transform:uppercase}.footer-column a{color:#667085;text-decoration:none;font-size:12px}.footer-column a:hover{color:#1769ff}
-    .site-footer .footer-bottom{max-width:1260px;margin:auto;padding-top:18px;border-top:1px solid #e7eaf0;display:flex;justify-content:space-between;gap:15px;color:#98a2b3;font-size:11px}.site-footer .footer-bottom a{color:#1769ff;text-decoration:none;font-weight:700}
-    @media(max-width:760px){.site-footer{padding:36px 6% 20px}.footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 18px}.footer-brand{grid-column:1/-1}.site-footer .footer-bottom{flex-direction:column}}
-    @media(max-width:420px){.footer-column h2{font-size:11px}.footer-column a{font-size:11px}}
-
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff">
+<meta name="description" content="LXPHERE owner newsroom and content management."><title>Newsroom Studio | LXPHERE</title>
+<link rel="icon" href="lxphere-logo.png" type="image/png">
+<style>
+:root{--blue:#1769ff;--ink:#101827;--muted:#667085;--line:#e7eaf0;--soft:#f5f7fb;--green:#16845b;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:var(--ink);font:14px/1.55 Inter,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.top{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:10}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:19px;letter-spacing:-.5px}.brand img{width:34px;height:34px;object-fit:contain}.brand i{color:var(--blue);font-style:normal}.top-right{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:12px}.top a{color:var(--blue);font-weight:700;text-decoration:none}
+.shell{max-width:1440px;margin:auto;padding:28px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:25px}.side{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;height:max-content;position:sticky;top:90px}.side small{color:#98a2b3;font-size:10px;font-weight:800;letter-spacing:1.3px;padding:0 10px}.side button{display:flex;width:100%;border:0;background:transparent;color:#475467;text-align:left;padding:11px 10px;border-radius:8px;margin-top:5px;font-weight:650}.side button.active,.side button:hover{background:#eef4ff;color:var(--blue)}.side .side-bottom{border-top:1px solid var(--line);margin-top:18px;padding-top:12px}
+main{min-width:0}.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin:4px 0 22px}.eyebrow{color:var(--blue);font-size:10px;letter-spacing:1.5px;font-weight:850}.page-head h1{font-size:30px;letter-spacing:-1.1px;margin:5px 0}.page-head p{color:var(--muted);margin:0}.btn{border:0;background:var(--blue);color:#fff;border-radius:8px;padding:11px 16px;font-weight:750}.btn:hover{background:#0e54d6}.btn.secondary{background:#eef2f7;color:#344054}.btn.danger{background:#fff0ee;color:var(--red)}.btn.outline{background:#fff;color:var(--blue);border:1px solid #cbdcff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:18px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:13px}.stat{padding:17px}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:27px;display:block;margin-top:5px;letter-spacing:-1px}.panel{padding:21px;margin-bottom:17px}.panel h2{font-size:16px;margin:0 0 5px}.sub{color:var(--muted);font-size:12px;margin:0 0 17px}
+label{display:block;font-weight:750;font-size:12px;margin:13px 0 6px}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #d8dee8;border-radius:8px;background:#fff;color:var(--ink);outline:none}input:focus,select:focus,textarea:focus{border-color:#8bb5ff;box-shadow:0 0 0 3px #1769ff12}textarea{min-height:95px;resize:vertical}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.editor{min-height:260px;padding:16px;border:1px solid #d8dee8;border-radius:0 0 9px 9px;background:#fff;outline:none;line-height:1.75}.editor:focus{border-color:#8bb5ff}.toolbar{display:flex;flex-wrap:wrap;gap:5px;padding:8px;border:1px solid #d8dee8;border-bottom:0;border-radius:9px 9px 0 0;background:#f9fafb}.toolbar button{border:1px solid #e4e7ec;background:#fff;border-radius:5px;padding:6px 10px;color:#344054;font-weight:700}.toolbar button:hover{border-color:#8bb5ff;color:var(--blue)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row.between{justify-content:space-between}.check{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:650}.check input{width:auto}.cover-preview{max-width:100%;max-height:180px;border-radius:9px;margin-top:10px;object-fit:cover}.status{padding:11px 13px;border-radius:8px;background:#eef4ff;color:#174ea6;margin:12px 0;white-space:pre-wrap;font-size:12px}.status.error{background:#fff0ee;color:var(--red)}.status.success{background:#eaf8f1;color:#13734f}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 16px}.filters input{max-width:280px}.filters select{width:auto;min-width:160px}
+.post{display:grid;grid-template-columns:105px minmax(0,1fr) auto;gap:14px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}.thumb{width:105px;height:76px;object-fit:cover;border-radius:8px;background:#edf1f7}.post h3{font-size:14px;margin:0 0 4px}.post p{font-size:11px;color:var(--muted);margin:0}.badge{display:inline-block;border-radius:30px;padding:3px 8px;font-size:10px;font-weight:800;background:#eef4ff;color:#175cd3}.badge.draft{background:#fff5e5;color:#9a6700}.badge.published{background:#eaf8f1;color:#13734f}.post-actions{display:flex;gap:6px}.post-actions button{padding:7px 9px;font-size:11px}
+.login-wrap{max-width:440px;margin:8vh auto;padding:0 18px}.login-wrap .panel{padding:28px}.login-wrap h1{font-size:25px;margin:8px 0}.muted{color:var(--muted)}
+.notice{font-size:11px;color:var(--muted);margin-top:9px}
+@media(max-width:900px){.shell{grid-template-columns:1fr;padding:15px}.side{position:static;display:flex;overflow:auto;gap:5px;padding:9px}.side small,.side-bottom{display:none}.side button{white-space:nowrap;width:auto;margin:0}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.top{padding:0 14px}.top-right span{display:none}.shell{padding:12px}.page-head{display:block}.page-head .btn{margin-top:12px}.grid2{grid-template-columns:1fr}.post{grid-template-columns:72px 1fr}.thumb{width:72px;height:66px}.post-actions{grid-column:2}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:23px}.panel{padding:15px}}
+</style>
 </head>
 <body>
-<header><strong>LXPHERE<span>.</span></strong><span>OWNER ADMIN</span></header>
-<main>
-  <section class="card" id="loginCard">
-    <h1>Owner sign in</h1>
-    <p>Sign in using the owner account you created in Supabase Authentication.</p>
-    <label for="email">Email</label><input id="email" type="email" autocomplete="username" value="aliyumuhammadghali0@gmail.com">
-    <label for="password">Password</label><input id="password" type="password" autocomplete="current-password">
-    <button id="loginBtn">Sign in</button>
-    <div id="loginStatus" role="status"></div>
-  </section>
+<header class="top"><div class="brand"><img src="lxphere-logo.png" alt=""><span>LXPHERE<i>.</i> <small style="font-size:10px;color:#98a2b3;letter-spacing:1px">STUDIO</small></span></div><div class="top-right"><span id="signedInAs">Owner workspace</span><a href="news.html" target="_blank">View newsroom ↗</a></div></header>
 
-  <section class="card hidden" id="adminCard">
-    <h1>Website content</h1>
-    <p>Only your authorized owner account can save changes. Each section name must be unique.</p>
-    <label for="section">Section name (example: newsroom)</label><input id="section" placeholder="newsroom">
-    <label for="title">Title</label><input id="title" placeholder="Latest update">
-    <label for="content">Content</label><textarea id="content" placeholder="Write the website content here"></textarea>
-    <label for="imageUrl">Image URL (optional)</label><input id="imageUrl" type="url" placeholder="https://...">
-    <button id="saveBtn">Save / update content</button>
-    <button class="secondary" id="clearBtn">Clear form</button>
-    <button class="secondary" id="refreshBtn">Refresh saved content</button>
-    <button class="danger" id="logoutBtn">Sign out</button>
-    <div id="status" role="status">Signed in. Load saved content to begin.</div>
-    <h2>Saved sections</h2><div id="items"></div>
-  </section>
-</main>
+<section class="login-wrap" id="loginView"><div class="panel"><div class="eyebrow">PRIVATE OWNER ACCESS</div><h1>Sign in to your newsroom</h1><p class="muted">Manage announcements, stories and updates across the LXPHERE brand family.</p><label for="email">Owner email</label><input id="email" type="email" autocomplete="username" value="aliyumuhammadghali0@gmail.com"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password"><button class="btn" id="loginBtn" style="width:100%;margin-top:16px">Sign in securely</button><div class="status hidden" id="loginStatus"></div><p class="notice">Access is restricted to the authorized LXPHERE owner account.</p></div></section>
+
+<div class="shell hidden" id="appView">
+<aside class="side"><small>WORKSPACE</small><button class="active" data-view="overview">▦ &nbsp; Overview</button><button data-view="editor">＋ &nbsp; Create a story</button><button data-view="library">▤ &nbsp; All stories</button><div class="side-bottom"><button id="logoutBtn">↪ &nbsp; Sign out</button></div></aside>
+<main>
+<section id="overviewView">
+<div class="page-head"><div><div class="eyebrow">LXPHERE TECHNOLOGY / PUBLISHING</div><h1>Newsroom overview</h1><p>Your central publishing desk for every connected brand.</p></div><button class="btn" id="newStoryBtn">＋ Create story</button></div>
+<div class="stats"><div class="stat"><span>Total stories</span><strong id="totalCount">0</strong></div><div class="stat"><span>Published</span><strong id="publishedCount">0</strong></div><div class="stat"><span>Drafts</span><strong id="draftCount">0</strong></div><div class="stat"><span>Brands</span><strong>5</strong></div></div>
+<div class="panel"><h2>Recent stories</h2><p class="sub">Latest content across your brand family.</p><div id="recentList" class="muted">Loading stories…</div></div>
+<div class="panel"><h2>Connected brands</h2><p class="sub">Choose a brand when creating a story. The same newsroom can publish for every brand below.</p><div class="row"><span class="badge">LXPHERE Technology</span><span class="badge">LinkSphere</span><span class="badge">LXCT Game</span><span class="badge">FairCloud</span><span class="badge">LXPHERE AI</span></div></div>
+</section>
+
+<section id="editorView" class="hidden">
+<div class="page-head"><div><div class="eyebrow">CONTENT CREATION</div><h1 id="editorHeading">Create a story</h1><p>Write, design, preview and publish news for any connected brand.</p></div><button class="btn secondary" id="backOverview">← Overview</button></div>
+<div class="panel">
+<div class="grid2"><div><label for="brand">Publish under brand</label><select id="brand"><option>LXPHERE Technology</option><option>LinkSphere</option><option>LXCT Game</option><option>FairCloud</option><option>LXPHERE AI</option></select></div><div><label for="category">News category</label><select id="category"><option>Company news</option><option>Product update</option><option>Announcement</option><option>Technology</option><option>Partnership</option><option>Community</option><option>Event</option><option>Media release</option></select></div></div>
+<label for="title">Headline</label><input id="title" maxlength="180" placeholder="Write a clear, engaging headline">
+<label for="excerpt">Short summary</label><textarea id="excerpt" maxlength="320" style="min-height:70px" placeholder="A short introduction for newsroom cards and search results."></textarea>
+<div class="grid2"><div><label for="author">Author / newsroom name</label><input id="author" value="LXPHERE Newsroom"></div><div><label for="slug">Story URL slug</label><input id="slug" placeholder="generated-from-headline"></div></div>
+<label>Story cover image</label><div class="grid2"><div><input id="coverFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><p class="notice">Upload JPG, PNG, WebP or GIF. Maximum 10 MB.</p></div><div><input id="coverUrl" type="url" placeholder="Or paste an image URL"><img id="coverPreview" class="cover-preview hidden" alt="Cover preview"></div></div>
+<label>Story content</label><div class="toolbar" aria-label="Text formatting"><button type="button" data-command="bold"><b>B</b></button><button type="button" data-command="italic"><i>I</i></button><button type="button" data-command="underline"><u>U</u></button><button type="button" data-command="formatBlock" data-value="h2">Heading</button><button type="button" data-command="formatBlock" data-value="p">Paragraph</button><button type="button" data-command="insertUnorderedList">• List</button><button type="button" data-command="insertOrderedList">1. List</button><button type="button" id="linkBtn">↗ Link</button><button type="button" id="quoteBtn">❝ Quote</button></div>
+<div id="bodyEditor" class="editor" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="Write your full news story here. Add headings, paragraphs and lists…"></div>
+<div class="grid2"><div><label for="publishDate">Publish date and time</label><input id="publishDate" type="datetime-local"><p class="notice">A future date keeps the story hidden until that time.</p></div><div style="display:flex;align-items:end;padding-bottom:12px"><label class="check"><input type="checkbox" id="featured"> Feature this story in the newsroom</label></div></div>
+<div class="row between" style="margin-top:20px"><span class="muted" id="editHint">Your changes are saved to the LXPHERE newsroom database.</span><div class="row"><button class="btn secondary" id="saveDraftBtn">Save draft</button><button class="btn" id="publishBtn">Publish story</button></div></div>
+<div id="editorStatus" class="status hidden" role="status"></div>
+</div></section>
+
+<section id="libraryView" class="hidden">
+<div class="page-head"><div><div class="eyebrow">CONTENT LIBRARY</div><h1>All stories</h1><p>Search, filter, edit or remove your newsroom content.</p></div><button class="btn" id="libraryNewBtn">＋ Create story</button></div>
+<div class="panel"><div class="filters"><input id="searchPosts" type="search" placeholder="Search headlines…"><select id="filterBrand"><option value="">All brands</option><option>LXPHERE Technology</option><option>LinkSphere</option><option>LXCT Game</option><option>FairCloud</option><option>LXPHERE AI</option></select><select id="filterStatus"><option value="">All statuses</option><option value="published">Published</option><option value="draft">Drafts</option></select></div><div id="allPosts" class="muted">Loading stories…</div></div>
+</section>
+</main></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script>
-(() => {
-  // These are the public project URL and publishable key. Never put a secret/service-role key in this file.
-  const SUPABASE_URL = "https://yqvldfjrdcrlihzstjer.supabase.co";
-  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_0WOmwjQ0y5HuqniaWHsHow_QebN0f3P";
-  const OWNER_EMAIL = "aliyumuhammadghali0@gmail.com";
-  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-
-  const $ = id => document.getElementById(id);
-  const loginCard = $("loginCard"), adminCard = $("adminCard");
-  const setLoginStatus = message => $("loginStatus").textContent = message;
-  const setStatus = message => $("status").textContent = message;
-
-  async function showSession() {
-    const { data: { session } } = await db.auth.getSession();
-    if (session && session.user.email === OWNER_EMAIL) {
-      loginCard.classList.add("hidden"); adminCard.classList.remove("hidden"); loadItems();
-    } else {
-      if (session) await db.auth.signOut();
-      adminCard.classList.add("hidden"); loginCard.classList.remove("hidden");
-    }
-  }
-
-  $("loginBtn").addEventListener("click", async () => {
-    const email = $("email").value.trim().toLowerCase();
-    const password = $("password").value;
-    if (email !== OWNER_EMAIL) return setLoginStatus("This page is for the authorized owner account only.");
-    setLoginStatus("Signing in...");
-    const { error } = await db.auth.signInWithPassword({ email, password });
-    if (error) return setLoginStatus(error.message);
-    setLoginStatus(""); await showSession();
-  });
-
-  $("saveBtn").addEventListener("click", async () => {
-    const section = $("section").value.trim();
-    if (!section) return setStatus("Please enter a section name.");
-    setStatus("Saving...");
-    const row = {
-      section,
-      title: $("title").value.trim() || null,
-      content: $("content").value.trim() || null,
-      image_url: $("imageUrl").value.trim() || null,
-      updated_at: new Date().toISOString()
-    };
-    const { error } = await db.from("lxphere_content").upsert(row, { onConflict: "section" });
-    if (error) return setStatus("Could not save: " + error.message);
-    setStatus("Saved successfully."); loadItems();
-  });
-
-  $("clearBtn").addEventListener("click", () => {
-    ["section","title","content","imageUrl"].forEach(id => $(id).value = "");
-  });
-  $("refreshBtn").addEventListener("click", loadItems);
-  $("logoutBtn").addEventListener("click", async () => { await db.auth.signOut(); await showSession(); });
-
-  async function loadItems() {
-    const { data, error } = await db.from("lxphere_content")
-      .select("id,section,title,content,image_url,updated_at").order("section");
-    if (error) { setStatus("Could not load content: " + error.message); return; }
-    $("items").innerHTML = "";
-    if (!data.length) { $("items").textContent = "No content saved yet."; return; }
-    data.forEach(row => {
-      const box = document.createElement("div"); box.className = "item";
-      const name = document.createElement("strong"); name.textContent = row.section;
-      const title = document.createElement("div"); title.textContent = row.title || "(No title)";
-      const body = document.createElement("p"); body.textContent = row.content || "";
-      const edit = document.createElement("button"); edit.textContent = "Edit";
-      edit.addEventListener("click", () => {
-        $("section").value = row.section; $("title").value = row.title || "";
-        $("content").value = row.content || ""; $("imageUrl").value = row.image_url || "";
-        window.scrollTo({top:0,behavior:"smooth"});
-      });
-      const del = document.createElement("button"); del.textContent = "Delete"; del.className = "danger";
-      del.addEventListener("click", async () => {
-        if (!confirm("Delete the section '" + row.section + "'?")) return;
-        const { error: deleteError } = await db.from("lxphere_content").delete().eq("id", row.id);
-        if (deleteError) setStatus("Delete failed: " + deleteError.message);
-        else { setStatus("Section deleted."); loadItems(); }
-      });
-      box.append(name,title,body,edit,del); $("items").appendChild(box);
-    });
-  }
-
-  db.auth.onAuthStateChange(() => { setTimeout(showSession, 0); });
-  showSession();
+(()=> {
+const URL="https://yqvldfjrdcrlihzstjer.supabase.co";
+const KEY="sb_publishable_0WOmwjQ0y5HuqniaWHsHow_QebN0f3P";
+const OWNER="aliyumuhammadghali0@gmail.com";
+const db=window.supabase.createClient(URL,KEY);
+const $=id=>document.getElementById(id);
+let posts=[],editingId=null,coverPath=null;
+const clean=s=>window.DOMPurify.sanitize(s||"",{ALLOWED_TAGS:["p","br","h2","h3","strong","b","em","i","u","ul","ol","li","a","blockquote"],ALLOWED_ATTR:["href","target","rel"]});
+function message(id,text,type=""){const el=$(id);el.textContent=text;el.className="status "+type;}
+function slugify(s){return (s||"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,90)||"lxphere-news";}
+function dateText(v){return v?new Date(v).toLocaleString():"Not scheduled";}
+function showView(name){["overview","editor","library"].forEach(v=>$(v+"View").classList.toggle("hidden",v!==name));document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===name));window.scrollTo({top:0,behavior:"smooth"});}
+async function sessionCheck(){const {data:{session}}=await db.auth.getSession();if(session?.user?.email?.toLowerCase()===OWNER){$("loginView").classList.add("hidden");$("appView").classList.remove("hidden");$("signedInAs").textContent=session.user.email;await loadPosts();}else{if(session)await db.auth.signOut();$("appView").classList.add("hidden");$("loginView").classList.remove("hidden");}}
+$("loginBtn").onclick=async()=>{const email=$("email").value.trim().toLowerCase();if(email!==OWNER)return message("loginStatus","This account is not authorized for the owner workspace.","error");message("loginStatus","Signing in…");const {error}=await db.auth.signInWithPassword({email,password:$("password").value});if(error)return message("loginStatus",error.message,"error");$("loginStatus").classList.add("hidden");await sessionCheck();};
+$("logoutBtn").onclick=async()=>{await db.auth.signOut();await sessionCheck();};
+document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>showView(b.dataset.view));
+["newStoryBtn","libraryNewBtn"].forEach(id=>$(id).onclick=()=>newStory());
+$("backOverview").onclick=()=>showView("overview");
+$("title").addEventListener("input",()=>{if(!$("slug").dataset.manual)$("slug").value=slugify($("title").value);});
+$("slug").addEventListener("input",()=>{$("slug").dataset.manual="1";$("slug").value=slugify($("slug").value);});
+$("coverUrl").addEventListener("input",previewCover);
+$("coverFile").addEventListener("change",()=>{const f=$("coverFile").files[0];if(f){if(f.size>10*1024*1024){message("editorStatus","Image is larger than 10 MB.","error");$("coverFile").value="";return;}const u=URL.createObjectURL(f);$("coverPreview").src=u;$("coverPreview").classList.remove("hidden");}});
+function previewCover(){const u=$("coverUrl").value.trim();if(u){$("coverPreview").src=u;$("coverPreview").classList.remove("hidden");}}
+document.querySelectorAll("[data-command]").forEach(b=>b.onclick=()=>{document.execCommand(b.dataset.command,false,b.dataset.value||null);$("bodyEditor").focus();});
+$("linkBtn").onclick=()=>{const u=prompt("Paste the full link (https://…)");if(u&&/^https?:\/\//i.test(u)){document.execCommand("createLink",false,u);$("bodyEditor").focus();}};
+$("quoteBtn").onclick=()=>{document.execCommand("formatBlock",false,"blockquote");$("bodyEditor").focus();};
+function resetForm(){editingId=null;coverPath=null;$("editorHeading").textContent="Create a story";["title","excerpt","slug","coverUrl"].forEach(id=>$(id).value="");$("author").value="LXPHERE Newsroom";$("brand").value="LXPHERE Technology";$("category").value="Company news";$("bodyEditor").innerHTML="";$("coverFile").value="";$("coverPreview").classList.add("hidden");$("featured").checked=false;$("publishDate").value="";$("slug").dataset.manual="";$("editorStatus").classList.add("hidden");$("editHint").textContent="Your changes are saved to the LXPHERE newsroom database.";}
+function newStory(){resetForm();showView("editor");}
+function editPost(p){resetForm();editingId=p.id;$("editorHeading").textContent="Edit story";$("brand").value=p.brand;$("category").value=p.category;$("title").value=p.title;$("excerpt").value=p.excerpt||"";$("author").value=p.author_name||"LXPHERE Newsroom";$("slug").value=p.slug;$("slug").dataset.manual="1";$("bodyEditor").innerHTML=clean(p.body);$("coverUrl").value=p.cover_image_url||"";if(p.cover_image_url)previewCover();$("featured").checked=!!p.featured;if(p.published_at){const d=new Date(p.published_at);$("publishDate").value=new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16);}coverPath=p.cover_image_url||null;$("editHint").textContent=p.status==="published"?"Currently published — changes take effect when saved.":"Draft — not visible publicly.";showView("editor");}
+async function uploadCover(){const f=$("coverFile").files[0];if(!f)return $("coverUrl").value.trim()||null;const ext=(f.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");const path="owner/"+Date.now()+"-"+Math.random().toString(36).slice(2,8)+"."+ext;const {error}=await db.storage.from("newsroom-media").upload(path,f,{cacheControl:"3600",upsert:false,contentType:f.type});if(error)throw error;return db.storage.from("newsroom-media").getPublicUrl(path).data.publicUrl;}
+async function save(status){const title=$("title").value.trim();if(!title)return message("editorStatus","Please add a headline.","error");const body=clean($("bodyEditor").innerHTML);if(!body.replace(/<[^>]*>/g,"").trim())return message("editorStatus","Please write the story content.","error");message("editorStatus","Saving your story…");try{const image=await uploadCover();let publishedAt=$("publishDate").value?new Date($("publishDate").value).toISOString():null;if(status==="published"&&!publishedAt)publishedAt=new Date().toISOString();const row={brand:$("brand").value,category:$("category").value,title,excerpt:$("excerpt").value.trim(),body,author_name:$("author").value.trim()||"LXPHERE Newsroom",slug:slugify($("slug").value||title),cover_image_url:image,status,featured:$("featured").checked,published_at:status==="published"?publishedAt:null,updated_at:new Date().toISOString()};let q;if(editingId)q=await db.from("lxphere_newsroom").update(row).eq("id",editingId);else q=await db.from("lxphere_newsroom").insert(row);if(q.error)throw q.error;message("editorStatus",status==="published"?"Story published. It will appear in the public newsroom at its publish time.":"Draft saved successfully.","success");await loadPosts();setTimeout(()=>showView("overview"),800);}catch(e){message("editorStatus","Could not save: "+(e.message||String(e)),"error");}}
+$("saveDraftBtn").onclick=()=>save("draft");$("publishBtn").onclick=()=>save("published");
+async function loadPosts(){const {data,error}=await db.from("lxphere_newsroom").select("*").order("updated_at",{ascending:false});if(error){console.error(error);return;}posts=data||[];$("totalCount").textContent=posts.length;$("publishedCount").textContent=posts.filter(p=>p.status==="published").length;$("draftCount").textContent=posts.filter(p=>p.status==="draft").length;renderRecent();renderLibrary();}
+function card(p){const div=document.createElement("div");div.className="post";const img=document.createElement("img");img.className="thumb";img.src=p.cover_image_url||"lxphere-logo.png";img.alt="";const info=document.createElement("div");const h=document.createElement("h3");h.textContent=p.title;const meta=document.createElement("p");meta.textContent=p.brand+" · "+p.category+" · "+dateText(p.updated_at);const badge=document.createElement("span");badge.className="badge "+p.status;badge.textContent=p.status==="published"?(p.published_at&&new Date(p.published_at)>new Date()?"Scheduled":"Published"):"Draft";info.append(h,meta,badge);const actions=document.createElement("div");actions.className="post-actions";const edit=document.createElement("button");edit.className="btn secondary";edit.textContent="Edit";edit.onclick=()=>editPost(p);const del=document.createElement("button");del.className="btn danger";del.textContent="Delete";del.onclick=()=>deletePost(p);actions.append(edit,del);div.append(img,info,actions);return div;}
+function renderRecent(){const el=$("recentList");el.innerHTML="";if(!posts.length){el.textContent="No stories yet. Create your first newsroom story.";return;}posts.slice(0,5).forEach(p=>el.append(card(p)));}
+function renderLibrary(){const q=$("searchPosts").value.toLowerCase(),brand=$("filterBrand").value,status=$("filterStatus").value;const list=posts.filter(p=>(!q||p.title.toLowerCase().includes(q)||p.excerpt?.toLowerCase().includes(q))&&(!brand||p.brand===brand)&&(!status||p.status===status));const el=$("allPosts");el.innerHTML="";if(!list.length){el.textContent="No stories match these filters.";return;}list.forEach(p=>el.append(card(p)));}
+["searchPosts","filterBrand","filterStatus"].forEach(id=>$(id).addEventListener(id==="searchPosts"?"input":"change",renderLibrary));
+async function deletePost(p){if(!confirm("Permanently delete “"+p.title+"”?"))return;const {error}=await db.from("lxphere_newsroom").delete().eq("id",p.id);if(error){alert("Delete failed: "+error.message);return;}await loadPosts();}
+db.auth.onAuthStateChange((event)=>{if(event==="SIGNED_OUT")sessionCheck();});
+sessionCheck();
 })();
 </script>
-<footer class="site-footer">
-  <div class="footer-main">
-    <div class="footer-brand">
-      <a class="logo" href="index.html" aria-label="LXPHERE home"><img src="lxphere-logo.png" alt=""><span class="brand-name">LXPHERE<span>.</span></span></a>
-      <p>Building Technology.<br>Connecting Possibilities.</p>
-      <span class="footer-note">An independent technology ecosystem.</span>
-    </div>
-    <div class="footer-column"><h2>Explore</h2><a href="index.html#about">About LXPHERE</a><a href="leadership.html">Leadership</a><a href="index.html#innovation">Innovation</a><a href="index.html#commitments">Our commitments</a><a href="index.html#news">Newsroom</a></div>
-    <div class="footer-column"><h2>Our products</h2><a href="linksphere.html">LinkSphere</a><a href="lxct-game.html">LXCT Game</a><a href="lxphere-ai.html">LXPHERE AI</a><a href="faircloud.html">FairCloud</a></div>
-    <div class="footer-column"><h2>Get in touch</h2><a href="index.html#contact">Contact LXPHERE</a><a href="index.html#products">Explore our ecosystem</a><a href="faircloud.html">FairCloud cloud project</a></div>
-  </div>
-  <div class="footer-bottom"><span>© <span id="copyrightYear">2026</span> LXPHERE Technology. All rights reserved.</span><a href="index.html#home">Back to top ↑</a></div>
-</footer>
-<script>document.getElementById("copyrightYear").textContent=new Date().getFullYear();</script>
-</body>
-</html>
+</body></html>
