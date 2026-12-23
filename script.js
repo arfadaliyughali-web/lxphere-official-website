@@ -113,24 +113,42 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!resultsBox) return;
     resultsBox.innerHTML = "";
     if (!matches.length) {
-      showMessage("No matching pages found. Try a different keyword.");
+      showMessage("No matching LXPHERE pages found. Try a product name or another keyword.");
       return;
     }
-    matches.slice(0, 10).forEach(item => {
+    const heading = document.createElement("div");
+    heading.className = "search-results-heading";
+    heading.textContent = matches.length + (matches.length === 1 ? " destination found" : " destinations found") + " · Choose where to go";
+    resultsBox.appendChild(heading);
+    matches.slice(0, 14).forEach(item => {
       const link = document.createElement("a");
       link.className = "search-result-item";
       link.href = item.url;
+      if (item.external) { link.target = "_blank"; link.rel = "noopener noreferrer"; }
       link.setAttribute("role", "option");
+      const copy = document.createElement("span");
+      copy.className = "search-result-copy";
       const title = document.createElement("strong");
       title.textContent = item.title;
       const description = document.createElement("small");
-      description.textContent = item.description.trim() || "Explore this LXPHERE page.";
+      description.textContent = item.description.trim() || "Explore this LXPHERE destination.";
+      copy.append(title, description);
       const type = document.createElement("span");
       type.className = "search-result-type";
-      type.textContent = item.type;
-      link.append(title, description, type);
+      type.textContent = item.type || "WEBSITE";
+      const arrow = document.createElement("span");
+      arrow.className = "search-result-arrow";
+      arrow.setAttribute("aria-hidden", "true");
+      arrow.textContent = "↗";
+      link.append(copy, type, arrow);
       resultsBox.appendChild(link);
     });
+    if (matches.length > 14) {
+      const more = document.createElement("div");
+      more.className = "search-results-footer";
+      more.textContent = "Showing 14 of " + matches.length + " matches. Refine your search to narrow the results.";
+      resultsBox.appendChild(more);
+    }
   };
 
   const runSearch = () => {
@@ -138,10 +156,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const query = normalize(input.value);
     if (!query) { closeSearch(); return; }
     if (!indexReady) {
-      showMessage(indexFailed ? "Search is temporarily unavailable. Please refresh and try again." : "Loading the LXPHERE search index…");
+      showMessage(indexFailed ? "Search is temporarily unavailable. Check your connection and try again." : "Loading LXPHERE destinations…");
       return;
     }
-    const words = query.split(/\s+/).filter(Boolean);
+    const words = query.split(/\\s+/).filter(Boolean);
     const matches = index.map(item => {
       const title = normalize(item.title);
       const description = normalize(item.description);
@@ -149,13 +167,13 @@ document.addEventListener("DOMContentLoaded", () => {
       const all = title + " " + description + " " + keywords;
       let score = 0;
       words.forEach(word => {
-        if (title.split(" ").includes(word)) score += 9;
-        else if (title.includes(word)) score += 6;
+        if (title.split(" ").includes(word)) score += 12;
+        else if (title.includes(word)) score += 8;
+        else if (keywords.includes(word)) score += 5;
         else if (description.includes(word)) score += 3;
-        else if (keywords.includes(word)) score += 1;
       });
-      if (title.includes(query)) score += 12;
-      if (keywords.includes(query)) score += 4;
+      if (title.includes(query)) score += 18;
+      if (keywords.includes(query)) score += 7;
       return { ...item, score, all };
     }).filter(item => words.every(word => item.all.includes(word)) && item.score > 0)
       .sort((a, b) => b.score - a.score || a.title.localeCompare(b.title));
