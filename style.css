@@ -338,3 +338,7 @@ body{overflow-x:hidden}
 .lx-slide-dots button.is-active{width:22px;border-radius:8px}
 @media(max-width:700px){.lx-hero-progress{top:82px;right:22px}.lx-hero-progress i{width:52px}}
 @media(prefers-reduced-motion:reduce){.lx-hero-slide img{transform:none!important;transition:none!important}.lx-hero-progress{display:none}}
+
+.lx-hero-social-float{position:absolute;z-index:2;right:9%;top:44%;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.lx-hero-social-float span{display:block;padding:10px 15px;border:1px solid #ffffff45;border-radius:30px;background:#071629b8;color:#fff;font-size:12px;font-weight:750;box-shadow:0 8px 28px #0002;backdrop-filter:blur(12px)}
+@media(max-width:700px){.lx-hero-social-float{right:6%;top:auto;bottom:110px;gap:6px}.lx-hero-social-float span{font-size:10px;padding:7px 10px}}
