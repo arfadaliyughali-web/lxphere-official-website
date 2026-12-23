@@ -252,12 +252,6 @@ document.addEventListener("DOMContentLoaded", () => {
         dot.setAttribute("aria-pressed", String(active));
       });
       if (heroCaption) heroCaption.textContent = captions[activeSlide] || captions[0];
-      const copy = document.querySelector(".lx-cinematic-hero .lx-hero-inner");
-      if (copy && !reducedMotion) {
-        copy.classList.remove("lx-copy-enter");
-        void copy.offsetWidth;
-        copy.classList.add("lx-copy-enter");
-      }
     };
     const stopCarousel = () => { if (carouselTimer) window.clearInterval(carouselTimer); carouselTimer = null; };
     const startCarousel = () => {
@@ -272,6 +266,8 @@ document.addEventListener("DOMContentLoaded", () => {
     hero?.addEventListener("mouseenter", stopCarousel);
     hero?.addEventListener("mouseleave", startCarousel);
     showSlide(0);
+    const heroCopy = document.querySelector(".lx-cinematic-hero .lx-hero-inner");
+    if (heroCopy && !reducedMotion) heroCopy.classList.add("lx-copy-enter");
     startCarousel();
   }
 
