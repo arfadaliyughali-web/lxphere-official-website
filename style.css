@@ -22,3 +22,28 @@
 @media(max-width:680px){.navbar{min-height:68px;padding:9px 4%;gap:9px;flex-wrap:wrap}.menu-btn{display:flex;order:1}.logo{order:2;font-size:19px;gap:7px}.logo img{width:34px;height:34px}.header-actions{order:3;gap:7px}.search-container{width:clamp(115px,34vw,190px)}.search-box{height:38px;padding:0 8px}.search-box input{font-size:11px}.admin-icon{width:36px;height:36px}.nav-links{top:100%;flex-direction:column;gap:0;padding:8px 4% 15px}.nav-links a{padding:12px;border-bottom:1px solid #f1f2f5}.search-results{position:fixed;top:75px;right:10px}.lx-hero{min-height:570px}.lx-hero-inner{padding:85px 7% 75px}.lx-hero h1{font-size:clamp(43px,11vw,60px);letter-spacing:-2.7px}.lx-hero-copy{font-size:15px}.lx-hero-foot{margin-top:65px;gap:9px;font-size:8px}.lx-section{padding:75px 7%}.lx-about-grid,.lx-innovation-grid{grid-template-columns:1fr;gap:22px}.lx-about h2,.lx-section h2{font-size:37px}.lx-principles{grid-template-columns:1fr;gap:25px;margin-top:48px}.lx-section-heading{display:block}.lx-section-heading>p{margin-top:15px}.lx-product{grid-template-columns:32px 1fr 48px;gap:10px;padding:26px 0}.lx-product h3{font-size:23px}.lx-product-mark{width:44px;height:44px;font-size:15px}.lx-news-row{display:block}.lx-news-status{display:inline-block;margin-top:12px}.lx-contact-inner{padding:75px 7%}.footer-top,.footer-bottom{align-items:flex-start;flex-direction:column}.footer-top{gap:12px}.site-footer,footer{padding:27px 6% 18px}}
 @media(max-width:380px){.logo{font-size:17px}.logo img{width:30px;height:30px}.search-container{width:108px}.menu-btn{width:36px;height:36px}.lx-product{grid-template-columns:25px 1fr}.lx-product-mark{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+
+/* LXPHERE visual revival — image-led hero, original photo collage and subtle motion */
+.lx-hero{min-height:720px;display:grid;grid-template-columns:1fr 1fr;gap:0;background:#0d1b35;color:#fff;overflow:hidden;border:0}
+.lx-hero-inner{position:relative;z-index:2;padding:105px 7% 90px 12%;color:#fff}
+.lx-hero .eyebrow{color:#8db8ff}.lx-hero h1{color:#fff;font-size:clamp(43px,5.5vw,76px);letter-spacing:-3.5px}.lx-hero h1 span{color:#8db8ff}
+.lx-hero-copy{color:#d0d9e8}.lx-hero .lx-text-link{color:#fff}.lx-hero-foot{color:#aebdd3;margin-top:70px}
+.lx-hero-image{position:relative;min-height:720px;overflow:hidden;background:#152c50}
+.lx-hero-image img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;animation:lxHeroDrift 22s ease-in-out infinite alternate}
+.lx-hero-image-shade{position:absolute;inset:0;background:linear-gradient(90deg,#0d1b35a8 0%,#0d1b3520 48%,#07152b55 100%)}
+.lx-hero-image-caption{position:absolute;bottom:42px;left:38px;right:38px;display:flex;justify-content:space-between;gap:15px;color:#fff;font-size:10px;font-weight:800;letter-spacing:1.4px}
+.lx-hero-image-caption b{font-size:12px}.lx-hero-actions .lx-button{box-shadow:0 8px 25px #1769ff40}
+.lx-about-visual{display:grid;grid-template-columns:1.05fr .95fr 1fr;grid-template-rows:170px 170px;gap:14px;margin-top:76px}
+.about-photo{margin:0;overflow:hidden;border-radius:13px;background:#e9eef6;position:relative}
+.about-photo img{width:100%;height:100%;object-fit:cover;transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .5s}
+.about-photo:hover img{transform:scale(1.07);filter:saturate(1.08)}
+.photo-one{grid-column:1;grid-row:1 / 3}.photo-two{grid-column:2;grid-row:1}.photo-three{grid-column:3;grid-row:1 / 3}.photo-four{grid-column:2;grid-row:2}
+.lx-principles{margin-top:75px}
+.lx-product{transition:background .25s,padding .25s}.lx-product:hover{background:#f8faff;padding-left:14px;padding-right:14px}
+.lx-section-kicker{position:relative}.lx-button,.lx-product-mark,.lx-news-status{transition:transform .25s,box-shadow .25s,background .25s}
+.lx-product:hover .lx-product-mark{transform:rotate(-8deg) scale(1.06);box-shadow:0 8px 24px #1769ff12}
+@keyframes lxHeroDrift{from{transform:scale(1.02)}to{transform:scale(1.12)}}
+@media(max-width:900px){.lx-hero{grid-template-columns:1fr 1fr;min-height:620px}.lx-hero-inner{padding:85px 6% 75px 8%}.lx-hero-image{min-height:620px}.lx-about-visual{grid-template-rows:140px 140px}}
+@media(max-width:680px){.lx-hero{display:flex;flex-direction:column;min-height:0}.lx-hero-inner{padding:78px 7% 55px}.lx-hero h1{font-size:clamp(42px,10.5vw,58px)}.lx-hero-image{min-height:330px;height:330px}.lx-hero-image-caption{left:20px;right:20px;bottom:22px;font-size:8px}.lx-about-visual{grid-template-rows:120px 120px;gap:9px;margin-top:48px}.lx-principles{margin-top:48px}}
+@media(prefers-reduced-motion:reduce){.lx-hero-image img{animation:none}.about-photo img{transition:none}}
