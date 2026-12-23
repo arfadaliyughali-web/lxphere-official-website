@@ -277,5 +277,13 @@ document.addEventListener("DOMContentLoaded", () => {
     startCarousel();
   }
 
-  // Swipeable editorial galleries: touch swipe works naturally; arrows help desktop visitors.\n  document.querySelectorAll("[data-scroll]").forEach(button => {\n    button.addEventListener("click", () => {\n      const track = document.getElementById(button.dataset.scroll);\n      if (track) track.scrollBy({ left: Number(button.dataset.direction) * Math.min(track.clientWidth * 0.82, 520), behavior: "smooth" });\n    });\n  });\n\n  loadIndex();
+  // Swipeable editorial galleries: touch swipe works naturally; arrows help desktop visitors.
+  document.querySelectorAll("[data-scroll]").forEach(button => {
+    button.addEventListener("click", () => {
+      const track = document.getElementById(button.dataset.scroll);
+      if (track) track.scrollBy({ left: Number(button.dataset.direction) * Math.min(track.clientWidth * 0.82, 520), behavior: "smooth" });
+    });
+  });
+
+  loadIndex();
 });
