@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "scope": "LXPHERE official website pages",
   "pages": [
     {
@@ -157,6 +157,20 @@
       "url": "contact.html",
       "keywords": "contact lxphere lxphere technology company",
       "type": "COMPANY"
+    },
+    {
+      "title": "LXPHERE Vision & Mission",
+      "description": "The official vision, mission and guiding principles of LXPHERE Technology.",
+      "url": "vision-mission.html",
+      "keywords": "vision mission purpose principles human connection innovation responsible technology",
+      "type": "COMPANY"
+    },
+    {
+      "title": "Aliyu Ghali — Founder and CEO",
+      "description": "Official profile of Aliyu Ghali, Founder and CEO of LXPHERE Technology and Chairman of the Board of BlinkLX Fair Technology.",
+      "url": "leadership.html?person=aliyu",
+      "keywords": "Aliyu Ghali CEO founder chairman BlinkLX Fair Technology biography leadership",
+      "type": "LEADERSHIP"
     }
   ]
 }
