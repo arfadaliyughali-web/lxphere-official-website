@@ -1,16 +1,106 @@
 {
-  "version": 2,
+  "version": 3,
   "scope": "LXPHERE official website pages",
   "pages": [
-    {"title":"LXPHERE Technology — Home","description":"Official company homepage, mission and technology ecosystem.","url":"index.html#home","keywords":"company homepage technology mission building connecting possibilities","type":"COMPANY"},
-    {"title":"About LXPHERE","description":"Company purpose, principles and approach to technology.","url":"index.html#about","keywords":"about company purpose principles innovation connection","type":"COMPANY"},
-    {"title":"Leadership","description":"Meet the LXPHERE Technology leadership team.","url":"leadership.html","keywords":"leadership executive management team chairman founder","type":"COMPANY"},
-    {"title":"Our Products","description":"Explore products and initiatives developed by LXPHERE Technology.","url":"index.html#products","keywords":"products ecosystem portfolio","type":"PRODUCTS"},
-    {"title":"LinkSphere","description":"Social networking and communication platform for people and communities.","url":"https://linkspherechat.lovable.app/","external":true,"keywords":"social networking chat messaging channels community connect","type":"PRODUCT"},
-    {"title":"LXCT Game","description":"LXPHERE gaming project exploring open-world action and adventure.","url":"lxct-game.html","keywords":"game gaming open world action adventure LX CITY","type":"PRODUCT"},
-    {"title":"LXPHERE AI","description":"Artificial intelligence initiative currently in development.","url":"index.html#products","keywords":"AI artificial intelligence intelligent tools","type":"PRODUCT"},
-    {"title":"Innovation","description":"LXPHERE's vision for technology, experimentation and future development.","url":"index.html#innovation","keywords":"innovation future research development technology","type":"COMPANY"},
-    {"title":"Newsroom","description":"Company announcements, product milestones and updates.","url":"index.html#news","keywords":"news announcements newsroom updates","type":"COMPANY"},
-    {"title":"Contact LXPHERE","description":"General enquiries, collaborations and partnership opportunities.","url":"index.html#contact","keywords":"contact email partnership collaboration enquiry","type":"CONTACT"}
+    {
+      "title": "LXPHERE Technology — Home",
+      "description": "Official company homepage, mission and technology ecosystem.",
+      "url": "index.html#home",
+      "keywords": "company homepage technology mission building connecting possibilities",
+      "type": "COMPANY"
+    },
+    {
+      "title": "About LXPHERE",
+      "description": "Company purpose, principles and approach to technology.",
+      "url": "index.html#about",
+      "keywords": "about company purpose principles innovation connection",
+      "type": "COMPANY"
+    },
+    {
+      "title": "Leadership",
+      "description": "Meet the LXPHERE Technology leadership team.",
+      "url": "leadership.html",
+      "keywords": "leadership executive management team chairman founder",
+      "type": "COMPANY"
+    },
+    {
+      "title": "Our Products",
+      "description": "Explore products and initiatives developed by LXPHERE Technology.",
+      "url": "index.html#products",
+      "keywords": "products ecosystem portfolio",
+      "type": "PRODUCTS"
+    },
+    {
+      "title": "LinkSphere",
+      "description": "Social networking and communication platform for people and communities.",
+      "url": "https://linkspherechat.lovable.app/",
+      "external": true,
+      "keywords": "social networking chat messaging channels community connect",
+      "type": "PRODUCT"
+    },
+    {
+      "title": "LXCT Game",
+      "description": "LXPHERE gaming project exploring open-world action and adventure.",
+      "url": "lxct-game.html",
+      "keywords": "game gaming open world action adventure LX CITY",
+      "type": "PRODUCT"
+    },
+    {
+      "title": "Innovation",
+      "description": "LXPHERE's vision for technology, experimentation and future development.",
+      "url": "index.html#innovation",
+      "keywords": "innovation future research development technology",
+      "type": "COMPANY"
+    },
+    {
+      "title": "Newsroom",
+      "description": "Company announcements, product milestones and updates.",
+      "url": "index.html#news",
+      "keywords": "news announcements newsroom updates",
+      "type": "COMPANY"
+    },
+    {
+      "title": "Contact LXPHERE",
+      "description": "General enquiries, collaborations and partnership opportunities.",
+      "url": "index.html#contact",
+      "keywords": "contact email partnership collaboration enquiry",
+      "type": "CONTACT"
+    },
+    {
+      "title": "LinkSphere product overview",
+      "description": "Features, community and product information for LinkSphere.",
+      "url": "linksphere.html",
+      "keywords": "LinkSphere social platform product overview features communities communication",
+      "type": "PRODUCT"
+    },
+    {
+      "title": "LXPHERE AI",
+      "description": "LXPHERE's artificial intelligence initiative and development vision.",
+      "url": "lxphere-ai.html",
+      "keywords": "AI artificial intelligence machine learning intelligent tools research",
+      "type": "PRODUCT"
+    },
+    {
+      "title": "LXCT Game — Project overview",
+      "description": "Open-world game concept, city vision, features and development status.",
+      "url": "lxct-game.html",
+      "keywords": "LXCT Game gaming open world city transport features development",
+      "type": "PRODUCT"
+    },
+    {
+      "title": "Owner content management",
+      "description": "Private owner sign-in and website content management.",
+      "url": "admin.html",
+      "keywords": "owner administration content manager CMS",
+      "type": "ADMIN"
+    },
+    {
+      "title": "Company enquiries",
+      "description": "Contact LXPHERE Technology for general enquiries and collaborations.",
+      "url": "mailto:contact@lxphere.com",
+      "external": true,
+      "keywords": "contact email support partnerships",
+      "type": "CONTACT"
+    }
   ]
 }
