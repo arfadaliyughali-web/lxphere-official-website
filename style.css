@@ -327,3 +327,14 @@ body{overflow-x:hidden}
 
 /* Make the navigation menu available on desktop and mobile. */
 .menu-btn{display:flex;flex-shrink:0}
+
+/* LXPHERE hero v8 — five editorial scenes with a quiet slide progress marker */
+.lx-hero-progress{position:absolute;z-index:4;right:clamp(26px,8vw,115px);top:clamp(88px,12vh,125px);display:flex;align-items:center;gap:12px;color:#fff;font-size:10px;letter-spacing:1.4px;font-weight:800}
+.lx-hero-progress i{display:block;width:92px;height:2px;background:#ffffff55;overflow:hidden}
+.lx-hero-progress b{display:block;width:0;height:100%;background:#fff}
+.lx-hero-slide img{transform:scale(1.01);transition:transform 6s cubic-bezier(.2,.65,.25,1)}
+.lx-hero-slide.is-active img{transform:scale(1.13)}
+.lx-slide-dots button{width:7px;height:7px;border-radius:50%;transition:width .25s ease,background .25s ease}
+.lx-slide-dots button.is-active{width:22px;border-radius:8px}
+@media(max-width:700px){.lx-hero-progress{top:82px;right:22px}.lx-hero-progress i{width:52px}}
+@media(prefers-reduced-motion:reduce){.lx-hero-slide img{transform:none!important;transition:none!important}.lx-hero-progress{display:none}}
