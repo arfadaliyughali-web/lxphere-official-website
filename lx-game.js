@@ -63,7 +63,7 @@ function buildingNear(){return blocks.find(b=>Math.hypot(player.x-(b.x+b.w/2),pl
 function action(){if(interiorOpen){closeInterior();return}const building=buildingNear();if(building&&!inVehicle){openInterior(building);return}const activity=activityNear();if(activity&&!inVehicle){completedActivities.add(activity.label);player.wallet+=activity.reward;toast(activity.label+' · Ł'+activity.reward+' earned');save();return}if(Math.hypot(player.x-garage.x,player.y-garage.y)<95){if(inVehicle){vehicleCondition=100;vehicleSpeed=0;save();toast('Vehicle fully repaired · condition 100%')}else toast('Enter your vehicle at LX AUTO GARAGE, then press ACTION to repair.');return}if(inVehicle){inVehicle=false;vehicleSpeed=0;toast('You left the vehicle.');return}let near=vehicles.find(v=>Math.hypot(v.x-player.x,v.y-player.y)<65);if(near){inVehicle=true;vehicleHeading=0;vehicleSpeed=0;toast('Vehicle entered. UP/W accelerate · DOWN/S brake · LEFT/RIGHT steer.');checkMission();return}const airport=Math.hypot(player.x-650,player.y-800);if(airport<170){if(mission<1){mission=1;$('missionTitle').textContent='Visit GHALI INTERNATIONAL AIRPORT';$('missionText').textContent='You discovered the international airport.';$('missionProgress').style.width='100%';toast('Location discovered: GHALI INTERNATIONAL AIRPORT')}else toast('Welcome to GHALI INTERNATIONAL AIRPORT.')}else if(Math.hypot(player.x,player.y)<150){toast('Central District discovered. Keep exploring!')}else toast('Keep exploring — discover the city landmarks.')}
 $('mapBtn').onclick=openMap;$('closeMapBtn').onclick=closeMap;$('beginBtn').onclick=beginCreator;$('continueBtn').onclick=load;$('backWelcome').onclick=()=>show('welcome');
 /* LX GAME Update 50 — expanded skyline, airport and city landmarks */
-let threeRenderer=null,threeScene=null,threeCamera=null,threePlayer=null,threeCar=null,threeTrafficMeshes=[],threePedMeshes=[],threeBuildingMeshes=[],threeEmergencyMeshes=[],threeAircraft=null,threeReady=false,cameraYaw=0,cameraPitch=.48,cameraDrag=null,cameraPos=null;
+let threeRenderer=null,threeScene=null,threeCamera=null,threePlayer=null,threeCar=null,threeTrafficMeshes=[],threePedMeshes=[],threeTrafficSignals=[],threeBuildingMeshes=[],threeEmergencyMeshes=[],threeAircraft=null,threeReady=false,cameraYaw=0,cameraPitch=.48,cameraDrag=null,cameraPos=null;
 function box3(w,h,d,color,x,y,z,scene=threeScene){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color,roughness:.82}));m.position.set(x,y,z);scene.add(m);return m}
 function initThree(){
  const target=$('world3d');if(!target)return;if(!window.THREE){$('world').style.opacity='1';target.style.display='none';return;}
@@ -127,6 +127,14 @@ function initThree(){
     const bollard=new THREE.Mesh(new THREE.CylinderGeometry(1.2,1.5,5,7),new THREE.MeshStandardMaterial({color:0xf1f2ed}));
     bollard.position.set(ix+sx*43,2.5,iz+sz*43);threeScene.add(bollard);
    }
+  }
+  // Update 52: working 3D traffic signals with timed red, amber and green phases.
+  for(const ix of [-590,-180,230,640])for(const iz of [-560,-220,120,460,800]){
+   const signal=new THREE.Group();
+   const pole=new THREE.Mesh(new THREE.CylinderGeometry(1.2,1.7,20,7),new THREE.MeshStandardMaterial({color:0x34414b}));pole.position.y=10;signal.add(pole);
+   const housing=new THREE.Mesh(new THREE.BoxGeometry(7,19,5),new THREE.MeshStandardMaterial({color:0x17232c,roughness:.65}));housing.position.set(0,21,0);signal.add(housing);
+   const lamps=[0,1,2].map((n)=>{const mat=new THREE.MeshStandardMaterial({color:0x252b30,emissive:0x000000,roughness:.4});const lamp=new THREE.Mesh(new THREE.SphereGeometry(2.05,10,8),mat);lamp.position.set(0,27-n*6,2.8);signal.add(lamp);return mat});
+   signal.position.set(ix+43,0,iz+43);threeScene.add(signal);threeTrafficSignals.push({lamps,offset:(Math.abs(ix+iz)/100)%18});
   }
   // Sidewalks and concrete kerbs along the residential streets.
   for(let x=-1000;x<=1100;x+=410){box3(13,.8,2200,0xb9b6a5,x-42,.45,0);box3(13,.8,2200,0xb9b6a5,x+42,.45,0)}
@@ -204,7 +212,17 @@ function initThree(){
    group.position.set(v.x,0,v.y);threeScene.add(group);v._mesh=group;
   });
   traffic.forEach(v=>{const g=new THREE.Group();const body=new THREE.Mesh(new THREE.BoxGeometry(34,12,18),new THREE.MeshStandardMaterial({color:parseInt(v.c.slice(1),16)}));body.position.y=8;g.add(body);const glass=new THREE.Mesh(new THREE.BoxGeometry(13,7,14),new THREE.MeshStandardMaterial({color:0xaadcf0}));glass.position.set(0,16,0);g.add(glass);threeScene.add(g);v._mesh=g;threeTrafficMeshes.push(g)});
-  pedestrians.forEach(p=>{const g=new THREE.Group();const torso=new THREE.Mesh(new THREE.CylinderGeometry(3.5,4.5,13,7),new THREE.MeshStandardMaterial({color:parseInt(p.c.slice(1),16)}));torso.position.y=10;g.add(torso);const head=new THREE.Mesh(new THREE.SphereGeometry(3.5,8,8),new THREE.MeshStandardMaterial({color:0xe8bd9d}));head.position.y=19;g.add(head);g.position.set(p.x,0,p.y);threeScene.add(g);p._mesh=g;threePedMeshes.push(g)});
+  pedestrians.forEach(p=>{
+   const g=new THREE.Group(),cloth=new THREE.MeshStandardMaterial({color:parseInt(p.c.slice(1),16),roughness:.9}),skinMat=new THREE.MeshStandardMaterial({color:0xb98262,roughness:.95}),dark=new THREE.MeshStandardMaterial({color:0x27313b,roughness:.95});
+   const torso=new THREE.Mesh(new THREE.CylinderGeometry(3.5,4.5,13,7),cloth);torso.position.y=12;g.add(torso);
+   const head=new THREE.Mesh(new THREE.SphereGeometry(3.5,8,8),skinMat);head.position.y=21;g.add(head);
+   const limbs=[];
+   for(const side of [-1,1]){
+    const arm=new THREE.Group();arm.position.set(side*5.5,16,0);const armMesh=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.8,10,6),cloth);armMesh.position.y=-5;arm.add(armMesh);g.add(arm);limbs.push(arm);
+    const leg=new THREE.Group();leg.position.set(side*2.3,7,0);const legMesh=new THREE.Mesh(new THREE.CylinderGeometry(1.7,2,9,6),dark);legMesh.position.y=-4.5;leg.add(legMesh);g.add(leg);limbs.push(leg);
+   }
+   g.position.set(p.x,0,p.y);threeScene.add(g);p._mesh=g;p._limbs=limbs;threePedMeshes.push(g)
+  });
   emergencyUnits.forEach(v=>{const g=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(42,13,22),new THREE.MeshStandardMaterial({color:parseInt(v.c.slice(1),16)}));b.position.y=9;g.add(b);const lamp=new THREE.Mesh(new THREE.BoxGeometry(12,4,6),new THREE.MeshStandardMaterial({color:0xff354e,emissive:0x8c0012}));lamp.position.y=18;g.add(lamp);threeScene.add(g);v._mesh=g;threeEmergencyMeshes.push(g)});
   threeAircraft=new THREE.Group();const fuselage=new THREE.Mesh(new THREE.CylinderGeometry(4,4,55,10),new THREE.MeshStandardMaterial({color:0xe9f2fa}));fuselage.rotation.x=Math.PI/2;threeAircraft.add(fuselage);const wings=box3(4,1,75,0x4b9ce8,0,0,0,threeAircraft);wings.position.y=0;threeAircraft.position.set(560,12,815);threeScene.add(threeAircraft);
   // More recognisable third-person avatar: torso, neck, head, arms, legs and shoes.
@@ -228,10 +246,11 @@ function setupCameraControls(){const el=$('world3d');let lastX=0,lastY=0;el.addE
 function renderThree(){if(!threeReady||!threeRenderer)return;
  const phase=(worldTime%240)/240;const sun=Math.sin(phase*Math.PI*2-Math.PI/2);const daylight=Math.max(.18,Math.min(1.2,.7+sun*.5));threeScene.background.setHSL(.56,.34,.28+daylight*.22);threeScene.fog.color.copy(threeScene.background);
  threePlayer.position.set(player.x,0,player.y);threePlayer.rotation.y=-playerHeading;const gait=Math.sin(performance.now()*.012)*(Math.abs(joy.x)+Math.abs(joy.y)+(keys.w||keys.ArrowUp?1:0)+(keys.s||keys.ArrowDown?1:0)>.1?1:0);threePlayer.children.forEach(o=>{if(o.name==='armL'||o.name==='legR')o.rotation.x=gait*.55;else if(o.name==='armR'||o.name==='legL')o.rotation.x=-gait*.55});
- if(inVehicle){threePlayer.visible=false;threeCar.visible=true;threeCar.position.set(player.x,0,player.y);threeCar.rotation.y=-vehicleHeading}else{threePlayer.visible=true;threeCar.visible=false}
+ if(inVehicle){threePlayer.visible=false;threeCar.visible=true;threeCar.position.set(player.x,0,player.y);threeCar.rotation.y=-vehicleHeading;threeCar.rotation.z=Math.max(-.07,Math.min(.07,((keys.ArrowLeft||keys.a?1:0)-(keys.ArrowRight||keys.d?1:0))*.045));threeCar.position.y=Math.abs(vehicleSpeed)>.5?Math.sin(performance.now()*.018)*.35:0}else{threePlayer.visible=true;threeCar.visible=false}
  vehicles.forEach(v=>{if(v._mesh){v._mesh.position.set(v.x,0,v.y);v._mesh.rotation.y=0}});
  traffic.forEach(v=>{if(v._mesh){v._mesh.position.set(v.x,0,v.y);v._mesh.rotation.y=v.axis==='v'?Math.PI/2:0}});
- pedestrians.forEach(p=>{if(p._mesh)p._mesh.position.set(p.x,0,p.y)});
+ pedestrians.forEach(p=>{if(p._mesh){p._mesh.position.set(p.x,0,p.y);const walk=Math.sin(worldTime*5+p.phase);p._mesh.rotation.y=Math.atan2(Math.cos(worldTime+p.phase),Math.sin(worldTime+p.phase));p._limbs?.forEach((limb,i)=>limb.rotation.x=walk*(i%2===0?1:-1)*.48)}});
+ threeTrafficSignals.forEach(s=>{const t=(worldTime+s.offset)%18,active=t<8?0:t<15?2:1;s.lamps.forEach((mat,i)=>{const on=i===active;mat.emissive.setHex(on?[0xff1824,0xffb51b,0x19e66b][i]:0x000000);mat.color.setHex(on?[0xff3b43,0xffc13b,0x35ee80][i]:0x252b30);mat.emissiveIntensity=on?1.8:0})});
  emergencyUnits.forEach(v=>{if(v._mesh){v._mesh.position.set(v.x,0,v.y);v._mesh.rotation.y=v.axis==='v'?Math.PI/2:0}});
  if(threeAircraft){threeAircraft.position.x=aircraftX;threeAircraft.rotation.y=aircraftDir>0?0:Math.PI}
  const focus=new THREE.Vector3(player.x,8,player.y);const distance=inVehicle?175:205;const offset=new THREE.Vector3(Math.sin(cameraYaw)*distance,Math.max(45,Math.cos(cameraPitch)*distance),Math.cos(cameraYaw)*distance);const desired=focus.clone().add(new THREE.Vector3(offset.x,Math.max(65,offset.y),offset.z));cameraPos.lerp(desired,.13);threeCamera.position.copy(cameraPos);threeCamera.lookAt(focus);
