@@ -53,3 +53,6 @@
 
 /* Update 49: refined driving and avatar presentation */
 #world3d{image-rendering:auto} .game-screen{background:#819eaa}
+
+/* Update 50: expanded world landmark presentation */
+.welcome-screen{background:#071321}
