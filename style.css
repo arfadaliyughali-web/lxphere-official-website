@@ -689,3 +689,16 @@ main,.leadership-main,.profile-page,.founder-letter-page,
   body{background-attachment:scroll}
   .lx-contact-inner:before{width:230px;height:230px;right:-8%;top:12%}
 }
+
+
+/* Corporate footer links and unified language selector */
+.footer-legal{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 24px;padding:17px 6%;border-top:1px solid #dfe6f0;font-size:12px}
+.footer-legal a{color:#667085;text-decoration:none}.footer-legal a:hover{color:#1769ff}
+.lx-language-control,.lx-language-switcher{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:18px 6%;border-top:1px solid #dfe6f0}
+.lx-language-control label,.lx-language-switcher label{font-size:12px;font-weight:700;color:#475467}
+.lx-language-control select,.lx-language-switcher select{min-width:150px;padding:9px 13px;border:1px solid #dce5f1;border-radius:9px;background:#fff;color:#263449}
+#lx-language-status{font-size:11px;color:#667085;min-height:1em}
+.footer-main{grid-template-columns:1.4fr repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.footer-main{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.footer-main{grid-template-columns:1fr}}
+.goog-te-banner-frame.skiptranslate{display:none!important}body{top:0!important}
