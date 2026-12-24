@@ -541,7 +541,7 @@ html[dir=rtl] #navLinks{direction:rtl}
 .founder-quote-card{min-width:0}
 .founder-quote-card .founder-quote-text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;max-height:7em;transition:max-height .25s ease}
 .founder-quote-card .founder-quote-text.is-expanded{display:block;-webkit-line-clamp:unset;max-height:1000px;overflow:visible}
-.founder-quote-toggle{align-self:flex-start;margin:-12px 0 22px;padding:7px 0;border:0;background:transparent;color:#145fe8;font:700 13px/1.4 inherit;cursor:pointer}
+.founder-quote-toggle{align-self:flex-start;margin:-12px 0 22px;padding:7px 0;border:0;background:transparent;color:#145fe8;font-family:inherit;font-size:13px;line-height:1.4;font-weight:700;cursor:pointer}
 .founder-quote-toggle:hover{text-decoration:underline}
 .founder-quote-toggle:focus-visible{outline:2px solid #8ab4ff;outline-offset:4px;border-radius:4px}
 .leadership-hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#eaf2ff 0%,#fff 64%)!important}
