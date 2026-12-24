@@ -406,6 +406,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.head.append(script);
   }
   function selectGoogleLanguage(lang){
+    if(translateTimer){clearInterval(translateTimer);translateTimer=null}
     if(lang==="en"){
       const combo=document.querySelector(".goog-te-combo");
       if(combo){combo.value="en";combo.dispatchEvent(new Event("change",{bubbles:true}))}
@@ -413,7 +414,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     loadGoogleTranslate();
     let attempts=0;
-    if(translateTimer)clearInterval(translateTimer);
     translateTimer=setInterval(()=>{
       const combo=document.querySelector(".goog-te-combo");
       if(combo){combo.value=lang;combo.dispatchEvent(new Event("change",{bubbles:true}));clearInterval(translateTimer);translateTimer=null;setStatus("")}
