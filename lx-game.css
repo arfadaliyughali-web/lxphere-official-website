@@ -50,3 +50,6 @@
 
 /* Update 48: cinematic neighbourhood presentation */
 #world3d{background:linear-gradient(#91b8d0,#78927d)}
+
+/* Update 49: refined driving and avatar presentation */
+#world3d{image-rendering:auto} .game-screen{background:#819eaa}
