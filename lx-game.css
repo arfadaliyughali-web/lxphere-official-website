@@ -20,3 +20,7 @@
 
 /* Update 39: road grip and traffic awareness indicators */
 #vehicleCondition{color:#9fc8ef;font-weight:800;letter-spacing:.5px}.interaction-hint{box-shadow:0 5px 22px #0007}
+
+/* Update 40: expanded vehicle classes and discovery feedback */
+#vehicleCondition{max-width:190px;line-height:1.35}.destination-btn small{color:#9bc7f4}
+@media(max-width:650px){#vehicleCondition{max-width:112px;white-space:normal}}
