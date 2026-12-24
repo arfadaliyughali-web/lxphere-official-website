@@ -73,8 +73,21 @@ function initThree(){
   threeRenderer=new THREE.WebGLRenderer({canvas:target,antialias:true,alpha:false,powerPreference:'high-performance'});threeRenderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));threeRenderer.shadowMap.enabled=false;threeRenderer.outputEncoding=THREE.sRGBEncoding;
   threeScene.add(new THREE.HemisphereLight(0xd8edff,0x526447,1.45));const sun=new THREE.DirectionalLight(0xfff0d0,2.1);sun.position.set(-300,550,-250);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);threeScene.add(sun);
   box3(2400,2,2400,0x78927d,0,-1,0);
-  for(let x=-1000;x<=1100;x+=410){box3(68,.15,2200,0x303e49,x,.1,0);for(let z=-1050;z<1100;z+=44)box3(4,.18,20,0xd8c88b,x,.2,z)}
-  for(let z=-900;z<=1000;z+=340){box3(2200,.15,64,0x303e49,0,.12,z);for(let x=-1100;x<1100;x+=44)box3(20,.18,4,0xd8c88b,x,.2,z)}
+  // Procedural asphalt and concrete textures: lightweight, generated locally, no external assets.
+  const asphaltCanvas=document.createElement('canvas');asphaltCanvas.width=asphaltCanvas.height=256;
+  const ac=asphaltCanvas.getContext('2d');ac.fillStyle='#343b40';ac.fillRect(0,0,256,256);
+  for(let n=0;n<5200;n++){const v=35+Math.random()*48;ac.fillStyle='rgba('+v+','+v+','+v+',.22)';ac.fillRect(Math.random()*256,Math.random()*256,1+Math.random()*2,1+Math.random()*2)}
+  for(let n=0;n<13;n++){ac.strokeStyle='rgba(15,18,20,.35)';ac.lineWidth=1+Math.random()*1.5;ac.beginPath();let x=Math.random()*256,y=Math.random()*256;ac.moveTo(x,y);for(let k=0;k<4;k++){x+=(Math.random()-.5)*28;y+=Math.random()*22;ac.lineTo(x,y)}ac.stroke()}
+  const asphaltTex=new THREE.CanvasTexture(asphaltCanvas);asphaltTex.wrapS=asphaltTex.wrapT=THREE.RepeatWrapping;asphaltTex.repeat.set(2,24);asphaltTex.anisotropy=4;
+  const asphaltMat=new THREE.MeshStandardMaterial({map:asphaltTex,color:0xffffff,roughness:.96});
+  const concreteMat=new THREE.MeshStandardMaterial({color:0x9b9b91,roughness:1});
+  function roadSurface(w,d,x,z){const p=new THREE.Mesh(new THREE.PlaneGeometry(w,d),asphaltMat);p.rotation.x=-Math.PI/2;p.position.set(x,.205,z);threeScene.add(p)}
+  for(let x=-1000;x<=1100;x+=410){box3(68,.15,2200,0x303e49,x,.1,0);roadSurface(68,2200,x,0);for(let z=-1050;z<1100;z+=44)box3(4,.18,20,0xd8c88b,x,.2,z);
+   for(const side of [-1,1]){box3(12,.32,2200,0x99998e,x+side*40,.18,0);box3(12,.22,2200,0x6b756a,x+side*52,.16,0)}
+  }
+  for(let z=-900;z<=1000;z+=340){box3(2200,.15,64,0x303e49,0,.12,z);roadSurface(2200,64,0,z);for(let x=-1100;x<1100;x+=44)box3(20,.18,4,0xd8c88b,x,.2,z);
+   for(const side of [-1,1]){box3(2200,.32,12,0x99998e,0,.18,z+side*38);box3(2200,.22,12,0x6b756a,0,.16,z+side*50)}
+  }
   // Update 48: build a lived-in neighbourhood instead of oversized placeholder blocks.
   function addHouse(x,z,w,d,h,wall,roof){
    box3(w+12,1.2,d+12,0x71806b,x,.15,z);
@@ -99,6 +112,23 @@ function initThree(){
     box3(b.w*.76,3,b.h*.72,0x596b79,b.x+b.w/2,height+2,b.y+b.h/2);
     for(let wx=b.x+b.w*.2;wx<b.x+b.w*.8;wx+=34){box3(12,8,1.2,0x9edcf0,wx,height*.58,b.y+b.h*.16);box3(12,8,1.2,0x9edcf0,wx,height*.58,b.y+b.h*.84)}
     box3(18,13,2,0x263d50,b.x+b.w/2,7,b.y+b.h*.84);
+    // Repeated glass panels, dark frames and lit entrance details on all four elevations.
+    const facadeMat=new THREE.MeshStandardMaterial({color:0x172b3b,metalness:.18,roughness:.28});
+    const glassMat=new THREE.MeshStandardMaterial({color:0x8fc5d8,metalness:.12,roughness:.2,emissive:0x142c36});
+    for(let yy=9;yy<height-3;yy+=11){
+     for(let xx=b.x+b.w*.19;xx<b.x+b.w*.82;xx+=22){
+      for(const side of [-1,1]){
+       const win=new THREE.Mesh(new THREE.BoxGeometry(10,6,.7),glassMat);win.position.set(xx,yy,b.y+b.h/2*side+height*0+(.72*b.h/2)*side);threeScene.add(win);
+      }
+     }
+     for(let zz=b.y+b.h*.18;zz<b.y+b.h*.82;zz+=22){
+      for(const side of [-1,1]){
+       const win=new THREE.Mesh(new THREE.BoxGeometry(.7,6,10),glassMat);win.position.set(b.x+b.w/2*side+(.72*b.w/2)*side,yy,zz);threeScene.add(win);
+      }
+     }
+    }
+    const entryGlow=new THREE.Mesh(new THREE.BoxGeometry(22,15,2),new THREE.MeshStandardMaterial({color:0x253b4c,emissive:0x17232b}));
+    entryGlow.position.set(b.x+b.w/2,8,b.y+b.h*.84);threeScene.add(entryGlow);
    }
   });
   // Update 51: lane guides, dashed centre lines, junction stop bars and pedestrian crossings.
