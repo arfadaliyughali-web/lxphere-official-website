@@ -463,14 +463,75 @@ html[dir=rtl] #navLinks{direction:rtl}
 @media(max-width:600px){.lx-language-switcher{padding-top:16px}.lx-language-switcher select{min-width:135px}}
 
 
-/* FOUNDER QUOTE — HOMEPAGE */
-.lx-founder-quote{padding:clamp(58px,8vw,104px) 7%;background:linear-gradient(135deg,#f5f8ff 0%,#fff 62%,#f4f7fc 100%);border-top:1px solid #e8edf5;border-bottom:1px solid #e8edf5}
-.lx-founder-quote-inner{max-width:1040px;margin:0 auto;text-align:center}
-.lx-founder-quote-kicker{display:inline-block;color:#145fe8;font-size:11px;font-weight:850;letter-spacing:1.8px}
-.lx-founder-quote blockquote{margin:22px auto 28px;max-width:940px;color:#101827;font-size:clamp(23px,3.4vw,39px);font-weight:650;line-height:1.35;letter-spacing:-.035em}
-.lx-founder-quote-source{display:flex;flex-direction:column;align-items:center;gap:5px}
-.lx-founder-quote-source span{color:#152238;font-size:16px;font-weight:800}
-.lx-founder-quote-source small{color:#68768a;font-size:12px}
-.lx-founder-quote-source a{margin-top:12px;color:#145fe8;font-size:12px;font-weight:750;text-decoration:none}
-.lx-founder-quote-source a:hover{text-decoration:underline}
-@media(max-width:600px){.lx-founder-quote{padding:55px 6%}.lx-founder-quote blockquote{font-size:clamp(22px,6vw,29px);line-height:1.42}}
+
+
+
+/* LXPHERE shared compact search: icon first, expandable input */
+.lx-search-compact{width:auto!important;display:flex;align-items:center;gap:8px;position:relative}
+.lx-search-compact .lx-search-toggle{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:12px;background:transparent;color:#172438;cursor:pointer}
+.lx-search-compact .lx-search-toggle:hover,.lx-search-compact .lx-search-toggle:focus-visible{background:#eff5ff;color:#145fe8;outline:none}
+.lx-search-compact .lx-search-toggle svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.lx-search-compact .search-box{display:none;width:min(310px,55vw);height:44px}
+.lx-search-compact.is-open .search-box{display:flex}
+.lx-search-compact .search-box>svg{display:none}
+.lx-search-compact .search-box input{min-width:0;width:100%}
+@media(max-width:700px){.lx-search-compact .search-box{position:absolute;right:0;top:52px;width:min(310px,calc(100vw - 24px));background:#fff;box-shadow:0 16px 45px #10213b1c;border:1px solid #e3eaf3;border-radius:12px;padding:5px;z-index:1300}.lx-search-compact.is-open .search-box{display:flex}.lx-search-compact .search-results{right:0;top:102px;width:min(360px,calc(100vw - 24px))}}
+/* Leadership page — refined executive profile */
+.leadership-hero{min-height:330px;padding:94px 7% 78px;background:linear-gradient(145deg,#f7faff,#fff 58%,#f4f7fc)!important;border-bottom:1px solid #e9eef5}
+.leadership-hero .eyebrow,.profile-details .eyebrow,.founder-quote-heading .eyebrow{font-size:10px;letter-spacing:2.2px;color:#145fe8}
+.leadership-hero h1{font-size:clamp(44px,6.4vw,72px);letter-spacing:-3px}
+.leadership-hero p{max-width:650px;color:#5b687b}
+.leadership-main{padding-top:76px}
+.leadership-intro h2{letter-spacing:-1px}
+.leader-grid{max-width:960px;gap:28px}
+.leader-card{padding:0 0 22px;border:1px solid #e8edf4;border-radius:20px;overflow:hidden;background:#fff;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.leader-card:hover{transform:translateY(-5px);border-color:#cbdaf1;box-shadow:0 20px 45px #10213b10}
+.leader-photo{border-radius:0;aspect-ratio:1.15/1;border:0}
+.leader-card h3,.leader-card .leader-role,.leader-card .leader-read{margin-left:22px;margin-right:22px}
+.leader-card h3{margin-top:21px}
+.leader-role{color:#667085;font-size:15px}
+.leader-read{font-size:13px}
+.profile-page{max-width:1280px;padding-top:42px}
+.back-link{margin-bottom:38px;color:#5c6879;font-size:14px}
+.profile-layout{grid-template-columns:minmax(280px,43%) minmax(0,1fr);gap:clamp(35px,6vw,82px);align-items:center}
+.profile-portrait{aspect-ratio:.88/1;border-radius:24px;border:1px solid #e7edf4;box-shadow:0 22px 55px #10213b12}
+.profile-details{padding:12px 0}
+.profile-details h1{font-size:clamp(42px,5.8vw,70px);letter-spacing:-2.8px}
+.profile-title{font-weight:650;color:#1f3555}
+.profile-summary{font-size:16px;line-height:1.85;color:#5c6879}
+.profile-biography{max-width:930px;margin-top:82px;padding:46px 0 0;border-top:1px solid #e5ebf3}
+.profile-biography h2{font-size:clamp(27px,3vw,36px);letter-spacing:-1px}
+.profile-biography p{font-size:16px;line-height:1.9;color:#4c5a6d}
+.founder-quote-showcase{max-width:1100px;margin:76px auto 0;padding-top:44px;border-top:1px solid #e5ebf3}
+.founder-quote-heading{text-align:center;max-width:680px;margin:0 auto 28px}
+.founder-quote-heading h2{font-size:clamp(27px,3.2vw,38px);letter-spacing:-1.2px;color:#101827;margin:10px 0}
+.founder-quote-heading>p{color:#68768a;line-height:1.7}
+.founder-quote-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.founder-quote-card{margin:0;padding:24px 22px 22px;border:1px solid #e6ecf4;border-radius:17px;background:linear-gradient(150deg,#fff,#f7faff);display:flex;flex-direction:column;min-height:300px;box-shadow:0 10px 28px #10213b08}
+.founder-quote-card .quote-mark{font-family:Georgia,serif;font-size:50px;line-height:.8;color:#1769ff}
+.founder-quote-card>p{color:#26364c;font-size:15px;line-height:1.75;margin:14px 0 25px}
+.founder-quote-card footer{margin-top:auto;display:flex;flex-direction:column;gap:5px;border-top:1px solid #e8edf4;padding-top:15px}
+.founder-quote-card footer strong{font-size:13px;color:#172438}
+.founder-quote-card footer small{font-size:11px;color:#778397}
+.founder-letter-card{margin-top:38px;border-color:#e5ebf3;border-radius:20px;box-shadow:0 12px 34px #10213b08}
+.founder-letter-copy h2{letter-spacing:-.8px}
+.founder-letter-link{font-size:14px}
+@media(max-width:900px){.founder-quote-grid{grid-template-columns:1fr}.founder-quote-card{min-height:0}.profile-layout{grid-template-columns:minmax(250px,40%) minmax(0,1fr);gap:30px}}
+@media(max-width:760px){.leadership-hero{min-height:285px;padding:75px 7% 65px}.leadership-main{padding:55px 6% 70px}.leader-grid{gap:18px 14px}.leader-card h3,.leader-card .leader-role,.leader-card .leader-read{margin-left:15px;margin-right:15px}.profile-page{padding:28px 6% 70px}.profile-layout{grid-template-columns:1fr;gap:26px}.profile-portrait{max-width:560px;aspect-ratio:1/1.05}.profile-details h1{font-size:clamp(40px,10vw,54px)}.profile-biography{margin-top:58px;padding-top:32px}.founder-quote-showcase{margin-top:55px;padding-top:35px}.founder-quote-card{padding:22px}.founder-letter-card{margin-top:28px}}
+@media(max-width:420px){.leader-grid{grid-template-columns:1fr;max-width:380px}.leader-photo{aspect-ratio:1.12/1}.founder-letter-card{grid-template-columns:82px minmax(0,1fr)}.founder-letter-image{width:82px}}
+/* Founder letter — refined reading layout */
+.founder-letter-page{max-width:1120px;padding:38px 7% 95px}
+.founder-letter-back{font-size:14px;color:#53647b;margin-bottom:30px}
+.founder-letter-heading{max-width:850px;margin:0 auto;padding:48px 20px 42px;border:1px solid #e7edf5;border-radius:22px;background:linear-gradient(145deg,#f6f9ff,#fff 70%);text-align:left}
+.founder-letter-heading .eyebrow{font-size:10px;letter-spacing:2.2px}
+.founder-letter-heading h1{font-size:clamp(38px,6vw,62px);letter-spacing:-2.5px}
+.founder-letter-heading p{margin:0;color:#65738a}
+.founder-letter-body{max-width:790px;margin:42px auto 0;padding:clamp(24px,5vw,48px);border:1px solid #e8edf4;border-radius:20px;background:#fff;box-shadow:0 16px 45px #10213b08;font-size:16px;line-height:1.9}
+.founder-letter-body p{margin-bottom:20px;color:#425168}
+.founder-letter-body p strong{color:#172438}
+.founder-letter-signoff{margin-top:34px;padding-top:25px;border-top:1px solid #e9edf3}
+.founder-handwritten-signature{width:min(270px,78%);max-height:115px;object-fit:contain;object-position:left center;background:transparent;margin-bottom:10px}
+.founder-letter-signoff strong{font-size:21px}
+.founder-letter-date{font-weight:650;color:#66758a}
+.founder-letter-footerline{font-size:12px;letter-spacing:1px}
+@media(max-width:600px){.founder-letter-page{padding:26px 5% 65px}.founder-letter-heading{padding:34px 22px 30px}.founder-letter-body{padding:24px 20px;font-size:15px;line-height:1.85}}
