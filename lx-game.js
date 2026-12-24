@@ -62,7 +62,7 @@ function loop(t){if(!active||paused||interiorOpen)return;let dt=Math.min((t-last
 function buildingNear(){return blocks.find(b=>Math.hypot(player.x-(b.x+b.w/2),player.y-(b.y+b.h-18))<88)||null}function openInterior(b){interiorOpen=true;$('interiorTitle').textContent=b.n;$('interiorDescription').textContent=interiorDescription(b.n);$('buildingInterior').classList.remove('hidden');toast('Entered '+b.n)}function closeInterior(){interiorOpen=false;$('buildingInterior').classList.add('hidden');last=performance.now();requestAnimationFrame(loop)}function interiorDescription(n){if(n.includes('POLICE'))return 'Police reception · report an incident, view city notices and learn about public safety.';if(n.includes('HOSPITAL'))return 'Hospital lobby · visit the reception desk and find the emergency care unit.';if(n.includes('MALL')||n.includes('MARKET'))return 'Shopping area · browse stores, meet residents and explore the public concourse.';if(n.includes('UNIVERSITY'))return 'Campus hall · explore the learning centre and student commons.';if(n.includes('AIRPORT'))return 'Airport terminal · check the departure hall and passenger services.';if(n.includes('STADIUM'))return 'Sports arena · visit the entrance concourse and fan zone.';if(n.includes('LIBRARY'))return 'Public library · explore the reading room and information desk.';return 'Public building interior · explore the reception, corridors and visitor area.'}const completedActivities=new Set();function activityNear(){const spots=[{x:-575,y:250,label:'VISIT LX STADIUM',reward:75},{x:-230,y:250,label:'SHOP AT MARKET SQUARE',reward:50},{x:215,y:250,label:'VISIT RAILWAY STATION',reward:60},{x:215,y:610,label:'EXPLORE TECH DISTRICT',reward:100}];return spots.find(a=>Math.hypot(player.x-a.x,player.y-a.y)<85&&!completedActivities.has(a.label))||null}
 function action(){if(interiorOpen){closeInterior();return}const building=buildingNear();if(building&&!inVehicle){openInterior(building);return}const activity=activityNear();if(activity&&!inVehicle){completedActivities.add(activity.label);player.wallet+=activity.reward;toast(activity.label+' · Ł'+activity.reward+' earned');save();return}if(Math.hypot(player.x-garage.x,player.y-garage.y)<95){if(inVehicle){vehicleCondition=100;vehicleSpeed=0;save();toast('Vehicle fully repaired · condition 100%')}else toast('Enter your vehicle at LX AUTO GARAGE, then press ACTION to repair.');return}if(inVehicle){inVehicle=false;vehicleSpeed=0;toast('You left the vehicle.');return}let near=vehicles.find(v=>Math.hypot(v.x-player.x,v.y-player.y)<65);if(near){inVehicle=true;vehicleHeading=0;vehicleSpeed=0;toast('Vehicle entered. UP/W accelerate · DOWN/S brake · LEFT/RIGHT steer.');checkMission();return}const airport=Math.hypot(player.x-650,player.y-800);if(airport<170){if(mission<1){mission=1;$('missionTitle').textContent='Visit GHALI INTERNATIONAL AIRPORT';$('missionText').textContent='You discovered the international airport.';$('missionProgress').style.width='100%';toast('Location discovered: GHALI INTERNATIONAL AIRPORT')}else toast('Welcome to GHALI INTERNATIONAL AIRPORT.')}else if(Math.hypot(player.x,player.y)<150){toast('Central District discovered. Keep exploring!')}else toast('Keep exploring — discover the city landmarks.')}
 $('mapBtn').onclick=openMap;$('closeMapBtn').onclick=closeMap;$('beginBtn').onclick=beginCreator;$('continueBtn').onclick=load;$('backWelcome').onclick=()=>show('welcome');
-/* LX GAME Update 44 — real-time Three.js 3D world renderer */
+/* LX GAME Update 48 — lived-in suburban 3D streets and neighbourhood detail */
 let threeRenderer=null,threeScene=null,threeCamera=null,threePlayer=null,threeCar=null,threeTrafficMeshes=[],threePedMeshes=[],threeBuildingMeshes=[],threeEmergencyMeshes=[],threeAircraft=null,threeReady=false,cameraYaw=0,cameraPitch=.48,cameraDrag=null,cameraPos=null;
 function box3(w,h,d,color,x,y,z,scene=threeScene){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color,roughness:.82}));m.position.set(x,y,z);scene.add(m);return m}
 function initThree(){
@@ -75,7 +75,51 @@ function initThree(){
   box3(2400,2,2400,0x78927d,0,-1,0);
   for(let x=-1000;x<=1100;x+=410){box3(68,.15,2200,0x303e49,x,.1,0);for(let z=-1050;z<1100;z+=44)box3(4,.18,20,0xd8c88b,x,.2,z)}
   for(let z=-900;z<=1000;z+=340){box3(2200,.15,64,0x303e49,0,.12,z);for(let x=-1100;x<1100;x+=44)box3(20,.18,4,0xd8c88b,x,.2,z)}
-  blocks.forEach((b,i)=>{box3(b.w+18,2,b.h+18,0x536e5d,b.x+b.w/2,.1,b.y+b.h/2);const height=30+(i%4)*9;const body=box3(b.w,height,b.h,parseInt(b.c.slice(1),16),b.x+b.w/2,height/2+1,b.y+b.h/2);body.castShadow=true;body.receiveShadow=true;box3(b.w*.88,2,b.h*.88,0x8aa3b3,b.x+b.w/2,height+2,b.y+b.h/2);for(let wx=b.x+20;wx<b.x+b.w-12;wx+=38){box3(13,8,1,0x8dd6f4,wx,height*.55,b.y+.5);box3(13,8,1,0x8dd6f4,wx,height*.55,b.y+b.h-.5)}box3(b.w*.16,13,2,0x24394b,b.x+b.w/2,7,b.y+b.h/2+b.h/2+.2)});
+  // Update 48: build a lived-in neighbourhood instead of oversized placeholder blocks.
+  function addHouse(x,z,w,d,h,wall,roof){
+   box3(w+12,1.2,d+12,0x71806b,x,.15,z);
+   box3(w,h,d,wall,x,h/2+1,z);
+   box3(w+5,3,d+5,roof,x,h+2,z);
+   box3(w*.34,Math.max(7,h*.34),1.2,0x263e50,x,h*.57,z+d/2+.7);
+   box3(w*.22,Math.max(7,h*.32),1.2,0x263e50,x-w*.29,h*.57,z+d/2+.7);
+   box3(w*.22,Math.max(7,h*.32),1.2,0x263e50,x+w*.29,h*.57,z+d/2+.7);
+   box3(w*.2,12,1.5,0x4a3428,x,h*.34,z+d/2+1.1);
+   box3(w*.42,1.2,8,0xb9a68b,x,1.2,z+d/2+5);
+  }
+  blocks.forEach((b,i)=>{
+   box3(b.w+24,1.5,b.h+24,0x617b62,b.x+b.w/2,.12,b.y+b.h/2);
+   const residential=/HOMES|RESIDENCES|RIVER VIEW/.test(b.n);
+   if(residential){
+    const wallColors=[0xd4c4a5,0xb9c3b8,0xd9d0bd,0xc4b49d],roofColors=[0x604b3e,0x454b52,0x765747,0x55504a];
+    const houseW=Math.min(76,(b.w-55)/2),houseD=Math.min(55,(b.h-42)/2);
+    [[-.27,-.25],[.27,-.25],[-.27,.25],[.27,.25]].forEach((p,j)=>addHouse(b.x+b.w/2+p[0]*b.w,b.y+b.h/2+p[1]*b.h,houseW,houseD,22+(j%2)*4,wallColors[(i+j)%4],roofColors[(i+j)%4]));
+   }else{
+    const height=/AIRPORT|HOSPITAL|UNIVERSITY|POLICE|MALL|PLAZA|STATION|STADIUM/.test(b.n)?25+(i%3)*7:18+(i%3)*5;
+    const body=box3(b.w*.72,height,b.h*.68,parseInt(b.c.slice(1),16),b.x+b.w/2,height/2+1,b.y+b.h/2);body.castShadow=true;
+    box3(b.w*.76,3,b.h*.72,0x596b79,b.x+b.w/2,height+2,b.y+b.h/2);
+    for(let wx=b.x+b.w*.2;wx<b.x+b.w*.8;wx+=34){box3(12,8,1.2,0x9edcf0,wx,height*.58,b.y+b.h*.16);box3(12,8,1.2,0x9edcf0,wx,height*.58,b.y+b.h*.84)}
+    box3(18,13,2,0x263d50,b.x+b.w/2,7,b.y+b.h*.84);
+   }
+  });
+  // Sidewalks and concrete kerbs along the residential streets.
+  for(let x=-1000;x<=1100;x+=410){box3(13,.8,2200,0xb9b6a5,x-42,.45,0);box3(13,.8,2200,0xb9b6a5,x+42,.45,0)}
+  for(let z=-900;z<=1000;z+=340){box3(2200,.8,12,0xb9b6a5,0,.45,z-40);box3(2200,.8,12,0xb9b6a5,0,.45,z+40)}
+  // Utility poles and overhead cables give the streets a lived-in neighbourhood feel.
+  const poleMat=new THREE.MeshStandardMaterial({color:0x594a3a}),wireMat=new THREE.LineBasicMaterial({color:0x26313a});
+  function addPole(x,z){
+   const pole=new THREE.Mesh(new THREE.CylinderGeometry(1.8,2.5,58,7),poleMat);pole.position.set(x,29,z);threeScene.add(pole);
+   box3(22,2,2,0x554638,x,52,z);box3(2,3,2,0x554638,x-8,54,z);box3(2,3,2,0x554638,x+8,54,z);
+  }
+  for(let z=-850;z<=900;z+=230){addPole(-470,z);addPole(360,z)}
+  for(let x=-900;x<=900;x+=230){addPole(x,-390);addPole(x,300)}
+  function cable(points){const g=new THREE.BufferGeometry().setFromPoints(points.map(p=>new THREE.Vector3(p[0],p[1],p[2])));threeScene.add(new THREE.Line(g,wireMat))}
+  for(let z=-850;z<900;z+=230){cable([[-470,52,z],[-470,48,z+115],[-470,52,z+230]]);cable([[360,52,z],[360,48,z+115],[360,52,z+230]])}
+  // Street lamps at the main junctions.
+  for(const x of [-725,-425,-15,395,805])for(const z of [-900,-560,-220,120,460,800]){
+   const post=new THREE.Mesh(new THREE.CylinderGeometry(.8,1.2,23,6),new THREE.MeshStandardMaterial({color:0x394653}));post.position.set(x+48,11.5,z+48);threeScene.add(post);
+   box3(10,1,2,0x394653,x+52,23,z+48);
+   const bulb=new THREE.Mesh(new THREE.SphereGeometry(2.2,7,7),new THREE.MeshBasicMaterial({color:0xffe4a0}));bulb.position.set(x+57,22,z+48);threeScene.add(bulb);
+  }
   box3(390,1,90,0x283744,695,.2,815);for(let x=530;x<870;x+=42)box3(20,.2,2,0xe5edf2,x,.8,815);
   for(let x=-900;x<1000;x+=105)for(let z=-850;z<1000;z+=95)if((Math.floor(x/105)+Math.floor(z/95))%3===0){const trunk=box3(4,12,4,0x604b35,x,6,z);const crown=new THREE.Mesh(new THREE.ConeGeometry(13,32,7),new THREE.MeshStandardMaterial({color:0x316b48}));crown.position.set(x,25,z);threeScene.add(crown)}
   vehicles.forEach(v=>{const group=new THREE.Group();const color=new THREE.MeshStandardMaterial({color:parseInt(v.c.slice(1),16),roughness:.5});const body=new THREE.Mesh(new THREE.BoxGeometry(v.w,12,v.h),color);body.position.y=9;group.add(body);const glass=new THREE.Mesh(new THREE.BoxGeometry(v.w*.42,7,v.h*.75),new THREE.MeshStandardMaterial({color:0x9bd5ed,metalness:.1,roughness:.2}));glass.position.set(0,17,0);group.add(glass);group.position.set(v.x,0,v.y);threeScene.add(group);v._mesh=group});
