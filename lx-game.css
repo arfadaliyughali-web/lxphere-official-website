@@ -44,3 +44,6 @@
 
 /* Update 46: visible, responsive game rendering and compatibility canvas */
 #world{width:100%;height:100%;}#world3d{width:100%;height:100%;display:block;outline:0;}@media(max-width:650px){.game-screen{height:calc(100svh - 92px);min-height:480px}.top-hud{left:8px;right:8px;top:8px;gap:5px}.hud-card{padding:7px 8px;min-height:45px}.mission-panel{left:8px;top:65px;width:min(205px,55vw);padding:10px}.map-panel{right:8px;top:65px}.map-panel canvas{width:92px;height:92px}.interaction-hint{bottom:120px;max-width:90%;white-space:normal;text-align:center}.touch-controls{left:12px;right:12px;bottom:12px}}
+
+/* Update 47: fallback and mobile touch reliability */
+#world3d{background:linear-gradient(#8eafc4,#78927d)}.touch-controls button{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}.game-screen canvas{max-width:100%;}
