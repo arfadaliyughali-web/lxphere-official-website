@@ -1,0 +1,49 @@
+(()=>{'use strict';
+const $=id=>document.getElementById(id);const screens=['welcome','creator','game'];let active=false,paused=false,player={x:0,y:0,name:'PLAYER',avatar:'blue',wallet:250},keys={},joy={x:0,y:0},running=false,mission=0,toastTimer;
+const canvas=$('world'),ctx=canvas.getContext('2d'),mini=$('miniMap').getContext('2d');let W=1000,H=700,scale=1,last=0,worldTime=0;
+const blocks=[
+{x:-700,y:-600,w:250,h:170,n:'WEST RESIDENCES',c:'#637b78'},{x:-350,y:-600,w:240,h:170,n:'CITY LIBRARY',c:'#9b8b70'},{x:80,y:-600,w:270,h:170,n:'CENTRAL MALL',c:'#647b94'},{x:500,y:-600,w:270,h:170,n:'EAST HOMES',c:'#7d8071'},
+{x:-700,y:-260,w:250,h:190,n:'POLICE HQ',c:'#536d87'},{x:-350,y:-260,w:240,h:190,n:'LX UNIVERSITY',c:'#9a8769'},{x:80,y:-260,w:270,h:190,n:'CITY HOSPITAL',c:'#82969b'},{x:500,y:-260,w:270,h:190,n:'BUSINESS PLAZA',c:'#60788b'},
+{x:-700,y:160,w:250,h:180,n:'STADIUM',c:'#647f65'},{x:-350,y:160,w:240,h:180,n:'MARKET SQUARE',c:'#a17c55'},{x:80,y:160,w:270,h:180,n:'RAILWAY STATION',c:'#64778a'},{x:500,y:160,w:270,h:180,n:'GHALI INTERNATIONAL AIRPORT',c:'#627c91'},
+{x:-700,y:520,w:250,h:180,n:'INDUSTRIAL PARK',c:'#786f65'},{x:-350,y:520,w:240,h:180,n:'RIVER VIEW',c:'#628a86'},{x:80,y:520,w:270,h:180,n:'TECH DISTRICT',c:'#687d8e'},{x:500,y:520,w:270,h:180,n:'AIRPORT TERMINAL',c:'#647d90'}];
+const roads=[-725,-425,-15,395,805];const vehicles=[{x:-80,y:-100,c:'#e64d4d',w:38,h:20},{x:130,y:80,c:'#e6b94d',w:38,h:20},{x:440,y:-10,c:'#4c9ce6',w:38,h:20},{x:-500,y:440,c:'#e6e6e6',w:38,h:20},{x:610,y:450,c:'#54bd8b',w:38,h:20}];
+function show(id){screens.forEach(s=>$(s).classList.toggle('hidden',s!==id));$('pauseMenu').classList.add('hidden');}
+function toast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2100)}
+function resize(){const r=canvas.getBoundingClientRect();const d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);ctx.setTransform(d,0,0,d,0,0);W=r.width;H=r.height;scale=Math.min(W/900,H/620)}
+function start(){active=true;paused=false;show('game');resize();player.x=player.x||0;player.y=player.y||0;updateHud();last=performance.now();requestAnimationFrame(loop);toast('Welcome to LX City. Explore your surroundings!')}
+function updateHud(){ $('hudName').textContent=player.name.toUpperCase();$('hudAvatar').textContent=player.name.slice(0,1).toUpperCase();$('wallet').textContent=player.wallet;$('locationName').textContent=locationAt(player.x,player.y).toUpperCase();$('locationSub').textContent='LX CITY · '+(worldTime%2?'EVENING':'DAYTIME');}
+function locationAt(x,y){let best='Central District',dist=Infinity;blocks.forEach(b=>{let cx=b.x+b.w/2,cy=b.y+b.h/2,d=Math.hypot(x-cx,y-cy);if(d<dist){dist=d;best=b.n}});return Math.abs(x)<210&&Math.abs(y)<170?'CENTRAL DISTRICT':best}
+function beginCreator(){show('creator');$('playerName').focus()}
+function enter(){player.name=$('playerName').value.trim()||'LX Explorer';player.avatar=document.querySelector('.avatar-choice.selected').dataset.avatar;try{localStorage.setItem('lxgame-save',JSON.stringify(player))}catch(e){}start()}
+function save(){try{localStorage.setItem('lxgame-save',JSON.stringify(player));toast('Progress saved on this device.')}catch(e){toast('Save unavailable in this browser.')}}
+function load(){try{let p=JSON.parse(localStorage.getItem('lxgame-save'));if(p&&p.name){player={...player,...p};$('playerName').value=player.name;start()}else beginCreator()}catch(e){beginCreator()}}
+function pause(){if(!active)return;paused=true;$('pauseMenu').classList.remove('hidden')}
+function resume(){paused=false;$('pauseMenu').classList.add('hidden');last=performance.now();requestAnimationFrame(loop)}
+function quit(){save();active=false;paused=false;show('welcome')}
+function drawWorld(){ctx.clearRect(0,0,W,H);const camX=player.x-W/(2*scale),camY=player.y-H/(2*scale);ctx.save();ctx.scale(scale,scale);ctx.translate(-camX,-camY);
+ctx.fillStyle='#78927d';ctx.fillRect(camX,camY,W/scale,H/scale);
+// city grid roads
+for(let x=-1000;x<=1100;x+=410){ctx.fillStyle='#303e49';ctx.fillRect(x-34,-1000,68,2200);ctx.fillStyle='#d8c88b';for(let y=-1000;y<1200;y+=44)ctx.fillRect(x-2,y,4,20)}
+for(let y=-900;y<=1000;y+=340){ctx.fillStyle='#303e49';ctx.fillRect(-1100,y-32,2200,64);ctx.fillStyle='#d8c88b';for(let x=-1100;x<1100;x+=44)ctx.fillRect(x,y-2,20,4)}
+// parks and blocks
+blocks.forEach(b=>{ctx.fillStyle='#536e5d';ctx.fillRect(b.x-8,b.y-8,b.w+16,b.h+16);ctx.fillStyle=b.c;ctx.fillRect(b.x,b.y,b.w,b.h);ctx.fillStyle='#ffffff22';for(let xx=b.x+15;xx<b.x+b.w-12;xx+=36)for(let yy=b.y+18;yy<b.y+b.h-12;yy+=32){ctx.fillRect(xx,yy,18,11)}ctx.fillStyle='#f4f7ed';ctx.font='bold 12px Arial';ctx.textAlign='center';ctx.fillText(b.n,b.x+b.w/2,b.y+b.h/2);ctx.fillStyle='#ffffff22';ctx.fillRect(b.x+8,b.y+8,b.w-16,3)});
+// airport runway
+ctx.fillStyle='#283744';ctx.fillRect(500,770,390,90);ctx.strokeStyle='#d8e3e8';ctx.setLineDash([20,15]);ctx.beginPath();ctx.moveTo(520,815);ctx.lineTo(870,815);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#dce9f4';ctx.font='bold 13px Arial';ctx.fillText('GHALI INTERNATIONAL AIRPORT',695,790);
+// trees
+for(let x=-900;x<1000;x+=105)for(let y=-850;y<1000;y+=95){if((Math.floor(x/105)+Math.floor(y/95))%3===0){ctx.fillStyle='#315a45';ctx.beginPath();ctx.arc(x,y,13,0,Math.PI*2);ctx.fill();ctx.fillStyle='#4d8060';ctx.beginPath();ctx.arc(x-3,y-4,9,0,Math.PI*2);ctx.fill()}}
+// parked cars
+vehicles.forEach(v=>{ctx.fillStyle='#101c28';ctx.fillRect(v.x-2,v.y-2,v.w+4,v.h+4);ctx.fillStyle=v.c;ctx.fillRect(v.x,v.y,v.w,v.h);ctx.fillStyle='#b9d8e8';ctx.fillRect(v.x+7,v.y+3,13,14);ctx.fillStyle='#111';ctx.fillRect(v.x+5,v.y-3,7,4);ctx.fillRect(v.x+26,v.y-3,7,4);ctx.fillRect(v.x+5,v.y+19,7,4);ctx.fillRect(v.x+26,v.y+19,7,4)});
+drawPlayer();ctx.restore();drawMap()}
+function drawPlayer(){ctx.save();ctx.translate(player.x,player.y);ctx.fillStyle='#0006';ctx.beginPath();ctx.ellipse(0,9,12,6,0,0,Math.PI*2);ctx.fill();ctx.fillStyle=player.avatar==='gold'?'#e9ad43':player.avatar==='red'?'#e45c61':'#338cff';ctx.beginPath();ctx.arc(0,0,10,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f0c5a2';ctx.beginPath();ctx.arc(0,-5,5,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,12,0,Math.PI*2);ctx.stroke();ctx.restore()}
+function drawMap(){mini.clearRect(0,0,150,150);mini.fillStyle='#213a34';mini.fillRect(0,0,150,150);mini.fillStyle='#52616b';roads.forEach(x=>mini.fillRect((x+850)/170*150-3,0,6,150));[-730,-390,-50,290,630].forEach(y=>mini.fillRect(0,(y+850)/170*150-3,150,6));mini.fillStyle='#879a9c';blocks.forEach(b=>mini.fillRect((b.x+850)/170*150,(b.y+850)/170*150,b.w/170*150,b.h/170*150));mini.fillStyle='#58b4ff';mini.beginPath();mini.arc((player.x+850)/170*150,(player.y+850)/170*150,4,0,Math.PI*2);mini.fill();mini.strokeStyle='#fff';mini.stroke()}
+function move(dt){let dx=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0)+joy.x,dy=(keys.ArrowDown||keys.s?1:0)-(keys.ArrowUp||keys.w?1:0)+joy.y;const len=Math.hypot(dx,dy);if(len>1){dx/=len;dy/=len}const speed=running?220:130;player.x=Math.max(-1000,Math.min(1000,player.x+dx*speed*dt));player.y=Math.max(-950,Math.min(1000,player.y+dy*speed*dt));if(len>.1){worldTime+=dt*.1;}}
+function loop(t){if(!active||paused)return;let dt=Math.min((t-last)/1000,.04);last=t;move(dt);drawWorld();updateHud();requestAnimationFrame(loop)}
+function action(){let near=vehicles.find(v=>Math.hypot(v.x-player.x,v.y-player.y)<65);if(near){toast('Vehicle interaction is coming in the next gameplay build.');return}const airport=Math.hypot(player.x-650,player.y-800);if(airport<170){if(mission<1){mission=1;$('missionTitle').textContent='Visit GHALI INTERNATIONAL AIRPORT';$('missionText').textContent='You discovered the international airport.';$('missionProgress').style.width='100%';toast('Location discovered: GHALI INTERNATIONAL AIRPORT')}else toast('Welcome to GHALI INTERNATIONAL AIRPORT.')}else if(Math.hypot(player.x,player.y)<150){toast('Central District discovered. Keep exploring!')}else toast('Keep exploring — discover the city landmarks.')}
+$('beginBtn').onclick=beginCreator;$('continueBtn').onclick=load;$('backWelcome').onclick=()=>show('welcome');$('enterCityBtn').onclick=enter;$('pauseBtn').onclick=pause;$('resumeBtn').onclick=resume;$('saveBtn').onclick=save;$('quitBtn').onclick=quit;$('actionBtn').onclick=action;$('runBtn').onpointerdown=()=>running=true;$('runBtn').onpointerup=$('runBtn').onpointercancel=()=>running=false;$('soundBtn').onclick=()=>toast('Sound effects are not enabled in this build yet.');
+document.querySelectorAll('.avatar-choice').forEach(b=>b.onclick=()=>{document.querySelectorAll('.avatar-choice').forEach(x=>x.classList.remove('selected'));b.classList.add('selected')});
+window.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys[e.key]=true;if(e.key==='Shift')running=true;if(e.key.toLowerCase()==='e')action();if(e.key==='Escape'){paused?resume():pause()}});
+window.addEventListener('keyup',e=>{keys[e.key]=false;if(e.key==='Shift')running=false});
+const joyEl=$('joystick'),knob=$('joyKnob');let pointer=null;joyEl.addEventListener('pointerdown',e=>{pointer=e.pointerId;joyEl.setPointerCapture(pointer);joyMove(e)});joyEl.addEventListener('pointermove',e=>{if(pointer===e.pointerId)joyMove(e)});function joyMove(e){let r=joyEl.getBoundingClientRect(),x=e.clientX-(r.left+r.width/2),y=e.clientY-(r.top+r.height/2),m=Math.hypot(x,y),max=34;if(m>max){x=x/m*max;y=y/m*max}joy.x=x/max;joy.y=y/max;knob.style.transform='translate('+x+'px,'+y+'px)'}function joyEnd(){pointer=null;joy.x=joy.y=0;knob.style.transform=''}joyEl.addEventListener('pointerup',joyEnd);joyEl.addEventListener('pointercancel',joyEnd);
+window.addEventListener('resize',()=>{if(active){resize();drawWorld()}});
+show('welcome');
+})();
