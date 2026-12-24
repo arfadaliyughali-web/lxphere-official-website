@@ -7,3 +7,6 @@
 /* Updates 34–35: driving HUD and city-life polish */
 #speedReadout{display:block;color:#72c8ff;font-size:8px;letter-spacing:1px;margin-top:4px}.money-card{min-width:76px}.game-screen{isolation:isolate}.map-panel,.mission-panel{z-index:2}
 @media(max-width:650px){#speedReadout{font-size:6px}.money-card{min-width:59px}}
+
+/* Update 36: interaction prompts remain legible above mobile controls */
+.interaction-hint{z-index:4;max-width:calc(100% - 30px);text-align:center;line-height:1.45;border-radius:3px}
