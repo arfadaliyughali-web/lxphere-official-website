@@ -10,7 +10,7 @@ const roads=[-725,-425,-15,395,805];
 const garage={x:410,y:570,n:'LX AUTO GARAGE'};
 const emergencyUnits=[{x:-590,y:-310,axis:'v',dir:1,type:'POLICE',c:'#286fe8',flash:0},{x:230,y:430,axis:'h',dir:-1,type:'AMBULANCE',c:'#f2f4f7',flash:1}];let aircraftX=560,aircraftDir=1;
 const traffic=[{x:-725,y:-760,axis:'v',dir:1,c:'#e95b55'},{x:-425,y:800,axis:'v',dir:-1,c:'#f0bd4e'},{x:-15,y:-700,axis:'v',dir:1,c:'#55a8ed'},{x:395,y:760,axis:'v',dir:-1,c:'#f2f4f7'},{x:805,y:-650,axis:'v',dir:1,c:'#62c995'},{x:-900,y:-560,axis:'h',dir:1,c:'#e95b55'},{x:900,y:-220,axis:'h',dir:-1,c:'#55a8ed'},{x:-900,y:120,axis:'h',dir:1,c:'#f0bd4e'},{x:900,y:460,axis:'h',dir:-1,c:'#62c995'},{x:-900,y:800,axis:'h',dir:1,c:'#f2f4f7'}];
-const pedestrians=Array.from({length:22},(_,i)=>({x:-650+(i*173)%1300,y:-680+(i*227)%1450,phase:i*.9,pace:18+(i%4)*5,c:['#e7b56d','#7eb9e8','#d98c91','#b4d49b','#d4b8ec'][i%5]}));
+const pedestrians=Array.from({length:34},(_,i)=>({x:-650+(i*173)%1300,y:-680+(i*227)%1450,phase:i*.9,pace:18+(i%4)*5,c:['#e7b56d','#7eb9e8','#d98c91','#b4d49b','#d4b8ec'][i%5]}));
 const vehicles=[{x:-80,y:-100,c:'#e64d4d',w:38,h:20,type:'SPORT SEDAN',max:340,accel:390},{x:130,y:80,c:'#e6b94d',w:44,h:23,type:'CITY TAXI',max:265,accel:330},{x:440,y:-10,c:'#4c9ce6',w:46,h:25,type:'LX SUV',max:300,accel:350},{x:-500,y:440,c:'#e6e6e6',w:54,h:25,type:'DELIVERY VAN',max:230,accel:290},{x:610,y:450,c:'#54bd8b',w:38,h:20,type:'CITY SEDAN',max:285,accel:340},{x:-590,y:-100,c:'#a58be8',w:46,h:24,type:'CROSSOVER',max:295,accel:345},{x:270,y:610,c:'#e9e9e9',w:54,h:25,type:'SERVICE VAN',max:220,accel:280}];
 function show(id){screens.forEach(s=>$(s).classList.toggle('hidden',s!==id));$('pauseMenu').classList.add('hidden');}
 function toast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2100)}
@@ -62,7 +62,7 @@ function loop(t){if(!active||paused||interiorOpen)return;let dt=Math.min((t-last
 function buildingNear(){return blocks.find(b=>Math.hypot(player.x-(b.x+b.w/2),player.y-(b.y+b.h-18))<88)||null}function openInterior(b){interiorOpen=true;$('interiorTitle').textContent=b.n;$('interiorDescription').textContent=interiorDescription(b.n);$('buildingInterior').classList.remove('hidden');toast('Entered '+b.n)}function closeInterior(){interiorOpen=false;$('buildingInterior').classList.add('hidden');last=performance.now();requestAnimationFrame(loop)}function interiorDescription(n){if(n.includes('POLICE'))return 'Police reception · report an incident, view city notices and learn about public safety.';if(n.includes('HOSPITAL'))return 'Hospital lobby · visit the reception desk and find the emergency care unit.';if(n.includes('MALL')||n.includes('MARKET'))return 'Shopping area · browse stores, meet residents and explore the public concourse.';if(n.includes('UNIVERSITY'))return 'Campus hall · explore the learning centre and student commons.';if(n.includes('AIRPORT'))return 'Airport terminal · check the departure hall and passenger services.';if(n.includes('STADIUM'))return 'Sports arena · visit the entrance concourse and fan zone.';if(n.includes('LIBRARY'))return 'Public library · explore the reading room and information desk.';return 'Public building interior · explore the reception, corridors and visitor area.'}const completedActivities=new Set();function activityNear(){const spots=[{x:-575,y:250,label:'VISIT LX STADIUM',reward:75},{x:-230,y:250,label:'SHOP AT MARKET SQUARE',reward:50},{x:215,y:250,label:'VISIT RAILWAY STATION',reward:60},{x:215,y:610,label:'EXPLORE TECH DISTRICT',reward:100}];return spots.find(a=>Math.hypot(player.x-a.x,player.y-a.y)<85&&!completedActivities.has(a.label))||null}
 function action(){if(interiorOpen){closeInterior();return}const building=buildingNear();if(building&&!inVehicle){openInterior(building);return}const activity=activityNear();if(activity&&!inVehicle){completedActivities.add(activity.label);player.wallet+=activity.reward;toast(activity.label+' · Ł'+activity.reward+' earned');save();return}if(Math.hypot(player.x-garage.x,player.y-garage.y)<95){if(inVehicle){vehicleCondition=100;vehicleSpeed=0;save();toast('Vehicle fully repaired · condition 100%')}else toast('Enter your vehicle at LX AUTO GARAGE, then press ACTION to repair.');return}if(inVehicle){inVehicle=false;vehicleSpeed=0;toast('You left the vehicle.');return}let near=vehicles.find(v=>Math.hypot(v.x-player.x,v.y-player.y)<65);if(near){inVehicle=true;vehicleHeading=0;vehicleSpeed=0;toast('Vehicle entered. UP/W accelerate · DOWN/S brake · LEFT/RIGHT steer.');checkMission();return}const airport=Math.hypot(player.x-650,player.y-800);if(airport<170){if(mission<1){mission=1;$('missionTitle').textContent='Visit GHALI INTERNATIONAL AIRPORT';$('missionText').textContent='You discovered the international airport.';$('missionProgress').style.width='100%';toast('Location discovered: GHALI INTERNATIONAL AIRPORT')}else toast('Welcome to GHALI INTERNATIONAL AIRPORT.')}else if(Math.hypot(player.x,player.y)<150){toast('Central District discovered. Keep exploring!')}else toast('Keep exploring — discover the city landmarks.')}
 $('mapBtn').onclick=openMap;$('closeMapBtn').onclick=closeMap;$('beginBtn').onclick=beginCreator;$('continueBtn').onclick=load;$('backWelcome').onclick=()=>show('welcome');
-/* LX GAME Update 49 — detailed vehicles and third-person character model */
+/* LX GAME Update 50 — expanded skyline, airport and city landmarks */
 let threeRenderer=null,threeScene=null,threeCamera=null,threePlayer=null,threeCar=null,threeTrafficMeshes=[],threePedMeshes=[],threeBuildingMeshes=[],threeEmergencyMeshes=[],threeAircraft=null,threeReady=false,cameraYaw=0,cameraPitch=.48,cameraDrag=null,cameraPos=null;
 function box3(w,h,d,color,x,y,z,scene=threeScene){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color,roughness:.82}));m.position.set(x,y,z);scene.add(m);return m}
 function initThree(){
@@ -114,6 +114,42 @@ function initThree(){
   for(let x=-900;x<=900;x+=230){addPole(x,-390);addPole(x,300)}
   function cable(points){const g=new THREE.BufferGeometry().setFromPoints(points.map(p=>new THREE.Vector3(p[0],p[1],p[2])));threeScene.add(new THREE.Line(g,wireMat))}
   for(let z=-850;z<900;z+=230){cable([[-470,52,z],[-470,48,z+115],[-470,52,z+230]]);cable([[360,52,z],[360,48,z+115],[360,52,z+230]])}
+  // Update 50: distant skyline, a proper central business district and airport terminal.
+  const towerPal=[0x607b91,0x778b9a,0x526a7d,0x8b9ba5,0x4f6274];
+  const towerSpots=[[-120,-520],[180,-500],[265,-480],[-80,-460],[600,-490],[710,-450],[-610,-100],[610,-100],[-80,430],[170,430]];
+  towerSpots.forEach((p,i)=>{
+   const w=48+(i%3)*12,d=45+(i%2)*15,h=58+(i%4)*19,x=p[0],z=p[1];
+   const tower=box3(w,h,d,towerPal[i%towerPal.length],x,h/2+2,z);tower.material.metalness=.18;tower.material.roughness=.58;
+   box3(w+4,3,d+4,0x394b5b,x,h+3,z);
+   for(let y=18;y<h-8;y+=13)for(let side of [-1,1]){
+    box3(8,6,1,0xa7dff4,x-w*.25,y,z+side*(d/2+.6));
+    box3(8,6,1,0xa7dff4,x+w*.25,y,z+side*(d/2+.6));
+   }
+   const crown=new THREE.Mesh(new THREE.BoxGeometry(w*.35,8,d*.35),new THREE.MeshStandardMaterial({color:0x344b60,metalness:.25}));crown.position.set(x,h+8,z);threeScene.add(crown);
+  });
+  // Distant skyline silhouettes create a larger city beyond the playable streets.
+  const distantMat=new THREE.MeshStandardMaterial({color:0x718694,roughness:1});
+  for(let i=0;i<28;i++){
+   const side=i%4,x=side===0?-1180:side===1?1180:-1050+(i*83)%2100,z=side===2?-1160:side===3?1160:-1080+(i*127)%2160;
+   const w=38+(i%5)*13,d=35+(i%4)*12,h=55+(i%7)*23;
+   const silhouette=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),distantMat);silhouette.position.set(x,h/2,z);threeScene.add(silhouette);
+  }
+  // Airport terminal frontage, control tower and hangar beside GHALI INTERNATIONAL AIRPORT.
+  const terminal=box3(170,22,62,0xb7c4c8,695,12,900);terminal.material.roughness=.65;
+  box3(178,3,68,0x42566a,695,24,900);
+  for(let x=625;x<=765;x+=20)box3(12,12,1.5,0x6fb6d4,x,12,868);
+  box3(8,42,8,0xd5dce0,790,22,865);box3(20,3,20,0x3b566c,790,44,865);
+  box3(115,18,45,0x8d9da5,850,10,940);box3(120,3,50,0x536575,850,20,940);
+  // Airport apron lights and runway approach markers.
+  for(let x=520;x<=880;x+=45){const post=new THREE.Mesh(new THREE.CylinderGeometry(.6,.8,8,6),new THREE.MeshStandardMaterial({color:0x344451}));post.position.set(x,4,755);threeScene.add(post);const lamp=new THREE.Mesh(new THREE.SphereGeometry(1.5,6,6),new THREE.MeshBasicMaterial({color:0xe8f4ff}));lamp.position.set(x,8.5,755);threeScene.add(lamp)}
+  // Road signs and destination boards at key entrances.
+  function roadSign(x,z,label){
+   const pole=new THREE.Mesh(new THREE.CylinderGeometry(.7,.9,13,6),new THREE.MeshStandardMaterial({color:0x4b5156}));pole.position.set(x,6.5,z);threeScene.add(pole);
+   const board=box3(34,10,1.5,0x176c58,x,13,z);board.material.roughness=.7;
+   const canvas=document.createElement('canvas');canvas.width=256;canvas.height=64;const c=canvas.getContext('2d');c.fillStyle='#ffffff';c.font='bold 23px Arial';c.textAlign='center';c.fillText(label,128,42);
+   const tex=new THREE.CanvasTexture(canvas);const sign=new THREE.Mesh(new THREE.PlaneGeometry(32,8),new THREE.MeshBasicMaterial({map:tex,transparent:true}));sign.position.set(x,13,z+.9);threeScene.add(sign);
+  }
+  roadSign(-425,-185,'CITY CENTRE');roadSign(395,465,'AIRPORT');roadSign(-725,125,'STADIUM');
   // Street lamps at the main junctions.
   for(const x of [-725,-425,-15,395,805])for(const z of [-900,-560,-220,120,460,800]){
    const post=new THREE.Mesh(new THREE.CylinderGeometry(.8,1.2,23,6),new THREE.MeshStandardMaterial({color:0x394653}));post.position.set(x+48,11.5,z+48);threeScene.add(post);
