@@ -14,4 +14,9 @@
 /* Update 37: vehicle condition readout */
 #vehicleCondition{display:block;color:#a9b9cc;font-size:7px;letter-spacing:.8px;margin-top:3px}
 @media(max-width:650px){#vehicleCondition{font-size:5px;letter-spacing:0}}
-\n/* Update 38: garage repair interaction */\n#vehicleCondition{font-weight:700}.interaction-hint{border-color:#5c9bd0}\n
+
+/* Update 38: garage repair interaction */
+#vehicleCondition{font-weight:700}.interaction-hint{border-color:#5c9bd0}
+
+/* Update 39: road grip and traffic awareness indicators */
+#vehicleCondition{color:#9fc8ef;font-weight:800;letter-spacing:.5px}.interaction-hint{box-shadow:0 5px 22px #0007}
