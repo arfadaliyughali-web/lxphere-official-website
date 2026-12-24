@@ -222,7 +222,15 @@ function initThree(){
    const bulb=new THREE.Mesh(new THREE.SphereGeometry(2.2,7,7),new THREE.MeshBasicMaterial({color:0xffe4a0}));bulb.position.set(x+57,22,z+48);threeScene.add(bulb);
   }
   box3(390,1,90,0x283744,695,.2,815);for(let x=530;x<870;x+=42)box3(20,.2,2,0xe5edf2,x,.8,815);
-  for(let x=-900;x<1000;x+=105)for(let z=-850;z<1000;z+=95)if((Math.floor(x/105)+Math.floor(z/95))%3===0){const trunk=box3(4,12,4,0x604b35,x,6,z);const crown=new THREE.Mesh(new THREE.ConeGeometry(13,32,7),new THREE.MeshStandardMaterial({color:0x316b48}));crown.position.set(x,25,z);threeScene.add(crown)}
+  // More natural roadside trees: tapered trunks, branching limbs and layered leafy crowns.
+  const barkMat=new THREE.MeshStandardMaterial({color:0x59402d,roughness:1});
+  const leafMats=[0x315d3d,0x3d7047,0x47794b,0x294f37].map(color=>new THREE.MeshStandardMaterial({color,roughness:1}));
+  const branchMat=new THREE.MeshStandardMaterial({color:0x604832,roughness:1});
+  for(let x=-900;x<1000;x+=105)for(let z=-850;z<1000;z+=95)if((Math.floor(x/105)+Math.floor(z/95))%3===0){
+   const trunk=new THREE.Mesh(new THREE.CylinderGeometry(1.8,3.1,15,7),barkMat);trunk.position.set(x,7.5,z);threeScene.add(trunk);
+   for(const side of [-1,1]){const branch=new THREE.Mesh(new THREE.CylinderGeometry(.7,1.2,10,6),branchMat);branch.position.set(x+side*3,14,z);branch.rotation.z=side*.55;threeScene.add(branch)}
+   for(let n=0;n<4;n++){const crown=new THREE.Mesh(new THREE.SphereGeometry(9+(n%2)*2,8,7),leafMats[(Math.floor(x/105)+Math.floor(z/95)+n+8)%leafMats.length]);crown.position.set(x+((n%2)*9-4),20+(n%3)*5,z+(n>1?5:-4));crown.scale.y=.88;threeScene.add(crown)}
+  }
   // Update 49: more detailed street vehicles with cabin, bumpers, lights and wheels.
   vehicles.forEach(v=>{
    const group=new THREE.Group(),paint=new THREE.MeshStandardMaterial({color:parseInt(v.c.slice(1),16),metalness:.28,roughness:.38}),glassMat=new THREE.MeshStandardMaterial({color:0x8fc8df,metalness:.12,roughness:.18}),rubber=new THREE.MeshStandardMaterial({color:0x111820,roughness:.92}),rim=new THREE.MeshStandardMaterial({color:0x9daab4,metalness:.72,roughness:.28});
