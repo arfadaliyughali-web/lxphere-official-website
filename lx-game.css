@@ -24,3 +24,7 @@
 /* Update 40: expanded vehicle classes and discovery feedback */
 #vehicleCondition{max-width:190px;line-height:1.35}.destination-btn small{color:#9bc7f4}
 @media(max-width:650px){#vehicleCondition{max-width:112px;white-space:normal}}
+
+/* Update 41: dedicated touch brake and richer city activity prompts */
+.action-stack{gap:8px}.round-control{width:53px;height:53px;background:#102b43e8;border-color:#8baac8}.round-control:active{background:#286db4}.action-control{flex:0 0 70px}
+@media(max-width:650px){.action-stack{gap:6px}.round-control{width:47px;height:47px;font-size:8px}.action-control{width:66px;height:66px;flex-basis:66px}}
