@@ -1,0 +1,32 @@
+/* LXPHERE corporate information pages */
+.corporate-page{background:transparent;color:#263449}
+.corporate-hero{max-width:1320px;margin:0 auto;padding:88px 7% 58px;border-bottom:1px solid #e2e9f3}
+.corporate-hero h1{max-width:900px;margin:14px 0 18px;color:#101827;font-size:clamp(42px,7vw,76px);line-height:1.04;letter-spacing:-.055em}
+.corporate-hero p{max-width:760px;color:#667085;font-size:18px;line-height:1.8;margin:0 0 12px}
+.corporate-hero small{color:#98a2b3;font-size:12px}
+.policy-content{max-width:920px;margin:0 auto;padding:48px 7% 100px;color:#475467;font-size:15px;line-height:1.9}
+.policy-content h2{margin:35px 0 8px;color:#101827;font-size:22px;letter-spacing:-.02em}
+.policy-content p{margin:0 0 16px}.policy-content li{margin:7px 0}.policy-content a{color:#1769ff;text-decoration:underline;text-underline-offset:3px}.policy-content code{background:#eef3fa;border-radius:5px;padding:2px 6px}
+.policy-callout{padding:18px 20px;background:#edf4ff;border:1px solid #dbe8ff;border-radius:14px;color:#28456f}
+.corporate-section{max-width:1320px;margin:auto;padding:65px 7%}
+.corporate-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.corporate-card{padding:26px;border:1px solid #e0e8f3;border-radius:18px;background:linear-gradient(145deg,#fff,#f5f8fd);box-shadow:0 12px 32px rgba(20,39,70,.05)}
+.corporate-card>span{font-size:10px;font-weight:850;letter-spacing:1.4px;color:#1769ff}
+.corporate-card h2{margin:12px 0 10px;color:#101827;font-size:23px;line-height:1.2}
+.corporate-card p,.corporate-split p{color:#667085;font-size:14px;line-height:1.85}
+.corporate-split{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.corporate-split>div>h2{font-size:clamp(30px,4vw,46px);line-height:1.1;color:#101827;letter-spacing:-.04em}
+.corporate-note{max-width:1180px;margin:0 auto 75px;padding:34px 7%;border:1px solid #dfe8f5;border-radius:20px;background:linear-gradient(135deg,#edf4ff,#fff 70%);text-align:center}
+.corporate-note h2{color:#101827;font-size:clamp(25px,3.5vw,38px);margin:0 0 10px}
+.corporate-note p{max-width:760px;margin:0 auto 20px;color:#667085;line-height:1.8}
+.journey-list{max-width:900px;margin:auto}
+.journey-list article{display:grid;grid-template-columns:60px 1fr;gap:20px;padding:25px 0;border-bottom:1px solid #e4eaf2}
+.journey-list article>span{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:#eaf2ff;color:#1769ff;font-weight:850}
+.journey-list h2{margin:0 0 7px;color:#101827;font-size:23px}
+.journey-list p{margin:0;color:#667085;line-height:1.85}
+.footer-legal{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 24px;padding:17px 6%;border-top:1px solid #dfe6f0;font-size:12px}
+.footer-legal a{color:#667085}.footer-legal a:hover{color:#1769ff}
+.goog-te-banner-frame.skiptranslate{display:none!important}body{top:0!important}.goog-te-gadget{font-size:0!important}.goog-te-gadget select{font-size:13px!important}
+@media(max-width:800px){.corporate-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.corporate-split{grid-template-columns:1fr;gap:25px}}
+@media(max-width:560px){.corporate-hero{padding:62px 7% 42px}.corporate-hero p{font-size:16px}.policy-content{padding:35px 7% 70px}.corporate-section{padding:45px 7%}.corporate-grid{grid-template-columns:1fr}.corporate-card{padding:22px}.corporate-note{margin:0 5% 55px;padding:28px 6%}.journey-list article{grid-template-columns:44px 1fr;gap:13px}.journey-list article>span{width:38px;height:38px}}
+@media(prefers-reduced-motion:reduce){.corporate-card{transition:none}}
