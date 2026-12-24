@@ -382,7 +382,11 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     localStorage.setItem("lxphere-language",lang);
     document.documentElement.lang=lang;
     document.documentElement.dir=lang==="ar"?"rtl":"ltr";
-    if(lang==="en") return;
+    if(lang==="en"){
+      const english=document.querySelector(".goog-te-combo");
+      if(english){english.value="en";english.dispatchEvent(new Event("change",{bubbles:true}));}
+      return;
+    }
     ensureTranslator();
     let attempts=0;
     const timer=setInterval(function(){
