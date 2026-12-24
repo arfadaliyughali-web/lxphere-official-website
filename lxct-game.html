@@ -1,738 +1,85 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="LXCT is an ambitious open-world action adventure game by LXPHERE. Enter LX CITY and discover a new gaming universe."><meta name="theme-color" content="#ffffff"><title>LXCT — Enter LX CITY | LXPHERE</title><style>
-
-/* =========================================
-   LXCT 2.0 — PREMIUM GAMING WEBSITE
-   LXPHERE TECHNOLOGY
-========================================= */
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-}
-
-html{
-scroll-behavior:smooth;
-}
-
-body{
-background:#ffffff;
-color:#101827;
-font-family:Arial,Helvetica,sans-serif;
-overflow-x:hidden;
-}
-
-:root{
---primary:#1769ff;
---primary-dark:#1054d8;
---dark:#101827;
---text:#263449;
---muted:#64748b;
---light:#f3f7ff;
---border:#e5eaf2;
-}
-
-a{
-text-decoration:none;
-color:inherit;
-}
-
-img{
-max-width:100%;
-display:block;
-}
-
-/* HEADER */
-
-header{
-position:sticky;
-top:0;
-z-index:1000;
-background:rgba(255,255,255,.94);
-backdrop-filter:blur(18px);
-border-bottom:1px solid var(--border);
-padding:18px 7%;
-}
-
-nav{
-display:flex;
-justify-content:space-between;
-align-items:center;
-}
-
-.logo{
-display:flex;
-align-items:center;
-gap:10px;
-font-size:25px;
-font-weight:900;
-letter-spacing:-1px;
-}
-
-.logo img{
-width:38px;
-height:38px;
-object-fit:contain;
-}
-
-.logo span{
-color:var(--primary);
-}
-
-.nav-links{
-display:flex;
-align-items:center;
-gap:30px;
-}
-
-.nav-links a{
-font-size:11px;
-font-weight:700;
-letter-spacing:1px;
-color:var(--text);
-transition:.3s;
-}
-
-.nav-links a:hover{
-color:var(--primary);
-}
-
-/* HERO */
-
-.hero{
-min-height:680px;
-position:relative;
-display:flex;
-align-items:center;
-padding:100px 8%;
-overflow:hidden;
-
-background:
-linear-gradient(90deg,
-rgba(255,255,255,.98),
-rgba(255,255,255,.85),
-rgba(255,255,255,.12)),
-url("https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2000&q=90")
-center/cover no-repeat;
-}
-
-.hero-content{
-max-width:700px;
-position:relative;
-z-index:2;
-animation:heroEnter 1s ease both;
-}
-
-.eyebrow{
-color:var(--primary);
-font-size:11px;
-font-weight:bold;
-letter-spacing:5px;
-margin-bottom:25px;
-}
-
-.hero h1{
-font-size:clamp(75px,13vw,145px);
-font-weight:1000;
-line-height:.85;
-letter-spacing:-7px;
-color:var(--dark);
-}
-
-.hero h1 span{
-color:var(--primary);
-}
-
-.hero-subtitle{
-font-size:clamp(16px,2vw,23px);
-letter-spacing:5px;
-font-weight:700;
-margin-top:28px;
-color:var(--text);
-}
-
-.hero p{
-max-width:530px;
-color:#526176;
-font-size:15px;
-line-height:2;
-margin:25px 0 35px;
-}
-
-.button{
-display:inline-block;
-background:var(--primary);
-color:white;
-padding:17px 28px;
-border-radius:4px;
-font-size:11px;
-font-weight:bold;
-letter-spacing:2px;
-transition:.3s;
-}
-
-.button:hover{
-background:var(--primary-dark);
-transform:translateY(-4px);
-box-shadow:0 12px 25px rgba(23,105,255,.2);
-}
-
-.hero-label{
-position:absolute;
-bottom:35px;
-right:8%;
-font-size:10px;
-letter-spacing:3px;
-font-weight:bold;
-color:white;
-text-shadow:0 2px 8px rgba(0,0,0,.5);
-}
-
-/* GENERAL SECTIONS */
-
-.section{
-padding:110px 8%;
-}
-
-.section-label{
-color:var(--primary);
-font-size:11px;
-letter-spacing:4px;
-font-weight:bold;
-margin-bottom:20px;
-}
-
-.section h2{
-font-size:clamp(32px,5vw,55px);
-margin-bottom:22px;
-letter-spacing:-2px;
-color:var(--dark);
-}
-
-.section-intro{
-max-width:680px;
-font-size:15px;
-line-height:2;
-color:var(--muted);
-}
-
-/* CITY */
-
-.city{
-background:#ffffff;
-}
-
-.city-visual{
-margin-top:50px;
-height:430px;
-border-radius:12px;
-overflow:hidden;
-position:relative;
-
-background:
-linear-gradient(0deg,rgba(0,0,0,.65),transparent 65%),
-url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1800&q=90")
-center/cover no-repeat;
-
-transition:transform .6s;
-}
-
-.city-visual:hover{
-transform:scale(1.01);
-}
-
-.city-caption{
-position:absolute;
-bottom:35px;
-left:35px;
-color:white;
-}
-
-.city-caption h3{
-font-size:clamp(35px,6vw,55px);
-margin-bottom:10px;
-}
-
-.city-caption p{
-font-size:11px;
-letter-spacing:3px;
-}
-
-/* FEATURES */
-
-.features{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:25px;
-margin-top:50px;
-}
-
-.feature-card{
-min-height:220px;
-padding:35px;
-background:white;
-border:1px solid var(--border);
-border-radius:10px;
-transition:.4s;
-}
-
-.feature-card:hover{
-border-color:var(--primary);
-transform:translateY(-7px);
-box-shadow:0 15px 35px rgba(20,40,80,.07);
-}
-
-.feature-icon{
-font-size:35px;
-margin-bottom:22px;
-}
-
-.feature-card h3{
-font-size:22px;
-margin-bottom:13px;
-color:var(--dark);
-}
-
-.feature-card p{
-font-size:14px;
-line-height:1.9;
-color:var(--muted);
-}
-
-/* VEHICLES */
-
-.vehicles{
-background:var(--light);
-}
-
-.vehicle-image{
-height:430px;
-margin-top:45px;
-border-radius:12px;
-overflow:hidden;
-
-background:
-linear-gradient(0deg,rgba(0,0,0,.65),transparent 65%),
-url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=90")
-center/cover no-repeat;
-
-position:relative;
-}
-
-.vehicle-text{
-position:absolute;
-bottom:35px;
-left:35px;
-color:white;
-}
-
-.vehicle-text h3{
-font-size:clamp(30px,5vw,45px);
-margin-bottom:12px;
-}
-
-.vehicle-text p{
-font-size:11px;
-letter-spacing:3px;
-}
-
-/* STORY */
-
-.story{
-background:#ffffff;
-}
-
-.story-content{
-max-width:750px;
-}
-
-.story-content p{
-color:var(--muted);
-font-size:15px;
-line-height:2.2;
-}
-
-/* DEVELOPMENT */
-
-.development{
-text-align:center;
-background:var(--light);
-}
-
-.development p{
-max-width:650px;
-margin:20px auto;
-color:var(--muted);
-font-size:15px;
-line-height:2;
-}
-
-.coming{
-display:inline-block;
-border:1px solid var(--primary);
-color:var(--primary);
-padding:15px 25px;
-border-radius:4px;
-font-size:11px;
-font-weight:bold;
-letter-spacing:3px;
-margin-top:25px;
-}
-
-/* FOOTER */
-
-footer{
-background:#ffffff;
-color:#263449;
-padding:50px 7%;
-border-top:1px solid #e5e7eb;
-}
-
-.footer-top{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:30px;
-flex-wrap:wrap;
-padding-bottom:30px;
-border-bottom:1px solid #e5e7eb;
-}
-
-.footer-brand{
-display:flex;
-align-items:center;
-gap:12px;
-}
-
-.footer-brand img{
-width:42px;
-height:42px;
-object-fit:contain;
-}
-
-.footer-brand-name{
-font-size:25px;
-font-weight:900;
-color:#101827;
-letter-spacing:-1px;
-}
-
-.footer-brand-name span{
-color:#1769ff;
-}
-
-.footer-links{
-display:flex;
-gap:25px;
-flex-wrap:wrap;
-}
-
-.footer-links a{
-font-size:12px;
-color:#263449;
-transition:.3s;
-}
-
-.footer-links a:hover{
-color:#1769ff;
-}
-
-.footer-bottom{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:20px;
-flex-wrap:wrap;
-padding-top:25px;
-}
-
-.footer-bottom p{
-font-size:12px;
-line-height:1.8;
-color:#64748b;
-}
-
-.footer-bottom a{
-color:#1769ff;
-}
-
-/* ANIMATIONS */
-
-@keyframes heroEnter{
-from{
-opacity:0;
-transform:translateY(35px);
-}
-to{
-opacity:1;
-transform:translateY(0);
-}
-}
-
-.reveal{
-opacity:0;
-transform:translateY(35px);
-transition:opacity .8s ease,transform .8s ease;
-}
-
-.reveal.active{
-opacity:1;
-transform:translateY(0);
-}
-
-/* MOBILE */
-
-@media(max-width:700px){
-
-header{
-padding:15px 5%;
-}
-
-.logo{
-font-size:21px;
-}
-
-.logo img{
-width:32px;
-height:32px;
-}
-
-.nav-links{
-gap:13px;
-}
-
-.nav-links a{
-font-size:9px;
-}
-
-.hero{
-min-height:590px;
-padding:75px 7%;
-background-position:center;
-}
-
-.hero h1{
-font-size:75px;
-letter-spacing:-4px;
-}
-
-.hero-subtitle{
-font-size:13px;
-letter-spacing:2px;
-}
-
-.hero-label{
-font-size:8px;
-right:7%;
-}
-
-.section{
-padding:75px 7%;
-}
-
-.features{
-grid-template-columns:1fr;
-}
-
-.city-visual,
-.vehicle-image{
-height:280px;
-}
-
-.city-caption h3,
-.vehicle-text h3{
-font-size:28px;
-}
-
-.footer-top{
-align-items:flex-start;
-flex-direction:column;
-}
-
-.footer-links{
-gap:17px;
-}
-
-.footer-bottom{
-flex-direction:column;
-align-items:flex-start;
-}
-
-}
-
-@media(prefers-reduced-motion:reduce){
-
-*{
-scroll-behavior:auto!important;
-animation:none!important;
-transition:none!important;
-}
-
-.reveal{
-opacity:1;
-transform:none;
-}
-
-}
-
-</style></head><body><!-- HEADER --><header>
-<nav><a href="index.html" class="logo">
-<img src="lxphere-logo.png" alt="LXPHERE Logo">
-<span>LXCT.</span>
-</a><div class="nav-links">
-<a href="#home">HOME</a>
-<a href="#world">WORLD</a>
-<a href="#features">FEATURES</a>
-<a href="#about">ABOUT</a>
-</div></nav>
-</header><main><!-- HERO --><section class="hero" id="home"><div class="hero-content"><div class="eyebrow">
-A NEW WORLD IS COMING
-</div><h1>
-LX<span>CT</span>
-</h1><div class="hero-subtitle">
-WELCOME TO LX CITY
-</div><p>
-Discover a world without boundaries.
-Explore a modern city, experience exciting adventures
-and become part of a new open-world gaming experience.
-</p><a href="#world" class="button">
-EXPLORE THE WORLD →
-</a></div><div class="hero-label">
-LXPHERE GAME DEVELOPMENT
-</div></section><!-- CITY --><section class="section city reveal" id="world"><div class="section-label">
-01 — THE WORLD
-</div><h2>
-WELCOME TO LX CITY.
-</h2><p class="section-intro">
-A fictional international metropolis.
-A city of opportunities, secrets, challenges
-and endless possibilities.
-Explore its streets and discover your own journey.
-</p><div class="city-visual"><div class="city-caption">
-<h3>LX CITY</h3>
-<p>ONE CITY. COUNTLESS POSSIBILITIES.</p>
-</div></div></section><!-- FEATURES --><section class="section reveal" id="features"><div class="section-label">
-02 — GAMEPLAY
-</div><h2>
-YOUR WORLD. YOUR STORY.
-</h2><p class="section-intro">
-LXCT is envisioned as an open-world action-adventure
-game with freedom, exploration and immersive gameplay.
-</p><div class="features"><div class="feature-card">
-<div class="feature-icon">🌆</div>
-<h3>Open World</h3>
-<p>
-Explore LX CITY, discover locations
-and experience an interconnected urban world.
-</p>
-</div><div class="feature-card">
-<div class="feature-icon">🚘</div>
-<h3>Vehicles</h3>
-<p>
-Discover a variety of vehicles,
-driving experiences and transportation.
-</p>
-</div><div class="feature-card">
-<div class="feature-icon">🎭</div>
-<h3>Characters</h3>
-<p>
-Meet different characters and follow
-the stories that shape the city.
-</p>
-</div><div class="feature-card">
-<div class="feature-icon">🎯</div>
-<h3>Missions</h3>
-<p>
-Take on challenges, explore missions
-and experience different adventures.
-</p>
-</div><div class="feature-card">
-<div class="feature-icon">🏙️</div>
-<h3>City Life</h3>
-<p>
-Discover locations, streets,
-businesses and activities around LX CITY.
-</p>
-</div><div class="feature-card">
-<div class="feature-icon">🌍</div>
-<h3>Freedom</h3>
-<p>
-Explore the world and experience
-different ways to play.
-</p>
-</div></div></section><!-- VEHICLES --><section class="section vehicles reveal"><div class="section-label">
-03 — TRANSPORTATION
-</div><h2>
-THE CITY IS YOURS TO EXPLORE.
-</h2><p class="section-intro">
-Discover the transportation possibilities
-planned for the LXCT universe.
-</p><div class="vehicle-image"><div class="vehicle-text">
-<h3>DRIVE YOUR WORLD.</h3>
-<p>VEHICLES — PART OF THE LXCT EXPERIENCE.</p>
-</div></div></section><!-- STORY --><section class="section story reveal" id="about"><div class="story-content"><div class="section-label">
-04 — THE VISION
-</div><h2>
-A NEW GAMING UNIVERSE.
-</h2><p>
-LXCT is an original open-world game project
-being developed under LXPHERE.Inspired by the freedom and exploration
-of open-world gaming, LXCT aims to establish
-its own identity through an original city,
-characters, storyline and gameplay.
-
-Our goal is to create something distinctive:
-a world players can explore and remember.
-
-</p></div></section><!-- DEVELOPMENT --><section class="section development reveal"><div class="section-label">
-05 — DEVELOPMENT
-</div><h2>
-THE JOURNEY BEGINS.
-</h2><p>
-LXCT is currently an early-stage game development
-project. The world, gameplay systems, characters
-and other features are part of our development vision.Follow LXPHERE as we work towards bringing
-LXCT to life.
-
-</p><div class="coming">
-LXCT — COMING SOON
-</div></section></main><!-- FOOTER --><footer><div class="footer-top"><a href="index.html" class="footer-brand"><img src="lxphere-logo.png" alt="LXPHERE Logo"><div class="footer-brand-name">
-LXPHERE<span>.</span>
-</div></a><div class="footer-links"><a href="index.html">Home</a>
-<a href="index.html#about">About</a>
-<a href="index.html#products">Products</a>
-<a href="index.html#innovation">Innovation</a>
-<a href="index.html#contact">Contact</a>
-
-</div></div><div class="footer-bottom"><p>
-© 2026 LXPHERE. All rights reserved.
-</p><p>
-LXCT — An original gaming project by
-<a href="index.html">LXPHERE Technology</a>.
-</p></div></footer><!-- SCROLL ANIMATION --><script>
-
-const observer = new IntersectionObserver((entries)=>{
-
-entries.forEach(entry=>{
-
-if(entry.isIntersecting){
-
-entry.target.classList.add("active");
-
-}
-
-});
-
-},{threshold:0.12});
-
-document.querySelectorAll(".reveal").forEach(element=>{
-
-observer.observe(element);
-
-});
-
-</script></body>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Discover LXCT, an original open-world action-adventure game concept from LXPHERE Technology. Explore the vision behind LX CITY.">
+<meta name="theme-color" content="#071629">
+<title>LXCT — The World of LX CITY | LXPHERE Technology</title>
+<style>
+:root{--blue:#1769ff;--blue2:#75a7ff;--ink:#0b1526;--muted:#68778d;--line:#e7edf5;--pale:#f4f7fc;--navy:#071629}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{max-width:1280px;margin:auto;padding:0 6%;height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.brand{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:850;letter-spacing:-.6px}.brand img{width:38px;height:38px;object-fit:contain}.brand small{display:block;font-size:9px;letter-spacing:1.8px;color:#8491a4;font-weight:750;margin-top:-3px}
+.navlinks{display:flex;align-items:center;gap:28px}.navlinks a{font-size:11px;font-weight:800;letter-spacing:1px;color:#526176}.navlinks a:hover{color:var(--blue)}.navback{padding:11px 16px;border:1px solid #dce5f2;border-radius:8px;color:#172438;font-size:12px;font-weight:750}
+.menu{display:none;border:1px solid var(--line);background:white;border-radius:8px;width:42px;height:42px;font-size:20px}
+.hero{position:relative;min-height:690px;display:flex;align-items:center;overflow:hidden;background:var(--navy);color:#fff}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,14,29,.96) 0%,rgba(4,14,29,.82) 44%,rgba(4,14,29,.25) 100%),url("https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2200&q=90") center/cover}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:170px;background:linear-gradient(transparent,var(--navy))}
+.hero-inner{position:relative;z-index:1;width:100%;max-width:1280px;margin:auto;padding:105px 8% 125px}
+.kicker{display:flex;align-items:center;gap:12px;color:#9fc3ff;font-size:10px;font-weight:850;letter-spacing:2.6px;text-transform:uppercase}.kicker:before{content:"";width:30px;height:1px;background:var(--blue2)}
+.hero h1{font-size:clamp(76px,13vw,150px);line-height:.84;letter-spacing:-.09em;margin:28px 0 18px;font-weight:900}.hero h1 span{color:#77a9ff}
+.hero h2{font-size:clamp(16px,2vw,22px);letter-spacing:5px;text-transform:uppercase;margin:0;color:#e1eaf8}
+.hero p{max-width:550px;color:#c4d0e1;font-size:16px;line-height:1.9;margin:24px 0 32px}
+.actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap}.button{display:inline-flex;align-items:center;gap:16px;padding:14px 20px;border-radius:7px;background:var(--blue);color:#fff;font-size:12px;font-weight:800;transition:.2s}.button:hover{background:#0d55dc;transform:translateY(-2px)}.subtle-link{color:#e6eefb;font-size:12px;font-weight:750}.subtle-link:hover{color:#9fc3ff}
+.hero-note{position:absolute;z-index:2;right:7%;bottom:45px;color:#d5e0ef;font-size:9px;letter-spacing:2px;font-weight:800}
+.wrap{max-width:1280px;margin:auto;padding:105px 8%}.section-tag{color:var(--blue);font-size:10px;letter-spacing:2.2px;font-weight:850;text-transform:uppercase}.section-head{max-width:760px;margin:15px 0 20px;font-size:clamp(34px,5vw,60px);line-height:1.06;letter-spacing:-.055em}.intro{max-width:690px;color:var(--muted);font-size:15px;line-height:1.95}
+.city{background:#fff}.city-visual{position:relative;min-height:430px;margin-top:42px;border-radius:16px;overflow:hidden;background:linear-gradient(0deg,rgba(4,14,29,.78),transparent 65%),url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2000&q=90") center/cover}.city-caption{position:absolute;left:38px;bottom:32px;color:#fff}.city-caption h3{font-size:clamp(36px,6vw,62px);letter-spacing:-.05em;margin:0}.city-caption p{font-size:10px;letter-spacing:2px;font-weight:800;margin:5px 0 0;color:#dce8f8}
+.vision{background:var(--pale)}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:42px}.card{padding:27px;border:1px solid #e4eaf2;border-radius:13px;background:#fff;min-height:210px;transition:.25s}.card:hover{transform:translateY(-4px);border-color:#b8d0ff;box-shadow:0 16px 38px #0d2d5b0d}.card-num{font-size:10px;font-weight:850;letter-spacing:1.5px;color:var(--blue)}.card h3{font-size:19px;margin:19px 0 8px;letter-spacing:-.4px}.card p{font-size:13px;color:var(--muted);line-height:1.8;margin:0}
+.vehicle{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:center}.vehicle-image{height:420px;border-radius:15px;overflow:hidden;background:linear-gradient(0deg,#07162955,#07162900),url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=90") center/cover}.vehicle-copy p{color:var(--muted);line-height:1.9;font-size:14px}
+.story{background:var(--navy);color:#fff}.story .section-tag{color:#8eb8ff}.story .section-head{max-width:820px}.story .intro{color:#bdcadd}.story-points{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;margin-top:45px;padding-top:28px;border-top:1px solid #ffffff24}.story-points b{display:block;font-size:13px;color:#fff;margin-bottom:7px}.story-points span{font-size:12px;color:#aebed3}
+.development{text-align:center;background:#fff}.development .section-head,.development .intro{margin-left:auto;margin-right:auto}.status{display:inline-flex;align-items:center;gap:9px;margin-top:25px;padding:11px 16px;border:1px solid #cfe0ff;border-radius:30px;color:#145fe8;font-size:10px;font-weight:850;letter-spacing:1.5px}.status:before{content:"";width:7px;height:7px;border-radius:50%;background:#1769ff;box-shadow:0 0 0 4px #1769ff19}
+.cta{background:#eef4ff;text-align:center;padding:75px 8%}.cta h2{font-size:clamp(28px,4vw,44px);letter-spacing:-.04em;margin:0 0 12px}.cta p{max-width:580px;margin:0 auto 24px;color:var(--muted);font-size:14px;line-height:1.8}
+footer{background:#fff;border-top:1px solid var(--line)}.footer-inner{max-width:1280px;margin:auto;padding:35px 6%;display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap}.footbrand{font-weight:850;letter-spacing:-.5px}.footbrand span{color:var(--blue)}.footlinks{display:flex;gap:22px;flex-wrap:wrap}.footlinks a,.copyright{font-size:11px;color:#758196}.footlinks a:hover{color:var(--blue)}
+@media(max-width:760px){.nav{height:68px;padding:0 5%}.navlinks{display:none;position:absolute;top:68px;left:4%;right:4%;padding:15px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 35px #07162918;flex-direction:column;align-items:stretch;gap:0}.navlinks.open{display:flex}.navlinks a{padding:13px}.navback{display:none}.menu{display:block}.hero{min-height:630px}.hero-inner{padding:90px 7% 115px}.hero h1{font-size:clamp(74px,18vw,110px)}.hero h2{font-size:13px;letter-spacing:3px}.hero p{font-size:14px}.hero-note{right:7%;font-size:8px}.wrap{padding:72px 7%}.city-visual{min-height:290px}.city-caption{left:22px;bottom:22px}.feature-grid{grid-template-columns:1fr 1fr}.card{padding:20px;min-height:190px}.vehicle{grid-template-columns:1fr;gap:25px}.vehicle-image{height:290px;grid-row:1}.story-points{grid-template-columns:1fr;gap:18px}.footer-inner{align-items:flex-start;flex-direction:column}.footlinks{gap:15px}}
+@media(max-width:430px){.feature-grid{grid-template-columns:1fr}.card{min-height:0}.hero-note{max-width:170px;text-align:right}.actions{gap:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
+</head>
+<body>
+<header><nav class="nav" aria-label="Main navigation">
+<a class="brand" href="index.html"><img src="lxphere-logo.png" alt="LXPHERE logo"><span>LXPHERE<small>TECHNOLOGY</small></span></a>
+<div class="navlinks" id="navlinks"><a href="#world">THE WORLD</a><a href="#experience">EXPERIENCE</a><a href="#vision">OUR VISION</a><a href="#development">DEVELOPMENT</a></div>
+<a class="navback" href="index.html">← LXPHERE HOME</a>
+<button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="navlinks">☰</button>
+</nav></header>
+<main>
+<section class="hero" id="home"><div class="hero-inner">
+<div class="kicker">An original game project by LXPHERE</div>
+<h1>LX<span>CT</span></h1><h2>Welcome to LX City</h2>
+<p>A new world of discovery, ambition and adventure. Get to know the vision behind LXCT — an original open-world gaming project being developed under LXPHERE Technology.</p>
+<div class="actions"><a class="button" href="#world">DISCOVER LX CITY <span>→</span></a><a class="subtle-link" href="#development">Explore the project ↓</a></div>
+</div><div class="hero-note">LXPHERE GAME DEVELOPMENT</div></section>
+
+<section class="wrap city" id="world"><div class="section-tag">01 / The world</div><h2 class="section-head">A city full of stories waiting to unfold.</h2><p class="intro">LX CITY is the fictional setting at the heart of LXCT: an imagined modern metropolis shaped by its neighbourhoods, people, streets and possibilities. It is being envisioned as a world players can explore and make their own.</p>
+<div class="city-visual"><div class="city-caption"><h3>LX CITY</h3><p>ONE CITY. COUNTLESS POSSIBILITIES.</p></div></div></section>
+
+<section class="wrap vision" id="experience"><div class="section-tag">02 / The experience</div><h2 class="section-head">Explore freely. Discover more. Create your story.</h2><p class="intro">The LXCT experience is being planned around exploration, discovery and an evolving open-world environment. These are creative directions for the project; individual features may evolve during development.</p>
+<div class="feature-grid">
+<article class="card"><span class="card-num">01 — EXPLORATION</span><h3>An open world</h3><p>Discover districts, locations and connected environments throughout the imagined city.</p></article>
+<article class="card"><span class="card-num">02 — MOBILITY</span><h3>Vehicles & travel</h3><p>Experience the city through different forms of transportation and driving.</p></article>
+<article class="card"><span class="card-num">03 — PEOPLE</span><h3>Characters</h3><p>Encounter characters and the stories, choices and ambitions that shape city life.</p></article>
+<article class="card"><span class="card-num">04 — CHALLENGES</span><h3>Missions</h3><p>Take on activities and challenges designed to bring purpose to every journey.</p></article>
+<article class="card"><span class="card-num">05 — DISCOVERY</span><h3>City life</h3><p>Explore places, streets and points of interest across the LXCT universe.</p></article>
+<article class="card"><span class="card-num">06 — FREEDOM</span><h3>Your own journey</h3><p>Find different ways to experience the world and make each adventure your own.</p></article>
+</div></section>
+
+<section class="wrap vehicle"><div class="vehicle-copy"><div class="section-tag">03 / Getting around</div><h2 class="section-head">The city is yours to explore.</h2><p>Movement and transportation are part of the world being imagined for LXCT. From everyday journeys to discovering new parts of the city, mobility will help shape the experience.</p></div><div class="vehicle-image" role="img" aria-label="A vehicle representing the transportation theme of LXCT"></div></section>
+
+<section class="wrap story" id="vision"><div class="section-tag">04 / The vision</div><h2 class="section-head">An original gaming universe with its own identity.</h2><p class="intro">LXCT is an original game project from LXPHERE Technology. Inspired by the creative possibilities of open-world games, the project aims to build its own setting, characters, atmosphere and gameplay identity. Our ambition is to create a world players will want to return to.</p>
+<div class="story-points"><div><b>Original world</b><span>A distinctive fictional setting built around LX CITY.</span></div><div><b>Creative direction</b><span>A developing vision for stories, exploration and play.</span></div><div><b>Made under LXPHERE</b><span>A game project within the LXPHERE product ecosystem.</span></div></div></section>
+
+<section class="wrap development" id="development"><div class="section-tag">05 / Development</div><h2 class="section-head">The journey is in progress.</h2><p class="intro">LXCT is an evolving game development project. Its world, systems, characters and experiences will take shape over time. This page shares the project's vision and official updates from LXPHERE Technology.</p><div class="status">IN DEVELOPMENT</div></section>
+
+<section class="cta"><h2>Discover more from LXPHERE.</h2><p>Explore the technology company behind LXCT and discover the other products being built under the LXPHERE name.</p><a class="button" href="index.html#products">EXPLORE LXPHERE <span>→</span></a></section>
+</main>
+<footer><div class="footer-inner"><a class="footbrand" href="index.html">LXPHERE<span>.</span> TECHNOLOGY</a><div class="footlinks"><a href="index.html">Home</a><a href="index.html#about">About</a><a href="index.html#products">Products</a><a href="index.html#innovation">Innovation</a><a href="index.html#contact">Contact</a></div><div class="copyright">© 2026 LXPHERE. All rights reserved.</div></div></footer>
+<script>
+const menu=document.getElementById('menu');
+const links=document.getElementById('navlinks');
+menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');menu.textContent=open?'×':'☰';});
+links.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰';}));
+</script>
+</body>
 </html>
