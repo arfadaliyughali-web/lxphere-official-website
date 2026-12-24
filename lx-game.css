@@ -35,3 +35,6 @@
 
 /* Update 43: emergency fleet, traffic signals and airport activity */
 .emergency-status{color:#ff8790}.interaction-hint{border-color:#6da9df}.map-label span{font-weight:800}
+
+/* Update 44: Three.js 3D world canvas */
+#world{opacity:0;position:relative;z-index:0}#world3d{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;touch-action:none}.top-hud,.mission-panel,.map-panel,.touch-controls,.desktop-help,.interaction-hint{z-index:3}
