@@ -461,3 +461,16 @@ body{font-family:Inter,"Segoe UI",Arial,sans-serif;letter-spacing:-.008em}
 html[dir=rtl] .lx-language-switcher{direction:rtl}
 html[dir=rtl] #navLinks{direction:rtl}
 @media(max-width:600px){.lx-language-switcher{padding-top:16px}.lx-language-switcher select{min-width:135px}}
+
+
+/* FOUNDER QUOTE — HOMEPAGE */
+.lx-founder-quote{padding:clamp(58px,8vw,104px) 7%;background:linear-gradient(135deg,#f5f8ff 0%,#fff 62%,#f4f7fc 100%);border-top:1px solid #e8edf5;border-bottom:1px solid #e8edf5}
+.lx-founder-quote-inner{max-width:1040px;margin:0 auto;text-align:center}
+.lx-founder-quote-kicker{display:inline-block;color:#145fe8;font-size:11px;font-weight:850;letter-spacing:1.8px}
+.lx-founder-quote blockquote{margin:22px auto 28px;max-width:940px;color:#101827;font-size:clamp(23px,3.4vw,39px);font-weight:650;line-height:1.35;letter-spacing:-.035em}
+.lx-founder-quote-source{display:flex;flex-direction:column;align-items:center;gap:5px}
+.lx-founder-quote-source span{color:#152238;font-size:16px;font-weight:800}
+.lx-founder-quote-source small{color:#68768a;font-size:12px}
+.lx-founder-quote-source a{margin-top:12px;color:#145fe8;font-size:12px;font-weight:750;text-decoration:none}
+.lx-founder-quote-source a:hover{text-decoration:underline}
+@media(max-width:600px){.lx-founder-quote{padding:55px 6%}.lx-founder-quote blockquote{font-size:clamp(22px,6vw,29px);line-height:1.42}}
