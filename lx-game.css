@@ -31,3 +31,7 @@
 
 /* Update 42: interior visit screen and responsive room illustration */
 .interior-overlay{position:absolute;inset:0;z-index:11;display:grid;place-items:center;padding:18px;background:#020914eF;backdrop-filter:blur(9px)}.interior-card{width:min(560px,100%);padding:clamp(20px,4vw,34px);background:#0b1c30;border:1px solid #3a5d7e;box-shadow:0 24px 90px #000b}.interior-card h2{font:800 clamp(30px,6vw,46px) 'Barlow Condensed',sans-serif;margin:10px 0}.interior-card p{font-size:13px;line-height:1.7;color:#a9bdd3}.interior-room{height:220px;position:relative;overflow:hidden;margin-top:20px;border:1px solid #385674;background:linear-gradient(180deg,#203e58 0 67%,#8a7760 67% 100%)}.interior-room:before{content:'';position:absolute;left:0;right:0;top:67%;height:2px;background:#d4b48b}.interior-room-label{position:absolute;top:14px;left:16px;font-size:9px;letter-spacing:2px;color:#d6e9fa}.interior-door{position:absolute;bottom:0;left:12%;width:65px;height:125px;background:#614b3d;border:5px solid #a98a6a;border-bottom:0}.interior-desk{position:absolute;bottom:38px;left:43%;width:150px;height:42px;background:#9b744d;border:5px solid #60472f;box-shadow:0 18px 0 -8px #60472f}.interior-window{position:absolute;right:12%;top:48px;width:105px;height:75px;border:7px solid #a8bdc9;background:linear-gradient(135deg,#7cc5e8,#274b70)}
+
+
+/* Update 43: emergency fleet, traffic signals and airport activity */
+.emergency-status{color:#ff8790}.interaction-hint{border-color:#6da9df}.map-label span{font-weight:800}
