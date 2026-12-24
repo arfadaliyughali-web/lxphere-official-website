@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#071321"><meta name="description" content="Enter LX City in LX GAME, an original open-world exploration game by LXPHERE Technology.">
 <title>LX GAME — Enter LX City</title>
-<link rel="icon" href="lxphere-logo.png"><link rel="stylesheet" href="lx-game.css?v=55">
+<link rel="icon" href="lxphere-logo.png"><link rel="stylesheet" href="lx-game.css?v=56">
 </head>
 <body>
 <div class="game-shell">
@@ -13,7 +13,7 @@
 <section id="welcome" class="screen welcome-screen">
 <div class="welcome-art"><div class="skyline skyline-back"></div><div class="skyline skyline-front"></div><div class="road-glow"></div></div>
 <div class="welcome-content"><div class="eyebrow"><i></i> AN ORIGINAL LXPHERE GAME</div><h1>LX <em>GAME</em></h1><h2>YOUR CITY. YOUR STORY.</h2><p>Welcome to LX City — a living world built for exploration, discovery and adventure. Take the streets, find new places and make every journey your own.</p><div class="welcome-actions"><button id="beginBtn" class="primary-btn">START YOUR JOURNEY <span>→</span></button><button id="continueBtn" class="ghost-btn">CONTINUE GAME</button></div><div class="welcome-meta"><span>EXPLORATION</span><span>·</span><span>DRIVING</span><span>·</span><span>MISSIONS</span></div></div>
-<div class="welcome-bottom"><span>DEVELOPED BY LXPHERE TECHNOLOGY</span><span>EARLY ACCESS BUILD 0.55</span></div>
+<div class="welcome-bottom"><span>DEVELOPED BY LXPHERE TECHNOLOGY</span><span>EARLY ACCESS BUILD 0.56</span></div>
 </section>
 <section id="creator" class="screen creator-screen hidden"><div class="creator-card"><div class="eyebrow">PLAYER PROFILE / 01</div><h2>CREATE YOUR CHARACTER</h2><p>Choose your identity before entering LX City.</p><label for="playerName">PLAYER NAME</label><input id="playerName" maxlength="18" placeholder="Enter your name" autocomplete="nickname"><label>CHOOSE YOUR LOOK</label><div class="avatar-choices"><button class="avatar-choice selected" data-avatar="blue"><span class="avatar blue-avatar">●</span><small>URBAN</small></button><button class="avatar-choice" data-avatar="gold"><span class="avatar gold-avatar">●</span><small>EXPLORER</small></button><button class="avatar-choice" data-avatar="red"><span class="avatar red-avatar">●</span><small>STREET</small></button></div><button id="enterCityBtn" class="primary-btn full">ENTER LX CITY →</button><button id="backWelcome" class="text-btn">← Back</button></div></section>
 <section id="game" class="game-screen hidden"><canvas id="world" aria-label="LX City playable world"></canvas><canvas id="world3d" aria-label="Three-dimensional LX City world"></canvas><div class="hud top-hud"><div class="hud-card player-card"><div class="player-avatar" id="hudAvatar">A</div><div><b id="hudName">PLAYER</b><small>LX CITY RESIDENT</small></div></div><div class="hud-card location-card"><span class="pin">⌖</span><div><b id="locationName">CENTRAL DISTRICT</b><small id="locationSub">LX CITY · DAYTIME</small></div></div><div class="hud-card money-card"><small>WALLET</small><b>Ł <span id="wallet">250</span></b><small id="speedReadout">ON FOOT</small><small id="vehicleCondition">CITY EXPLORER</small></div></div>
@@ -27,9 +27,9 @@
 <div id="worldMap" class="world-map-overlay hidden"><div class="world-map-card"><div class="world-map-head"><div><div class="eyebrow">LX CITY / NAVIGATION</div><h2>WORLD MAP</h2><p>Choose a destination and set your GPS route.</p></div><button id="closeMapBtn" class="icon-btn" aria-label="Close map">×</button></div><div class="world-map-body"><canvas id="largeMap" width="760" height="560" aria-label="LX City map"></canvas><div id="destinationList" class="destination-list"></div></div><div class="map-footnote">LX CITY REGION · SELECT A LANDMARK TO NAVIGATE</div></div></div>
 <div id="buildingInterior" class="interior-overlay hidden"><div class="interior-card"><div class="eyebrow">LX CITY / BUILDING INTERIOR</div><h2 id="interiorTitle">CITY BUILDING</h2><p id="interiorDescription">Explore this public building.</p><div class="interior-room"><div class="interior-room-label">PUBLIC ACCESS AREA</div><div class="interior-door"></div><div class="interior-desk"></div><div class="interior-window"></div></div><button id="exitInteriorBtn" class="primary-btn full">EXIT BUILDING</button></div></div><div id="toast" class="toast" role="status"></div>
 </main>
-<footer class="game-footer"><span>© 2026 LXPHERE TECHNOLOGY</span><span>LX GAME · BUILD 0.55</span><a href="index.html">LXPHERE HOME ↗</a></footer>
+<footer class="game-footer"><span>© 2026 LXPHERE TECHNOLOGY</span><span>LX GAME · BUILD 0.56</span><a href="index.html">LXPHERE HOME ↗</a></footer>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>if(!window.THREE){document.write('<scr'+'ipt src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></scr'+'ipt>')}</script>
-<script src="lx-game.js?v=55"></script>
+<script src="lx-game.js?v=56"></script>
 </body></html>
