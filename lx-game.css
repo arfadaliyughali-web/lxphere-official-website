@@ -10,3 +10,7 @@
 
 /* Update 36: interaction prompts remain legible above mobile controls */
 .interaction-hint{z-index:4;max-width:calc(100% - 30px);text-align:center;line-height:1.45;border-radius:3px}
+
+/* Update 37: vehicle condition readout */
+#vehicleCondition{display:block;color:#a9b9cc;font-size:7px;letter-spacing:.8px;margin-top:3px}
+@media(max-width:650px){#vehicleCondition{font-size:5px;letter-spacing:0}}
