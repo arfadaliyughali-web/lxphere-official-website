@@ -357,6 +357,22 @@
 .profile-biography{border-color:#edf0f4}
 header{background:#fff!important;color:#101827!important}
 @media(max-width:680px){.navbar{gap:9px}}
+
+/* FOUNDER LETTER LINK CARD */
+.founder-letter-card{
+  max-width:900px;margin:70px auto 0;padding:28px;
+  display:grid;grid-template-columns:150px minmax(0,1fr);gap:28px;
+  align-items:center;border:1px solid #e7ebf1;border-radius:22px;background:#fff;
+}
+.founder-letter-image{width:150px;aspect-ratio:1/1;overflow:hidden;border-radius:16px;background:#f3f6fa}
+.founder-letter-image img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.founder-letter-copy .eyebrow{color:#1769ff;font-size:11px;font-weight:800;letter-spacing:1.7px;margin:0 0 10px}
+.founder-letter-copy h2{font-size:clamp(23px,3vw,31px);color:#101820;margin:0 0 10px}
+.founder-letter-copy p:not(.eyebrow){color:#667085;line-height:1.7;margin:0 0 16px}
+.founder-letter-link{display:inline-flex;gap:9px;align-items:center;color:#1769ff;font-weight:750;text-decoration:none}
+.founder-letter-link:hover{gap:14px}
+@media(max-width:560px){.founder-letter-card{grid-template-columns:92px minmax(0,1fr);gap:17px;padding:18px;margin-top:50px}.founder-letter-image{width:92px;border-radius:12px}.founder-letter-copy h2{font-size:21px}.founder-letter-copy p:not(.eyebrow){font-size:14px}}
+
 </style>
 </head>
 
@@ -592,6 +608,18 @@ innovation and practical digital development.
 </p>
 
 </div>
+
+<section class="founder-letter-card" aria-labelledby="founderLetterTitle">
+  <div class="founder-letter-image">
+    <img src="aliyu-ghali.jpg" alt="Aliyu Ghali">
+  </div>
+  <div class="founder-letter-copy">
+    <p class="eyebrow">A MESSAGE FROM OUR FOUNDER</p>
+    <h2 id="founderLetterTitle">A Letter from the Founder</h2>
+    <p>Read my message about the purpose, mission and vision guiding LXPHERE Technology.</p>
+    <a class="founder-letter-link" href="founder-letter.html">Read the letter <span aria-hidden="true">→</span></a>
+  </div>
+</section>
 
 </section>
 
