@@ -1,5 +1,5 @@
 {
-  "version": 9,
+  "version": 10,
   "scope": "LXPHERE official website pages",
   "pages": [
     {
@@ -95,21 +95,6 @@
       "type": "PRODUCT"
     },
     {
-      "title": "Owner content management",
-      "description": "Private owner sign-in and website content management.",
-      "url": "admin.html",
-      "keywords": "owner administration content manager CMS",
-      "type": "ADMIN"
-    },
-    {
-      "title": "Company enquiries",
-      "description": "Contact LXPHERE Technology for general enquiries and collaborations.",
-      "url": "mailto:contact@lxphere.com",
-      "external": true,
-      "keywords": "contact email support partnerships",
-      "type": "CONTACT"
-    },
-    {
       "title": "How LXPHERE builds",
       "description": "LXPHERE's approach to people-first design, privacy, security, responsible technology and continuous improvement.",
       "url": "index.html#commitments",
@@ -131,31 +116,10 @@
       "type": "COMPANY"
     },
     {
-      "title": "About LXPHERE",
-      "description": "Company profile, purpose and principles.",
-      "url": "about.html",
-      "keywords": "about lxphere lxphere technology company",
-      "type": "COMPANY"
-    },
-    {
-      "title": "Innovation",
-      "description": "Technology approach and development focus.",
-      "url": "innovation.html",
-      "keywords": "innovation lxphere technology company",
-      "type": "COMPANY"
-    },
-    {
       "title": "Partnerships",
       "description": "Collaboration and business opportunities.",
       "url": "partnerships.html",
       "keywords": "partnerships lxphere technology company",
-      "type": "COMPANY"
-    },
-    {
-      "title": "Contact LXPHERE",
-      "description": "General enquiries and ways to reach us.",
-      "url": "contact.html",
-      "keywords": "contact lxphere lxphere technology company",
       "type": "COMPANY"
     },
     {
@@ -241,6 +205,55 @@
       "url": "contact.html",
       "keywords": "help support contact message email enquiry",
       "type": "CONTACT"
+    },
+    {
+      "title": "Our Journey",
+      "description": "Explore the development stages and evolving story of LXPHERE Technology.",
+      "url": "our-journey.html",
+      "keywords": "journey milestones history company development ecosystem",
+      "type": "COMPANY"
+    },
+    {
+      "title": "Careers at LXPHERE",
+      "description": "Learn about future roles, internships and opportunities to contribute to LXPHERE.",
+      "url": "careers.html",
+      "keywords": "careers jobs internship software engineering design cloud AI gaming",
+      "type": "COMPANY"
+    },
+    {
+      "title": "Responsible Technology",
+      "description": "LXPHERE's principles for privacy, security, accessibility, transparency and responsible innovation.",
+      "url": "responsible-technology.html",
+      "keywords": "responsible technology privacy security accessibility AI trust safety",
+      "type": "COMPANY"
+    },
+    {
+      "title": "Privacy Policy",
+      "description": "How LXPHERE handles information submitted through its website and related services.",
+      "url": "privacy.html",
+      "keywords": "privacy personal data contact form information security",
+      "type": "LEGAL"
+    },
+    {
+      "title": "Terms of Use",
+      "description": "Terms for accessing and using the LXPHERE Technology corporate website.",
+      "url": "terms.html",
+      "keywords": "terms use acceptable use intellectual property legal",
+      "type": "LEGAL"
+    },
+    {
+      "title": "Cookie & Browser Storage Notice",
+      "description": "Information about cookies, local storage and third-party translation services.",
+      "url": "cookies.html",
+      "keywords": "cookies browser storage local storage translation Google",
+      "type": "LEGAL"
+    },
+    {
+      "title": "Company Information",
+      "description": "Public company overview, parent-company identity and product family information.",
+      "url": "company-information.html",
+      "keywords": "company profile parent company products legal information",
+      "type": "COMPANY"
     }
   ]
 }
