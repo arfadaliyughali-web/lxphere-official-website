@@ -47,3 +47,6 @@
 
 /* Update 47: fallback and mobile touch reliability */
 #world3d{background:linear-gradient(#8eafc4,#78927d)}.touch-controls button{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}.game-screen canvas{max-width:100%;}
+
+/* Update 48: cinematic neighbourhood presentation */
+#world3d{background:linear-gradient(#91b8d0,#78927d)}
