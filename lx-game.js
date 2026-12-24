@@ -118,12 +118,12 @@ function initThree(){
     for(let yy=9;yy<height-3;yy+=11){
      for(let xx=b.x+b.w*.19;xx<b.x+b.w*.82;xx+=22){
       for(const side of [-1,1]){
-       const win=new THREE.Mesh(new THREE.BoxGeometry(10,6,.7),glassMat);win.position.set(xx,yy,b.y+b.h/2*side+height*0+(.72*b.h/2)*side);threeScene.add(win);
+       const win=new THREE.Mesh(new THREE.BoxGeometry(10,6,.7),glassMat);win.position.set(xx,yy,b.y+b.h/2+side*(b.h*.36));threeScene.add(win);
       }
      }
      for(let zz=b.y+b.h*.18;zz<b.y+b.h*.82;zz+=22){
       for(const side of [-1,1]){
-       const win=new THREE.Mesh(new THREE.BoxGeometry(.7,6,10),glassMat);win.position.set(b.x+b.w/2*side+(.72*b.w/2)*side,yy,zz);threeScene.add(win);
+       const win=new THREE.Mesh(new THREE.BoxGeometry(.7,6,10),glassMat);win.position.set(b.x+b.w/2+side*(b.w*.36),yy,zz);threeScene.add(win);
       }
      }
     }
