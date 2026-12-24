@@ -563,3 +563,129 @@ html[dir=rtl] #navLinks{direction:rtl}
 .site-footer .footer-main{max-width:1260px;margin:0 auto 22px}
 .site-footer .footer-bottom{max-width:1260px;margin:0 auto;padding-top:18px;border-top:1px solid #e8edf3}
 @media(max-width:600px){.lx-language-control{gap:9px;padding-top:16px}.lx-language-control select{width:min(100%,220px)}.site-footer .footer-bottom{align-items:flex-start}}
+
+
+/* LXPHERE — premium pearl-and-midnight visual finish */
+:root{
+  --lx-pearl:#f3f6fb;
+  --lx-surface:#ffffff;
+  --lx-border:#e2e9f3;
+  --lx-shadow:0 18px 55px rgba(20,39,70,.075);
+}
+html{background:var(--lx-pearl)}
+body{
+  background:
+    radial-gradient(ellipse at 8% 5%,rgba(23,105,255,.055),transparent 32%),
+    radial-gradient(ellipse at 92% 32%,rgba(116,151,207,.07),transparent 30%),
+    linear-gradient(180deg,#f8faff 0%,#f1f5fb 52%,#f8faff 100%);
+  background-attachment:fixed;
+}
+.site-header,header{
+  background:rgba(255,255,255,.88);
+  -webkit-backdrop-filter:blur(18px);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(220,229,242,.9);
+  box-shadow:0 6px 28px rgba(18,39,72,.045);
+}
+.nav-links{
+  background:rgba(255,255,255,.97);
+  -webkit-backdrop-filter:blur(18px);
+  backdrop-filter:blur(18px);
+  border-color:var(--lx-border);
+  box-shadow:0 22px 55px rgba(18,39,72,.11);
+}
+.search-box,.admin-icon{
+  background:rgba(255,255,255,.88);
+  border-color:#dfe7f2;
+  box-shadow:0 3px 12px rgba(20,39,70,.035);
+}
+.search-results{
+  background:rgba(255,255,255,.98);
+  border-color:var(--lx-border);
+  box-shadow:0 22px 60px rgba(18,39,72,.14);
+}
+/* Replace large flat white page canvases with a soft premium pearl finish. */
+main,.leadership-main,.profile-page,.founder-letter-page,
+.lx-about,.lx-innovation,.lx-news,.lx-contact{
+  background:transparent;
+}
+.lx-section:not(.lx-products),.lx-contact-inner{
+  background:transparent;
+}
+.lx-products{
+  background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(239,244,252,.92));
+  border-top:1px solid rgba(222,231,243,.9);
+  border-bottom:1px solid rgba(222,231,243,.9);
+}
+.lx-contact{
+  background:linear-gradient(135deg,#edf3fc 0%,#f9fbff 58%,#eaf1fb 100%);
+  border-top:1px solid var(--lx-border);
+}
+.lx-contact-inner{
+  position:relative;
+  isolation:isolate;
+}
+.lx-contact-inner:before{
+  content:"";position:absolute;z-index:-1;width:390px;height:390px;
+  right:5%;top:8%;border-radius:50%;
+  background:radial-gradient(circle,rgba(23,105,255,.09),transparent 70%);
+  pointer-events:none;
+}
+.lx-principles,.lx-product-list{border-color:#dce5f1}
+.lx-principles article,.lx-product{
+  transition:background .22s ease,transform .22s ease;
+}
+.lx-principles article:hover,.lx-product:hover{
+  background:rgba(255,255,255,.58);
+}
+.lx-product-mark{
+  background:linear-gradient(145deg,#fff,#edf3fc);
+  border-color:#dfe8f5;
+  box-shadow:0 8px 22px rgba(20,39,70,.055);
+}
+.leadership-hero{
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(215,230,255,.9),transparent 62%),
+    linear-gradient(135deg,#f7f9fd 0%,#eaf1fb 52%,#f8faff 100%)!important;
+  border-bottom:1px solid var(--lx-border);
+}
+.leadership-main,.profile-page,.founder-letter-page{
+  background:transparent;
+}
+.leader-card,.founder-letter-card,.founder-letter-body{
+  background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(246,249,254,.96));
+  border-color:#e0e8f3;
+  box-shadow:var(--lx-shadow);
+}
+.leader-photo,.profile-portrait{
+  background:linear-gradient(145deg,#e8eef8,#f8faff);
+}
+.founder-quote-card{
+  background:linear-gradient(145deg,#fff 0%,#f4f7fc 100%);
+  border-color:#dfe7f2;
+  box-shadow:0 16px 38px rgba(20,39,70,.07);
+}
+.founder-letter-heading{
+  background:linear-gradient(135deg,#eaf1fc 0%,#fff 62%,#f1f5fc 100%);
+  border-color:#dfe7f2;
+  box-shadow:0 16px 42px rgba(20,39,70,.055);
+}
+.site-footer,footer{
+  background:linear-gradient(135deg,#eef3fa 0%,#f9fbff 52%,#edf2f9 100%)!important;
+  border-top:1px solid #dfe7f2;
+}
+.footer-bottom,.site-footer .footer-bottom{
+  border-color:#dfe6f0;
+}
+.lx-language-control{
+  border-color:#dfe6f0;
+}
+.lx-language-control select{
+  background:linear-gradient(180deg,#fff,#f7f9fd);
+  border-color:#dce5f1;
+  box-shadow:0 4px 14px rgba(20,39,70,.04);
+}
+@media(max-width:680px){
+  body{background-attachment:scroll}
+  .lx-contact-inner:before{width:230px;height:230px;right:-8%;top:12%}
+}
