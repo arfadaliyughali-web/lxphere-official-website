@@ -68,7 +68,7 @@ label{display:block;font-weight:750;font-size:12px;margin:13px 0 6px}input,selec
 (()=> {
 const SUPABASE_URL="https://yqvldfjrdcrlihzstjer.supabase.co";
 const KEY="sb_publishable_0WOmwjQ0y5HuqniaWHsHow_QebN0f3P";
-const OWNER="aliyumuhammadghali0@gmail.com";
+const OWNER_ID="a5047620-1f3b-45e2-b1ff-2b5760fea38a";
 const db=window.supabase.createClient(SUPABASE_URL,KEY);
 const $=id=>document.getElementById(id);
 let posts=[],editingId=null,coverPath=null;
@@ -77,8 +77,8 @@ function message(id,text,type=""){const el=$(id);el.textContent=text;el.classNam
 function slugify(s){return (s||"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,90)||"lxphere-news";}
 function dateText(v){return v?new Date(v).toLocaleString():"Not scheduled";}
 function showView(name){["overview","editor","library","messages"].forEach(v=>$(v+"View").classList.toggle("hidden",v!==name));document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===name));window.scrollTo({top:0,behavior:"smooth"});}
-async function sessionCheck(){const {data:{session}}=await db.auth.getSession();if(session?.user?.email?.toLowerCase()===OWNER){$("loginView").classList.add("hidden");$("appView").classList.remove("hidden");$("signedInAs").textContent=session.user.email;await loadPosts();await loadMessages();}else{if(session)await db.auth.signOut();$("appView").classList.add("hidden");$("loginView").classList.remove("hidden");}}
-$("loginBtn").onclick=async()=>{const email=$("email").value.trim().toLowerCase();if(email!==OWNER)return message("loginStatus","This account is not authorized for the owner workspace.","error");message("loginStatus","Signing in…");const {error}=await db.auth.signInWithPassword({email,password:$("password").value});if(error)return message("loginStatus",error.message,"error");$("loginStatus").classList.add("hidden");await sessionCheck();};
+async function sessionCheck(){const {data:{session}}=await db.auth.getSession();if(session?.user?.id===OWNER_ID){$("loginView").classList.add("hidden");$("appView").classList.remove("hidden");$("signedInAs").textContent=session.user.email||"Authorised owner";await loadPosts();await loadMessages();return true;}else{if(session)await db.auth.signOut();$("appView").classList.add("hidden");$("loginView").classList.remove("hidden");return false;}}
+$("loginBtn").onclick=async()=>{const email=$("email").value.trim().toLowerCase(),password=$("password").value;if(!email||!password)return message("loginStatus","Enter your owner email and password.","error");message("loginStatus","Signing in securely…");const {error}=await db.auth.signInWithPassword({email,password});if(error)return message("loginStatus",error.message,"error");const allowed=await sessionCheck();if(!allowed)return message("loginStatus","This account is not authorised for the owner workspace.","error");$("loginStatus").classList.add("hidden");};
 $("logoutBtn").onclick=async()=>{await db.auth.signOut();await sessionCheck();};
 document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>showView(b.dataset.view));
 ["newStoryBtn","libraryNewBtn"].forEach(id=>$(id).onclick=()=>newStory());
