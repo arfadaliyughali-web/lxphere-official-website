@@ -14,3 +14,4 @@
 /* Update 37: vehicle condition readout */
 #vehicleCondition{display:block;color:#a9b9cc;font-size:7px;letter-spacing:.8px;margin-top:3px}
 @media(max-width:650px){#vehicleCondition{font-size:5px;letter-spacing:0}}
+\n/* Update 38: garage repair interaction */\n#vehicleCondition{font-weight:700}.interaction-hint{border-color:#5c9bd0}\n
